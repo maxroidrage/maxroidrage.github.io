@@ -595,3 +595,23 @@ body.comfy-v3 .v3-live-cap{text-align:center;min-height:1.3em}
   body.comfy-v3 .v3-line a{transition:none!important}
   body.comfy-v3 #v3-laptop .lid,body.comfy-v3 .v3-mobile-visual .lid{transform:none!important}
 }
+
+
+/* ---------- page atmosphere (grid is on body::before; this adds glow, orbs, canvas) ---------- */
+#fx-atmosphere{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;user-select:none}
+#fx-atmosphere canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#fx-atmosphere .fx-glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s ease;background:radial-gradient(520px circle at var(--fx-x,-2000px) var(--fx-y,-2000px),color-mix(in srgb,var(--accent) 14%,transparent),transparent 62%)}
+#fx-atmosphere .fx-glow.on{opacity:1}
+#fx-atmosphere .fx-orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(130px);background:var(--accent);opacity:.09;will-change:transform,opacity}
+#fx-atmosphere .fx-orb-a{top:-8rem;left:-7rem;width:28rem;height:28rem;animation:fx-breathe 10s ease-in-out infinite}
+#fx-atmosphere .fx-orb-b{top:28%;right:-8rem;width:24rem;height:24rem;background:var(--accent-2);opacity:.07;animation:fx-breathe 14s ease-in-out infinite reverse}
+#fx-atmosphere .fx-orb-c{bottom:-9rem;left:22%;width:30rem;height:30rem;opacity:.07;animation:fx-breathe 12s ease-in-out infinite}
+@keyframes fx-breathe{0%,100%{transform:scale(1);opacity:.07}50%{transform:scale(1.18);opacity:.12}}
+html.palette-alt #fx-atmosphere .fx-glow{background:radial-gradient(520px circle at var(--fx-x,-2000px) var(--fx-y,-2000px),color-mix(in srgb,var(--accent) 16%,transparent),transparent 64%)}
+html.palette-alt #fx-atmosphere .fx-orb{opacity:.08}
+#fx-atmosphere.fx-static .fx-orb{animation:none!important;opacity:.05}
+#fx-atmosphere.fx-static .fx-glow{display:none}
+@media (prefers-reduced-motion:reduce){
+  #fx-atmosphere .fx-orb{animation:none!important;opacity:.05}
+  #fx-atmosphere .fx-glow{display:none}
+}

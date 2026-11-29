@@ -69,7 +69,8 @@ section{position:relative;padding:120px 0}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:transform .25s,background .25s,border-color .25s}
 .btn:hover{transform:translateY(-2px);border-color:var(--accent)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.btn .arr{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--accent-ink) 18%,transparent)}
+.btn .arr{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--accent-ink) 18%,transparent);line-height:1;flex:none;font-size:0}
+.btn .arr svg{display:block;width:12px;height:12px}
 .chip{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);font-family:var(--mono);font-size:.74rem;color:var(--text)}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
 

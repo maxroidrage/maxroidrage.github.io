@@ -70,7 +70,7 @@
   });
 
   /* laptop: lid opens as you scroll; screen cycles screenshots */
-  var laptop = document.getElementById('laptop'), lid = laptop && laptop.querySelector('.lid');
+  var laptop = document.getElementById('laptop') || document.getElementById('ad-laptop'), lid = laptop && laptop.querySelector('.lid');
   var shots = document.querySelectorAll('#screen img'), s = 0;
   if(shots.length > 1 && !reduce){
     setInterval(function(){ shots[s].classList.remove('on'); s = (s + 1) % shots.length; shots[s].classList.add('on'); }, 2600);
@@ -116,7 +116,10 @@
       var vh = window.innerHeight;
       if(lid && !reduce){
         var r = laptop.getBoundingClientRect();
-        var p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75)));
+        // The result-section laptop sits lower in its section than the home hero
+        // laptop, so open it fully once its top is well inside the viewport.
+        var span = laptop.id === 'ad-laptop' ? (vh * 0.5) : (vh * 0.75);
+        var p = Math.min(1, Math.max(0, (vh - r.top) / span));
         p = lidMax = Math.max(lidMax, p); // once open, it stays open
         lid.style.setProperty('--lid', (-78 + 78 * p).toFixed(1) + 'deg');
       }
@@ -159,25 +162,6 @@
       secs.forEach(function(s, k){ if(s && s.offsetTop <= y) on = k; });
       navA.forEach(function(a, k){ a.classList.toggle('active', k === on); });
     }, {passive:true});
-  }
-
-  /* image lightbox for galleries */
-  var zooms = document.querySelectorAll('a.zoom');
-  if(zooms.length){
-    var lb=document.createElement('div');
-    lb.className='lb'; lb.id='lb'; lb.hidden=true; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true'); lb.setAttribute('aria-label','Image preview');
-    lb.innerHTML='<button class="lb-close" type="button" aria-label="Close">Close</button><img alt="">';
-    document.body.appendChild(lb);
-    var lbImg=lb.querySelector('img'), closer=lb.querySelector('.lb-close'), last=null;
-    function open(a){
-      last=a; lbImg.src=a.href; lbImg.alt=a.querySelector('img') ? a.querySelector('img').alt : '';
-      lb.hidden=false; document.body.style.overflow='hidden'; closer.focus();
-    }
-    function close(){ lb.hidden=true; lbImg.src=''; document.body.style.overflow=''; if(last) last.focus(); }
-    zooms.forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); open(a); }); });
-    closer.addEventListener('click', close);
-    lb.addEventListener('click', function(e){ if(e.target===lb) close(); });
-    document.addEventListener('keydown', function(e){ if(!lb.hidden && e.key==='Escape') close(); });
   }
 
   /* ComfyUI v3: sticky laptop crossfades as step text scrolls */

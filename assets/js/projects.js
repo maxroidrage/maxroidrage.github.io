@@ -7,7 +7,8 @@
   function apply(filter) {
     var visible = 0;
     cards.forEach(function (card) {
-      var show = filter === 'all' || card.getAttribute('data-category') === filter;
+      var cats = (card.getAttribute('data-category') || '').split(/[\s,]+/).filter(Boolean);
+      var show = filter === 'all' || cats.indexOf(filter) !== -1;
       card.hidden = !show;
       if (show) visible += 1;
     });

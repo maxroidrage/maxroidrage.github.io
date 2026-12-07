@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Staff Board (demo) | Wren &amp; Watt Appliance Co.</title>
+  <meta name="description" content="Demo staff board for logging appliance repair jobs. Sample data only — do not enter real customer information." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://maxroidrage.github.io/projects/wren-and-watt/staff.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23234036'/%3E%3Cpath fill='%23F3EDE4' d='M8.8 29.2c.8-8 8.2-13.4 16.2-11.6 1.4-4.8 8.2-6.6 11.2-2.2 3.6.4 5.8 3.8 4 6.8 3 1.8 2.4 6-1.6 6.8l-7 .8c1.8 3.4-1.4 7.4-5.8 6.4-3.4 3.6-10 2.2-10.6-3.4-2.8-.6-6-2.2-6.4-3.6z'/%3E%3Cpath fill='%23C45C26' d='M34.2 9.2l1.2 2.8 3 .4-2.2 2 .6 3-2.6-1.6-2.6 1.6.6-3-2.2-2 3-.4z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Figtree:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="portfolio-bar">
+    <div class="portfolio-bar-inner">
+      <a href="../">← All projects</a>
+      <span>Portfolio project by Bryan Sadler</span>
+    </div>
+  </div>
+
+  <div class="demo-banner" role="status">
+    <p>DEMO admin — submissions are public sample data and may be reset. Do not enter real customer emails, phone numbers, or full names.</p>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Wren and Watt Appliance Co. home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="currentColor" />
+          <path fill="#F3EDE4" d="M8.8 29.2c.8-8 8.2-13.4 16.2-11.6 1.4-4.8 8.2-6.6 11.2-2.2 3.6.4 5.8 3.8 4 6.8 3 1.8 2.4 6-1.6 6.8l-7 .8c1.8 3.4-1.4 7.4-5.8 6.4-3.4 3.6-10 2.2-10.6-3.4-2.8-.6-6-2.2-6.4-3.6z" />
+          <path fill="#C45C26" d="M34.2 9.2l1.2 2.8 3 .4-2.2 2 .6 3-2.6-1.6-2.6 1.6.6-3-2.2-2 3-.4z" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Wren &amp; Watt</span>
+          <span class="brand-sub">Appliance Co.</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="menu-button" popovertarget="site-menu" aria-controls="site-menu" aria-expanded="false">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          Menu
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Services</a></li>
+          <li><a href="area-checker.html">Area Checker</a></li>
+          <li><a href="jobs.html">Completed Jobs</a></li>
+          <li><a href="staff.html" aria-current="page">Staff Board (demo)</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap admin-grid">
+    <section class="panel" aria-labelledby="form-heading">
+      <p class="eyebrow">Staff board</p>
+      <h1 id="form-heading">Log a repair job</h1>
+      <p class="lede">Record the technician, appliance, and notes. Marking a job completed adds it to the public slideshow immediately.</p>
+
+      <form id="job-form" class="job-form" novalidate>
+        <div class="field">
+          <label for="employee-select">Employee</label>
+          <select id="employee-select" name="employee" required>
+            <option value="" disabled selected>Select a technician</option>
+          </select>
+          <input id="employee-custom" name="employee_custom" type="text" maxlength="60" autocomplete="off" placeholder="Technician name" hidden />
+          <p class="hint">Use a staff name, not a customer’s name.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="appliance">Appliance type</label>
+            <select id="appliance" name="appliance_type" required>
+              <option value="" disabled selected>Select type</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="model">Model number</label>
+            <input id="model" name="model_number" type="text" maxlength="40" required autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes">Repair notes</label>
+          <textarea id="notes" name="notes" maxlength="500" aria-describedby="notes-hint notes-count"></textarea>
+          <p id="notes-hint" class="hint">What was repaired. No emails, phones, or customer last names.</p>
+          <p id="notes-count" class="char-count">0 / 500</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="status">Status</label>
+            <select id="status" name="status" required>
+              <option value="in_progress">In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="completed-on">Date completed</label>
+            <input id="completed-on" name="completed_on" type="date" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn">Save job</button>
+          <p class="hint" id="remain-count"></p>
+        </div>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="list-heading">
+      <p class="eyebrow">Recent jobs</p>
+      <h2 id="list-heading">Update a status</h2>
+      <p class="lede">Marking In Progress as Completed pushes that card to the public slideshow live.</p>
+      <p class="sr-only" id="list-live" aria-live="polite"></p>
+      <p id="list-empty" class="hint">No jobs yet.</p>
+      <ul class="job-list" id="job-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Wren &amp; Watt Appliance Co.</p>
+        <p>3500 Meridian Commerce Dr<br />Raleigh, NC 27616</p>
+        <p><a href="mailto:hello@wrenandwatt.example">hello@wrenandwatt.example</a><br />Mon–Sat, 7:30am–6:00pm</p>
+        <p class="footer-links"><a href="contact.html">Contact</a><a href="index.html#about-build">About this build</a></p>
+      </div>
+      <p class="footer-note">A demonstration with fictional staff and a fictional shop — not a real company. Map data © OpenStreetMap contributors.</p>
+    </div>
+  </footer>
+  <script type="module" src="js/admin.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>

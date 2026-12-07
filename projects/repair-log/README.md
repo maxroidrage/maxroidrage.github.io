@@ -1,3 +1,5 @@
+> This project now lives in the combined Wren & Watt site: [https://maxroidrage.github.io/projects/wren-and-watt/](https://maxroidrage.github.io/projects/wren-and-watt/). Completed jobs are at `jobs.html` and the staff board is at `staff.html`. This folder redirects there. Apps Script source in `apps-script/` is unchanged.
+
 # Repair log — Wren & Watt Appliance Co.
 
 A workflow I've built for service businesses that want finished jobs to show up on a public board the moment a technician marks the work complete.

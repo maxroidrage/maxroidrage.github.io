@@ -1,3 +1,5 @@
+> This project now lives in the combined Wren & Watt site: [https://maxroidrage.github.io/projects/wren-and-watt/area-checker.html](https://maxroidrage.github.io/projects/wren-and-watt/area-checker.html). This folder redirects there.
+
 # Service-area checker — Wren & Watt Appliance Co.
 
 A tool I've built for service businesses that need a clear answer to a simple question: “Do you come to my address, and what will travel cost?”

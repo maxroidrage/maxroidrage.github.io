@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Completed Jobs | Wren &amp; Watt Appliance Co.</title>
+  <meta name="description" content="A live slideshow of completed appliance repairs for Wren &amp; Watt Appliance Co., a portfolio demonstration of a service-business job board." />
+  <link rel="canonical" href="https://maxroidrage.github.io/projects/wren-and-watt/jobs.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23234036'/%3E%3Cpath fill='%23F3EDE4' d='M8.8 29.2c.8-8 8.2-13.4 16.2-11.6 1.4-4.8 8.2-6.6 11.2-2.2 3.6.4 5.8 3.8 4 6.8 3 1.8 2.4 6-1.6 6.8l-7 .8c1.8 3.4-1.4 7.4-5.8 6.4-3.4 3.6-10 2.2-10.6-3.4-2.8-.6-6-2.2-6.4-3.6z'/%3E%3Cpath fill='%23C45C26' d='M34.2 9.2l1.2 2.8 3 .4-2.2 2 .6 3-2.6-1.6-2.6 1.6.6-3-2.2-2 3-.4z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Figtree:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="portfolio-bar">
+    <div class="portfolio-bar-inner">
+      <a href="../">← All projects</a>
+      <span>Portfolio project by Bryan Sadler</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Wren and Watt Appliance Co. home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="currentColor" />
+          <path fill="#F3EDE4" d="M8.8 29.2c.8-8 8.2-13.4 16.2-11.6 1.4-4.8 8.2-6.6 11.2-2.2 3.6.4 5.8 3.8 4 6.8 3 1.8 2.4 6-1.6 6.8l-7 .8c1.8 3.4-1.4 7.4-5.8 6.4-3.4 3.6-10 2.2-10.6-3.4-2.8-.6-6-2.2-6.4-3.6z" />
+          <path fill="#C45C26" d="M34.2 9.2l1.2 2.8 3 .4-2.2 2 .6 3-2.6-1.6-2.6 1.6.6-3-2.2-2 3-.4z" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Wren &amp; Watt</span>
+          <span class="brand-sub">Appliance Co.</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="menu-button" popovertarget="site-menu" aria-controls="site-menu" aria-expanded="false">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          Menu
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Services</a></li>
+          <li><a href="area-checker.html">Area Checker</a></li>
+          <li><a href="jobs.html" aria-current="page">Completed Jobs</a></li>
+          <li><a href="staff.html">Staff Board (demo)</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="jobs wrap" id="jobs" aria-labelledby="jobs-heading">
+      <div class="jobs-head">
+        <div>
+          <p class="eyebrow">Recently completed</p>
+          <h1 id="jobs-heading">Work we’ve finished</h1>
+          <p class="lede">Each card is a completed repair. New jobs appear here as soon as a technician marks them done — no page refresh needed.</p>
+        </div>
+      </div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <h2>No completed jobs yet</h2>
+        <p>When a repair is marked completed on the staff board, it will show up here.</p>
+      </div>
+
+      <div id="carousel" class="carousel" role="region" aria-roledescription="carousel" aria-label="Completed repair jobs" hidden>
+        <div class="carousel-toolbar">
+          <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Previous jobs">Prev</button>
+          <button type="button" class="carousel-btn" id="carousel-next" aria-label="Next jobs">Next</button>
+          <button type="button" class="carousel-btn" id="carousel-pause" aria-label="Pause slideshow">Pause</button>
+        </div>
+        <div class="carousel-viewport">
+          <ul class="carousel-track" id="carousel-track" tabindex="0"></ul>
+        </div>
+        <div class="carousel-dots" id="carousel-dots"></div>
+        <p class="sr-only" id="carousel-status" aria-live="polite"></p>
+      </div>
+      <p class="sr-only" id="jobs-live" aria-live="polite"></p>
+    </section>
+
+    <section class="auto-section wrap" aria-labelledby="auto-heading">
+      <div class="auto-panel">
+        <p class="eyebrow">Automation log</p>
+        <h2 id="auto-heading">What happens when a job is completed</h2>
+        <p class="lede">When a job is marked completed, this log records the job, updates the slideshow, then reads back from Supabase whether the sheet row was logged and the email was triggered — or honestly shows if the hourly cap skipped it.</p>
+        <ol class="auto-log">
+          <li class="auto-step" data-step="1" data-idle-meta="Waiting for the next completed job.">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div>
+              <p class="step-title">New completed job recorded</p>
+              <p class="step-meta">Waiting for the next completed job.</p>
+            </div>
+            <span class="step-flag">Waiting</span>
+          </li>
+          <li class="auto-step" data-step="2" data-idle-meta="The public slideshow updates as soon as a job is marked completed.">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div>
+              <p class="step-title">Public slideshow updated</p>
+              <p class="step-meta">The public slideshow updates as soon as a job is marked completed.</p>
+            </div>
+            <span class="step-flag">Waiting</span>
+          </li>
+          <li class="auto-step is-ready" data-step="3" data-idle-meta="When a job is completed, a server-side hook appends one row to the Repair Log sheet (once per job, and at most five times an hour).">
+            <span class="step-num" aria-hidden="true">3</span>
+            <div>
+              <p class="step-title">Job logged to a sheet</p>
+              <p class="step-meta">When a job is completed, a server-side hook appends one row to the Repair Log sheet (once per job, and at most five times an hour).</p>
+            </div>
+            <span class="step-flag">Zap on</span>
+          </li>
+          <li class="auto-step is-ready" data-step="4" data-idle-meta="A new sheet row triggers the live Zap, which emails a branded completion note to the stand-in customer.">
+            <span class="step-num" aria-hidden="true">4</span>
+            <div>
+              <p class="step-title">Customer notification email</p>
+              <p class="step-meta">A new sheet row triggers the live Zap, which emails a branded completion note to the stand-in customer.</p>
+            </div>
+            <span class="step-flag">Zap on</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Wren &amp; Watt Appliance Co.</p>
+        <p>3500 Meridian Commerce Dr<br />Raleigh, NC 27616</p>
+        <p><a href="mailto:hello@wrenandwatt.example">hello@wrenandwatt.example</a><br />Mon–Sat, 7:30am–6:00pm</p>
+        <p class="footer-links"><a href="contact.html">Contact</a><a href="index.html#about-build">About this build</a></p>
+      </div>
+      <p class="footer-note">A demonstration with fictional staff and a fictional shop — not a real company. Map data © OpenStreetMap contributors.</p>
+    </div>
+  </footer>
+  <script type="module" src="js/public.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>

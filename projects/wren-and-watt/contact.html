@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact | Wren &amp; Watt Appliance Co.</title>
+  <meta name="description" content="Fictional contact details and a demo contact form for Wren &amp; Watt Appliance Co. Messages are not sent or stored." />
+  <link rel="canonical" href="https://maxroidrage.github.io/projects/wren-and-watt/contact.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23234036'/%3E%3Cpath fill='%23F3EDE4' d='M8.8 29.2c.8-8 8.2-13.4 16.2-11.6 1.4-4.8 8.2-6.6 11.2-2.2 3.6.4 5.8 3.8 4 6.8 3 1.8 2.4 6-1.6 6.8l-7 .8c1.8 3.4-1.4 7.4-5.8 6.4-3.4 3.6-10 2.2-10.6-3.4-2.8-.6-6-2.2-6.4-3.6z'/%3E%3Cpath fill='%23C45C26' d='M34.2 9.2l1.2 2.8 3 .4-2.2 2 .6 3-2.6-1.6-2.6 1.6.6-3-2.2-2 3-.4z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Figtree:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="portfolio-bar">
+    <div class="portfolio-bar-inner">
+      <a href="../">← All projects</a>
+      <span>Portfolio project by Bryan Sadler</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Wren and Watt Appliance Co. home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="currentColor" />
+          <path fill="#F3EDE4" d="M8.8 29.2c.8-8 8.2-13.4 16.2-11.6 1.4-4.8 8.2-6.6 11.2-2.2 3.6.4 5.8 3.8 4 6.8 3 1.8 2.4 6-1.6 6.8l-7 .8c1.8 3.4-1.4 7.4-5.8 6.4-3.4 3.6-10 2.2-10.6-3.4-2.8-.6-6-2.2-6.4-3.6z" />
+          <path fill="#C45C26" d="M34.2 9.2l1.2 2.8 3 .4-2.2 2 .6 3-2.6-1.6-2.6 1.6.6-3-2.2-2 3-.4z" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Wren &amp; Watt</span>
+          <span class="brand-sub">Appliance Co.</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="menu-button" popovertarget="site-menu" aria-controls="site-menu" aria-expanded="false">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          Menu
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Services</a></li>
+          <li><a href="area-checker.html">Area Checker</a></li>
+          <li><a href="jobs.html">Completed Jobs</a></li>
+          <li><a href="staff.html">Staff Board (demo)</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="contact-page wrap">
+      <p class="eyebrow">Get in touch</p>
+      <h1>Contact Wren &amp; Watt</h1>
+      <p class="lede">Questions about a repair, your service area, or a visit time? Reach us during shop hours, or use the form below. This form is a demonstration — it does not send or store your message.</p>
+
+      <div class="contact-grid">
+        <aside class="contact-card">
+          <h2>Shop details</h2>
+          <p>3500 Meridian Commerce Dr<br />Raleigh, NC 27616</p>
+          <p><a href="mailto:hello@wrenandwatt.example">hello@wrenandwatt.example</a></p>
+          <p>Monday–Saturday, 7:30am–6:00pm<br />Closed Sunday</p>
+          <p><a href="area-checker.html">Check whether we service your address</a></p>
+        </aside>
+
+        <div>
+          <p class="demo-note" role="note">This is a demo form. Your message is not sent or stored. Nothing you type here is saved or shared.</p>
+          <form id="contact-form" class="contact-form contact-card" action="#" method="post">
+            <div class="field">
+              <label for="contact-name">Name</label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="80" required />
+            </div>
+            <div class="field">
+              <label for="contact-email">Email</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="120" required />
+            </div>
+            <div class="field">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" maxlength="1000" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send message</button>
+          </form>
+          <div id="contact-confirm" class="form-confirm" hidden tabindex="-1">
+            <h2>Thanks — this is a demo</h2>
+            <p>Your message was not sent or stored. On a live site, this is where a confirmation would appear after the shop received your note.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Wren &amp; Watt Appliance Co.</p>
+        <p>3500 Meridian Commerce Dr<br />Raleigh, NC 27616</p>
+        <p><a href="mailto:hello@wrenandwatt.example">hello@wrenandwatt.example</a><br />Mon–Sat, 7:30am–6:00pm</p>
+        <p class="footer-links"><a href="contact.html">Contact</a><a href="index.html#about-build">About this build</a></p>
+      </div>
+      <p class="footer-note">A demonstration with fictional staff and a fictional shop — not a real company. Map data © OpenStreetMap contributors.</p>
+    </div>
+  </footer>
+  <script src="js/contact.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>

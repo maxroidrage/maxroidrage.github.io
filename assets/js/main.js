@@ -41,7 +41,8 @@
     });
     pItem.addEventListener('mouseenter', function(){ if(!compactNav()) openProjects(); });
     pItem.addEventListener('mouseleave', function(){ if(!compactNav()) closeProjects(); });
-    pItem.addEventListener('focusin', function(){ if(!compactNav()) openProjects(); });
+    var skipFocusOpen = false;
+    pItem.addEventListener('focusin', function(){ if(!compactNav() && !skipFocusOpen) openProjects(); });
     pItem.addEventListener('focusout', function(e){
       if(!compactNav() && !pItem.contains(e.relatedTarget)) closeProjects();
     });
@@ -65,8 +66,11 @@
     });
     document.addEventListener('keydown', function(e){
       if(e.key === 'Escape' && projectsOpen()){
+        e.preventDefault();
         closeProjects();
+        skipFocusOpen = true;
         pBtn.focus();
+        skipFocusOpen = false;
       }
     });
     document.addEventListener('click', function(e){

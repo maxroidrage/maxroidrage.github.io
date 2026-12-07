@@ -50,10 +50,13 @@
       <h1>See if we can come to you</h1>
       <p class="lede">Enter your address. We’ll check driving distance from our Raleigh shop, the travel fee, and which technician is closest.</p>
 
-      <form id="address-form" class="address-form" autocomplete="on">
+      <form id="address-form" class="address-form" autocomplete="off">
         <label class="sr-only" for="address-input">Street address</label>
         <div class="form-row">
-          <input id="address-input" name="address" type="text" autocomplete="street-address" spellcheck="false" placeholder="Street address, city, and state" required />
+          <div class="suggest-wrap">
+            <input id="address-input" name="address" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Street address, city, and state" required role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="address-suggestions" aria-haspopup="listbox" />
+            <ul id="address-suggestions" class="suggestions" role="listbox" hidden></ul>
+          </div>
           <button type="submit" id="submit-btn">Check address</button>
         </div>
         <p id="form-error" class="form-error" role="alert" hidden></p>
@@ -103,7 +106,7 @@
           <span>Time</span>
         </div>
         <ol id="request-log" class="request-log">
-          <li class="log-empty" id="log-empty">No requests yet. Check an address to see Nominatim and OSRM calls here.</li>
+          <li class="log-empty" id="log-empty">No requests yet. Check an address to see Photon, Nominatim, and OSRM calls here.</li>
         </ol>
       </div>
     </section>
@@ -135,7 +138,8 @@
           <p>Travel fees are based on driving distance from the shop. The assigned technician is the one with the shortest driving time from their home base to the customer. The company, staff, and shop address on this page are fictional, so the workflow can be tried without using a real business.</p>
           <h3>Tech</h3>
           <ul>
-            <li><strong>Nominatim</strong> (OpenStreetMap) geocodes the address, on submit only, at no more than one request per second.</li>
+            <li><strong>Photon</strong> (Komoot) offers address suggestions as you type.</li>
+            <li><strong>Nominatim</strong> (OpenStreetMap) geocodes a submitted address if you don’t pick a suggestion, at no more than one request per second.</li>
             <li><strong>OSRM</strong> computes driving distance, time, and the route line. If routing is unavailable, the page falls back to a straight-line (haversine) estimate.</li>
             <li><strong>Leaflet</strong> with OpenStreetMap tiles draws the map, with standard OSM attribution.</li>
             <li><strong>Vanilla HTML, CSS, and JavaScript</strong> — static files, no build step, no backend, and no API keys.</li>

@@ -13,6 +13,8 @@
   const FALLBACK_MPH = 30;
   const NOMINATIM_MIN_INTERVAL_MS = 1100;
   const FETCH_TIMEOUT_MS = 10000;
+  const SUGGEST_DEBOUNCE_MS = 300;
+  const SUGGEST_MIN_CHARS = 3;
 
   const TECHS = [
     { id: "maya", name: "Maya Chen", base: "Wake Forest", lat: 35.9728, lon: -78.5094 },
@@ -32,6 +34,7 @@
     logEmpty: document.getElementById("log-empty"),
     logClear: document.getElementById("log-clear"),
     chips: document.querySelectorAll(".chip"),
+    suggest: document.getElementById("address-suggestions"),
   };
 
   let map;
@@ -132,10 +135,16 @@
     els.log.prepend(li);
   }
 
-  async function timedFetch(url) {
+  async function timedFetch(url, opts = {}) {
     const started = performance.now();
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
+    const parent = opts.signal;
+    const onParentAbort = () => ctrl.abort();
+    if (parent) {
+      if (parent.aborted) ctrl.abort();
+      else parent.addEventListener("abort", onParentAbort, { once: true });
+    }
     try {
       const res = await fetch(url, {
         method: "GET",
@@ -153,12 +162,16 @@
       logRequest({ url, status: res.status, ms, ok: res.ok });
       return { ok: res.ok, status: res.status, data, ms };
     } catch (err) {
-      const ms = Math.round(performance.now() - started);
-      const status = err && err.name === "AbortError" ? "timeout" : "ERR";
-      logRequest({ url, status, ms, ok: false });
+      const stale = parent && parent.aborted && err && err.name === "AbortError";
+      if (!stale) {
+        const ms = Math.round(performance.now() - started);
+        const status = err && err.name === "AbortError" ? "timeout" : "ERR";
+        logRequest({ url, status, ms, ok: false });
+      }
       throw err;
     } finally {
       clearTimeout(timer);
+      if (parent) parent.removeEventListener("abort", onParentAbort);
     }
   }
 
@@ -433,9 +446,136 @@
     map.fitBounds(bounds, { padding: [36, 36], maxZoom: 12 });
   }
 
-  async function lookup(query, { fromChip } = {}) {
+  function formatPhoton(props) {
+    const city = props.city || props.town || props.village || props.district;
+    const street = [props.housenumber, props.street].filter(Boolean).join(" ");
+    const stateZip = [props.state, props.postcode].filter(Boolean).join(" ");
+    const line = [street || props.name, city, stateZip].filter(Boolean).join(", ");
+    const title = props.name && street && props.name !== street ? props.name : "";
+    return { title, line: line || props.name || "Suggested address" };
+  }
+
+  let suggestTimer = 0;
+  let suggestCtrl = null;
+  let suggestItems = [];
+  let suggestIndex = -1;
+
+  function hideSuggestions() {
+    if (suggestCtrl) {
+      suggestCtrl.abort();
+      suggestCtrl = null;
+    }
+    suggestItems = [];
+    suggestIndex = -1;
+    if (els.suggest) {
+      els.suggest.replaceChildren();
+      els.suggest.hidden = true;
+    }
+    if (els.input) {
+      els.input.setAttribute("aria-expanded", "false");
+      els.input.removeAttribute("aria-activedescendant");
+    }
+  }
+
+  function highlightSuggestion(i) {
+    const opts = els.suggest ? els.suggest.querySelectorAll('[role="option"]') : [];
+    suggestIndex = i;
+    opts.forEach((opt, idx) => {
+      const on = idx === i;
+      opt.setAttribute("aria-selected", on ? "true" : "false");
+      if (on) {
+        els.input.setAttribute("aria-activedescendant", opt.id);
+        opt.scrollIntoView({ block: "nearest" });
+      }
+    });
+    if (i < 0) els.input.removeAttribute("aria-activedescendant");
+  }
+
+  function renderSuggestions(items) {
+    suggestItems = items;
+    suggestIndex = -1;
+    els.suggest.replaceChildren();
+    if (!items.length) {
+      hideSuggestions();
+      return;
+    }
+    items.forEach((item, i) => {
+      const li = document.createElement("li");
+      li.id = "address-opt-" + i;
+      li.setAttribute("role", "option");
+      li.setAttribute("aria-selected", "false");
+      if (item.title) {
+        const name = document.createElement("span");
+        name.className = "sug-name";
+        name.textContent = item.title;
+        const line = document.createElement("span");
+        line.className = "sug-line";
+        line.textContent = item.line;
+        li.append(name, line);
+      } else {
+        li.textContent = item.line;
+      }
+      li.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        chooseSuggestion(item);
+      });
+      els.suggest.append(li);
+    });
+    els.suggest.hidden = false;
+    els.input.setAttribute("aria-expanded", "true");
+  }
+
+  function chooseSuggestion(item) {
+    els.input.value = item.line;
+    hideSuggestions();
+    lookup(item.line, { place: { lat: item.lat, lon: item.lon, label: item.line } });
+  }
+
+  async function fetchSuggestions(query) {
+    if (suggestCtrl) suggestCtrl.abort();
+    suggestCtrl = new AbortController();
+    const url =
+      "https://photon.komoot.io/api/?q=" +
+      encodeURIComponent(query) +
+      "&limit=5&lat=" +
+      SHOP.lat +
+      "&lon=" +
+      SHOP.lon +
+      "&lang=en";
+    try {
+      const { ok, data } = await timedFetch(url, { signal: suggestCtrl.signal });
+      if (!ok || !data || !Array.isArray(data.features)) {
+        hideSuggestions();
+        return;
+      }
+      const items = data.features
+        .map((f) => {
+          const coords = f.geometry && f.geometry.coordinates;
+          if (!coords || coords.length < 2) return null;
+          const formatted = formatPhoton(f.properties || {});
+          return { lat: Number(coords[1]), lon: Number(coords[0]), ...formatted };
+        })
+        .filter(Boolean);
+      renderSuggestions(items);
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+      hideSuggestions();
+    }
+  }
+
+  function scheduleSuggestions(query) {
     const q = (query || "").trim();
-    if (!q) {
+    clearTimeout(suggestTimer);
+    if (q.length < SUGGEST_MIN_CHARS) {
+      hideSuggestions();
+      return;
+    }
+    suggestTimer = setTimeout(() => fetchSuggestions(q), SUGGEST_DEBOUNCE_MS);
+  }
+
+  async function lookup(query, { fromChip, place: given } = {}) {
+    const q = (query || "").trim();
+    if (!q && !given) {
       showError("Enter a street address to check the service area.");
       return;
     }
@@ -445,10 +585,11 @@
     els.submit.disabled = true;
     els.submit.textContent = "Checking…";
     showError("");
+    hideSuggestions();
     els.chips.forEach((c) => c.classList.toggle("is-active", c.dataset.address.toLowerCase() === q.toLowerCase()));
 
     try {
-      const place = await geocode(q);
+      const place = given || (await geocode(q));
       if (!place) {
         showError("We couldn’t find that address. Try a full street address with city and state.");
         document.body.dataset.ready = "not-found";
@@ -488,11 +629,38 @@
 
     els.form.addEventListener("submit", (e) => {
       e.preventDefault();
+      hideSuggestions();
       lookup(els.input.value);
+    });
+
+    els.input.addEventListener("input", () => scheduleSuggestions(els.input.value));
+    els.input.addEventListener("keydown", (e) => {
+      if (els.suggest.hidden && e.key !== "ArrowDown") return;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (els.suggest.hidden && els.input.value.trim().length >= SUGGEST_MIN_CHARS) {
+          scheduleSuggestions(els.input.value);
+          return;
+        }
+        highlightSuggestion(Math.min(suggestItems.length - 1, suggestIndex + 1));
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        highlightSuggestion(Math.max(0, suggestIndex <= 0 ? 0 : suggestIndex - 1));
+      } else if (e.key === "Enter" && suggestIndex >= 0 && suggestItems[suggestIndex]) {
+        e.preventDefault();
+        chooseSuggestion(suggestItems[suggestIndex]);
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        hideSuggestions();
+      }
+    });
+    els.input.addEventListener("blur", () => {
+      setTimeout(() => hideSuggestions(), 120);
     });
 
     els.chips.forEach((chip) => {
       chip.addEventListener("click", () => {
+        hideSuggestions();
         els.input.value = chip.dataset.address;
         els.input.focus();
         lookup(chip.dataset.address, { fromChip: true });
@@ -504,7 +672,7 @@
       const empty = document.createElement("li");
       empty.className = "log-empty";
       empty.id = "log-empty";
-      empty.textContent = "No requests yet. Check an address to see Nominatim and OSRM calls here.";
+      empty.textContent = "No requests yet. Check an address to see Photon, Nominatim, and OSRM calls here.";
       els.log.append(empty);
       els.logEmpty = empty;
       els.logClear.hidden = true;

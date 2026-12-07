@@ -12,8 +12,68 @@
   var nav = document.getElementById('nav'), mb = document.getElementById('menuBtn');
   mb.addEventListener('click', function(){
     var open = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', open);
+    if(!open && typeof closeProjects === 'function') closeProjects();
   });
-  document.querySelectorAll('#navlinks a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); mb.setAttribute('aria-expanded','false'); }); });
+  document.querySelectorAll('#navlinks a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); mb.setAttribute('aria-expanded','false'); if(typeof closeProjects === 'function') closeProjects(); }); });
+
+  /* projects dropdown */
+  var pItem = document.querySelector('.has-menu');
+  var pBtn = document.getElementById('projectsBtn');
+  var pMenu = document.getElementById('projects-submenu');
+  function compactNav(){ return window.matchMedia('(max-width:1120px)').matches; }
+  function projectsOpen(){ return pBtn && pBtn.getAttribute('aria-expanded') === 'true'; }
+  function openProjects(){
+    if(!pItem || !pBtn) return;
+    pItem.classList.add('open');
+    pBtn.setAttribute('aria-expanded','true');
+  }
+  function closeProjects(){
+    if(!pItem || !pBtn) return;
+    pItem.classList.remove('open');
+    pBtn.setAttribute('aria-expanded','false');
+  }
+  if(pItem && pBtn && pMenu){
+    pBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      if(!compactNav()) return;
+      if(projectsOpen()) closeProjects(); else openProjects();
+    });
+    pItem.addEventListener('mouseenter', function(){ if(!compactNav()) openProjects(); });
+    pItem.addEventListener('mouseleave', function(){ if(!compactNav()) closeProjects(); });
+    pItem.addEventListener('focusin', function(){ if(!compactNav()) openProjects(); });
+    pItem.addEventListener('focusout', function(e){
+      if(!compactNav() && !pItem.contains(e.relatedTarget)) closeProjects();
+    });
+    pBtn.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowDown'){
+        e.preventDefault();
+        openProjects();
+        var first = pMenu.querySelector('a');
+        if(first) first.focus();
+      }
+    });
+    var pLinks = pMenu.querySelectorAll('a');
+    pLinks.forEach(function(a, i){
+      a.addEventListener('keydown', function(e){
+        if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+          e.preventDefault();
+          var next = pLinks[(i + (e.key === 'ArrowDown' ? 1 : pLinks.length - 1)) % pLinks.length];
+          next.focus();
+        }
+      });
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && projectsOpen()){
+        closeProjects();
+        pBtn.focus();
+      }
+    });
+    document.addEventListener('click', function(e){
+      if(projectsOpen() && !pItem.contains(e.target)) closeProjects();
+    });
+  }
+
 
   /* greeting that cycles through languages */
   var words = ['Hello','Hola','Bonjour','Hallo','Ciao','Olá','Namaste','Konnichiwa','Salut','Hey'];

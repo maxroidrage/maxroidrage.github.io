@@ -202,8 +202,13 @@ a { color: var(--copper-deep); }
   gap: 0.6rem;
 }
 
-.form-row input {
+.suggest-wrap {
+  position: relative;
   flex: 1;
+  min-width: 0;
+}
+.form-row input {
+  width: 100%;
   min-width: 0;
   font: inherit;
   font-size: 16px;
@@ -743,4 +748,43 @@ a { color: var(--copper-deep); }
 @media (max-width:560px){
   .portfolio-bar-inner,
   .about-build-inner{padding-left:1rem; padding-right:1rem}
+}
+
+
+/* Address suggestions (Photon) */
+.suggestions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 20;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  max-height: 16.5rem;
+  overflow: auto;
+}
+.suggestions[hidden] { display: none !important; }
+.suggestions li {
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.suggestions li[aria-selected="true"],
+.suggestions li:hover {
+  background: var(--copper-soft);
+}
+.suggestions .sug-name {
+  display: block;
+  font-weight: 700;
+  color: var(--ink);
+}
+.suggestions .sug-line {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
 }

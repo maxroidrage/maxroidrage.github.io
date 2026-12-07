@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>This week’s schedule | Greenline Landscape Co.</title>
+  <meta name="description" content="Upcoming Greenline Landscape jobs with a real daily forecast and Go, Watch, or Reschedule badges." />
+  <link rel="canonical" href="https://maxroidrage.github.io/projects/greenline-landscape/schedule.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%232f6b3c'/%3E%3Cpath d='M8 36h32' stroke='%23d9a521' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M24 32c0-10 4-16 13-18-1 10-5 16-13 18z' fill='%23eef2df'/%3E%3Cpath d='M24 32c0-7-3-12-10-14 1 8 4 12 10 14z' fill='%23b9d4b4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&amp;family=Public+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/schedule.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="portfolio-bar">
+    <div class="portfolio-bar-inner">
+      <a href="../">← All projects</a>
+      <span>Portfolio project by Bryan Sadler</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Greenline Landscape Co. home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#2f6b3c" />
+          <path d="M8 36h32" stroke="#d9a521" stroke-width="3" stroke-linecap="round" />
+          <path d="M24 32c0-10 4-16 13-18-1 10-5 16-13 18z" fill="#eef2df" />
+          <path d="M24 32c0-7-3-12-10-14 1 8 4 12 10 14z" fill="#b9d4b4" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Greenline</span>
+          <span class="brand-sub">Landscape Co.</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="menu-button" popovertarget="site-menu" aria-controls="site-menu" aria-expanded="false">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          Menu
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Services</a></li>
+          <li><a href="schedule.html" aria-current="page">This week’s schedule</a></li>
+          <li><a href="dispatcher.html">Dispatcher (demo)</a></li>
+          <li><a href="index.html#about-build">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section wrap week-page">
+      <div class="schedule-head">
+        <div>
+          <p class="eyebrow">Greenline Landscape Co. · Durham, NC area</p>
+          <h1>This week’s schedule</h1>
+          <p class="lede">Upcoming jobs for the next seven days, each with the daily forecast for our service area. Jobs are fictional; names are first names or property labels only.</p>
+        </div>
+      </div>
+      <p class="forecast-note" id="forecast-note" role="status">Loading the forecast…</p>
+      <ul class="week-strip" id="week-strip" aria-label="Seven-day forecast"></ul>
+    </section>
+
+    <section class="section wrap" aria-labelledby="jobs-heading">
+      <h2 id="jobs-heading">Jobs this week</h2>
+      <p class="lede">Badges follow fixed rules: Reschedule at 60% rain or higher, or wind over 25 mph for wind-sensitive services; Watch at 40–59% rain, or wind 20–25 mph for wind-sensitive services.</p>
+      <p id="schedule-live" class="sr-only" aria-live="polite"></p>
+      <ol class="job-list" id="job-list">
+        <li class="empty-state">Loading jobs…</li>
+      </ol>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Greenline Landscape Co.</p>
+        <p>Serving the Durham, NC area (demo service area)<br />hello@greenlinelandscape.example</p>
+      </div>
+      <div>
+        <p class="footer-links"><a href="schedule.html">This week’s schedule</a><a href="dispatcher.html">Dispatcher (demo)</a><a href="index.html#about-build">About this build</a></p>
+        <p class="footer-note">A demonstration with a fictional landscaping company and fictional jobs — not a real business. Please do not enter personal emails or phone numbers.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

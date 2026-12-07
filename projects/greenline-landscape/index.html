@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Greenline Landscape Co. | Weather-aware yard care in the Durham area</title>
+  <meta name="description" content="A fictional landscaping company whose weekly schedule shows a real forecast and Go, Watch, or Reschedule badges for each job." />
+  <link rel="canonical" href="https://maxroidrage.github.io/projects/greenline-landscape/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%232f6b3c'/%3E%3Cpath d='M8 36h32' stroke='%23d9a521' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M24 32c0-10 4-16 13-18-1 10-5 16-13 18z' fill='%23eef2df'/%3E%3Cpath d='M24 32c0-7-3-12-10-14 1 8 4 12 10 14z' fill='%23b9d4b4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&amp;family=Public+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/services.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="portfolio-bar">
+    <div class="portfolio-bar-inner">
+      <a href="../">← All projects</a>
+      <span>Portfolio project by Bryan Sadler</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Greenline Landscape Co. home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#2f6b3c" />
+          <path d="M8 36h32" stroke="#d9a521" stroke-width="3" stroke-linecap="round" />
+          <path d="M24 32c0-10 4-16 13-18-1 10-5 16-13 18z" fill="#eef2df" />
+          <path d="M24 32c0-7-3-12-10-14 1 8 4 12 10 14z" fill="#b9d4b4" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Greenline</span>
+          <span class="brand-sub">Landscape Co.</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="menu-button" popovertarget="site-menu" aria-controls="site-menu" aria-expanded="false">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          Menu
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html" aria-current="page">Services</a></li>
+          <li><a href="schedule.html">This week’s schedule</a></li>
+          <li><a href="dispatcher.html">Dispatcher (demo)</a></li>
+          <li><a href="index.html#about-build">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="gl-hero wrap">
+      <div>
+        <p class="eyebrow">Greenline Landscape Co. · Durham, NC area</p>
+        <h1>Yard care that <em>works around the weather</em></h1>
+        <p class="lede">Mowing, hedges, planting, and cleanups for homes and small properties. We check the forecast for every job on the calendar, so a washout gets moved before the crew is on the road.</p>
+        <div class="home-cta">
+          <a class="btn btn-primary" href="schedule.html">See this week’s schedule</a>
+          <a class="btn btn-ghost" href="#services">Our services</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Weather check summary">
+        <p class="eyebrow">Weather check</p>
+        <p class="big-stat" id="hero-flagged">—</p>
+        <p id="hero-flagged-text">Loading this week’s forecast…</p>
+        <p class="forecast-note" id="hero-checked"></p>
+      </aside>
+    </section>
+
+    <section class="section wrap" id="services">
+      <p class="eyebrow">Services</p>
+      <h2>What we do</h2>
+      <ul class="service-grid">
+        <li class="service-card">
+          <h3>Lawn mowing</h3>
+          <p>Weekly or biweekly mowing, edging, and blowing for lawns of any size.</p>
+        </li>
+        <li class="service-card is-wind">
+          <h3>Hedge trimming</h3>
+          <p>Shaping hedges and shrubs with clean lines. Wind-sensitive: we don’t trim in high wind.</p>
+          <span class="tag">Wind-sensitive</span>
+        </li>
+        <li class="service-card">
+          <h3>Mulch installation</h3>
+          <p>Fresh mulch for beds and tree rings, spread evenly and kept off the trunks.</p>
+        </li>
+        <li class="service-card">
+          <h3>Seasonal planting</h3>
+          <p>Annuals, perennials, and shrubs planted in beds designed for the season.</p>
+        </li>
+        <li class="service-card">
+          <h3>Irrigation checks</h3>
+          <p>Sprinkler coverage checks and seasonal adjustments.</p>
+        </li>
+        <li class="service-card is-wind">
+          <h3>Leaf cleanup</h3>
+          <p>Fall leaf removal from lawns, beds, and paths. Wind-sensitive: blowing leaves in high wind doesn’t stick.</p>
+          <span class="tag">Wind-sensitive</span>
+        </li>
+        <li class="service-card">
+          <h3>Sod installation</h3>
+          <p>New sod laid and watered in for bare or worn lawns.</p>
+        </li>
+        <li class="service-card is-wind">
+          <h3>Tree and shrub pruning</h3>
+          <p>Light pruning to keep small trees and shrubs healthy. Wind-sensitive.</p>
+          <span class="tag">Wind-sensitive</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section wrap" id="weather-rules">
+      <p class="eyebrow">How we decide</p>
+      <h2>Weather rules for every job</h2>
+      <p class="lede">Each job on the schedule gets one badge from the daily forecast for our service area.</p>
+      <div class="rules">
+        <div class="rule">
+          <h3><span class="badge badge-go">Go</span></h3>
+          <p>Rain chance under 40%, and, for wind-sensitive services, wind under 20 mph.</p>
+        </div>
+        <div class="rule">
+          <h3><span class="badge badge-watch">Watch</span></h3>
+          <p>Rain chance 40–59%, or wind 20–25 mph for wind-sensitive services. The job stays on the calendar and the crew keeps an eye on it.</p>
+        </div>
+        <div class="rule">
+          <h3><span class="badge badge-reschedule">Reschedule</span></h3>
+          <p>Rain chance 60% or higher, or wind over 25 mph for wind-sensitive services. The dispatcher proposes the next Go day within seven days.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="contact">
+      <p class="eyebrow">Contact</p>
+      <h2>Questions about a visit?</h2>
+      <p class="lede">Email <a href="mailto:hello@greenlinelandscape.example">hello@greenlinelandscape.example</a>. This is a fictional address for a portfolio demo.</p>
+    </section>
+
+    <section class="about-build" id="about-build">
+      <div class="about-build-inner">
+        <details>
+          <summary>About this build</summary>
+          <div class="about-build-body">
+            <p>A workflow I’ve built for outdoor service businesses: check the forecast for each scheduled job, flag the ones the weather will spoil, let a dispatcher approve a new date, and send a branded reschedule notice — without anyone copying forecasts into a spreadsheet by hand.</p>
+            <h3>The problem</h3>
+            <p>Landscaping crews lose mornings to rain and high wind. Someone has to watch the forecast, decide which jobs move, pick a better day, and tell the customer. When that happens over texts and a shared calendar, jobs slip through and customers hear late.</p>
+            <h3>The solution</h3>
+            <p><strong>This week’s schedule</strong> lists the coming week’s jobs with a real daily forecast for the Durham, NC service area from Open-Meteo. Each job gets a badge from fixed rules: <strong>Reschedule</strong> when the rain chance is 60% or higher, or when wind is over 25 mph for wind-sensitive work like hedge trimming, leaf cleanup, and pruning; <strong>Watch</strong> when the rain chance is 40–59%, or wind is 20–25 mph for wind-sensitive work; otherwise <strong>Go</strong>.</p>
+            <p>The <strong>dispatcher demo</strong> shows the flagged jobs with a proposed new date: the first day in the next seven days that comes back Go. Approving a reschedule updates Supabase, and the public schedule updates live through Realtime. The same approval queues a server-side call to the Apps Script web app (type <code>reschedule</code>), which adds a row to the Google Sheet <strong>Greenline Reschedule Notices</strong>. A Zap watches that sheet and emails a branded notice to <strong>bryanwsadler@gmail.com</strong> as a stand-in inbox. Customers are fictional, so nothing goes to real customers.</p>
+            <p>Nothing is emailed without an approval. A daily scheduled check (pg_cron) refreshes the forecast and rolls the demo jobs forward so the week never goes stale, and it can flag jobs, but it never sends a notice. Notices are de-duplicated per job and capped at five per hour, separate from the Wren &amp; Watt, Goldfinch, and Copperline caps.</p>
+            <h3>Tech</h3>
+            <ul>
+              <li><strong>Open-Meteo</strong> — free daily forecast (rain probability, wind, temperature), fetched server-side through pg_net.</li>
+              <li><strong>Supabase</strong> — Postgres stores jobs, the forecast cache, and send records; row-level security allows public reads only; approvals go through a security-definer RPC; Realtime pushes schedule changes.</li>
+              <li><strong>pg_cron + pg_net</strong> — the daily forecast check and the Apps Script call.</li>
+              <li><strong>Google Apps Script and Zapier</strong> — the sheet row and the email.</li>
+              <li><strong>Vanilla HTML, CSS, and JavaScript</strong> — static files with no build step, hosted on GitHub Pages.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Greenline Landscape Co.</p>
+        <p>Serving the Durham, NC area (demo service area)<br />hello@greenlinelandscape.example</p>
+      </div>
+      <div>
+        <p class="footer-links"><a href="schedule.html">This week’s schedule</a><a href="dispatcher.html">Dispatcher (demo)</a><a href="index.html#about-build">About this build</a></p>
+        <p class="footer-note">A demonstration with a fictional landscaping company and fictional jobs — not a real business. Please do not enter personal emails or phone numbers.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

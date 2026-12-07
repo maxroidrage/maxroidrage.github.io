@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dispatcher board (demo) | Greenline Landscape Co.</title>
+  <meta name="description" content="Demo dispatcher board: review weather-flagged Greenline jobs, approve a proposed new date, and watch the automation log." />
+  <link rel="canonical" href="https://maxroidrage.github.io/projects/greenline-landscape/dispatcher.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%232f6b3c'/%3E%3Cpath d='M8 36h32' stroke='%23d9a521' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M24 32c0-10 4-16 13-18-1 10-5 16-13 18z' fill='%23eef2df'/%3E%3Cpath d='M24 32c0-7-3-12-10-14 1 8 4 12 10 14z' fill='%23b9d4b4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&amp;family=Public+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/dispatcher.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="portfolio-bar">
+    <div class="portfolio-bar-inner">
+      <a href="../">← All projects</a>
+      <span>Portfolio project by Bryan Sadler</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Greenline Landscape Co. home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#2f6b3c" />
+          <path d="M8 36h32" stroke="#d9a521" stroke-width="3" stroke-linecap="round" />
+          <path d="M24 32c0-10 4-16 13-18-1 10-5 16-13 18z" fill="#eef2df" />
+          <path d="M24 32c0-7-3-12-10-14 1 8 4 12 10 14z" fill="#b9d4b4" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Greenline</span>
+          <span class="brand-sub">Landscape Co.</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="menu-button" popovertarget="site-menu" aria-controls="site-menu" aria-expanded="false">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          Menu
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Services</a></li>
+          <li><a href="schedule.html">This week’s schedule</a></li>
+          <li><a href="dispatcher.html" aria-current="page">Dispatcher (demo)</a></li>
+          <li><a href="index.html#about-build">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="demo-banner"><p>Dispatcher demo — anyone can approve a flagged reschedule here. Notices go only to the portfolio owner’s stand-in inbox.</p></div>
+  <main id="main">
+    <section class="section wrap week-page">
+      <p class="eyebrow">Crew and dispatcher · demo</p>
+      <h1>Dispatcher board</h1>
+      <p class="lede">Flagged jobs are listed with a proposed new date: the first day in the next seven days whose forecast comes back Go. Approving moves the job on the public schedule and queues a reschedule notice.</p>
+      <p id="dispatch-message" class="form-message" role="status"></p>
+      <div class="dispatch-grid">
+        <section aria-labelledby="flagged-heading">
+          <h2 id="flagged-heading">Flagged jobs</h2>
+          <div class="admin-list" id="flagged-list">
+            <p class="empty-state">Loading flagged jobs…</p>
+          </div>
+          <h2 class="sub-heading" id="approved-heading">Approved today</h2>
+          <div class="admin-list" id="approved-list">
+            <p class="empty-state">No approved reschedules yet today.</p>
+          </div>
+        </section>
+        <section aria-labelledby="auto-heading">
+
+        <div class="auto-panel" id="auto-panel">
+          <h2 id="auto-heading">Automation log</h2>
+          <p class="lede">Real statuses for the most recent approved reschedule. Each step is marked only when the work really ran.</p>
+          <ol class="auto-log" aria-live="polite">
+            <li class="auto-step" data-step="1">
+              <span class="step-num">1</span>
+              <div>
+                <p class="step-title">Forecast checked and jobs flagged</p>
+                <p class="step-meta" id="log-1-meta">Checking the latest forecast…</p>
+              </div>
+              <span class="step-flag" id="log-1-flag">Waiting</span>
+            </li>
+            <li class="auto-step" data-step="2">
+              <span class="step-num">2</span>
+              <div>
+                <p class="step-title">Dispatcher approved a reschedule</p>
+                <p class="step-meta" id="log-2-meta">No approval yet today.</p>
+              </div>
+              <span class="step-flag" id="log-2-flag">Waiting</span>
+            </li>
+            <li class="auto-step" data-step="3">
+              <span class="step-num">3</span>
+              <div>
+                <p class="step-title">Logged to the Reschedule Notices sheet</p>
+                <p class="step-meta" id="log-3-meta">A row is added only after an approval.</p>
+              </div>
+              <span class="step-flag" id="log-3-flag">Waiting</span>
+            </li>
+            <li class="auto-step" data-step="4">
+              <span class="step-num">4</span>
+              <div>
+                <p class="step-title">Reschedule notice handed to Zapier</p>
+                <p class="step-meta" id="log-4-meta">Once the sheet row lands, the Zap emails the notice to the stand-in inbox. This log cannot confirm delivery.</p>
+              </div>
+              <span class="step-flag" id="log-4-flag">Waiting</span>
+            </li>
+          </ol>
+        </div>
+
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Greenline Landscape Co.</p>
+        <p>Serving the Durham, NC area (demo service area)<br />hello@greenlinelandscape.example</p>
+      </div>
+      <div>
+        <p class="footer-links"><a href="schedule.html">This week’s schedule</a><a href="dispatcher.html">Dispatcher (demo)</a><a href="index.html#about-build">About this build</a></p>
+        <p class="footer-note">A demonstration with a fictional landscaping company and fictional jobs — not a real business. Please do not enter personal emails or phone numbers.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

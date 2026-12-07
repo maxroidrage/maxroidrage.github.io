@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>This week’s specials | The Goldfinch</title>
+  <meta name="description" content="Published specials for the current week at The Goldfinch, a fictional café in Raleigh." />
+  <link rel="canonical" href="https://maxroidrage.github.io/projects/goldfinch-cafe/this-week.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23E2A01A'/%3E%3Cpath fill='%231C1712' d='M12.5 31.5c1.2-8 8.6-11.4 15.2-8.6 1.2-4.2 7.2-5.4 9.6-1.6 2.6.2 4.4 2.6 3.2 5 2.2 1.2 2 4.6-1 5.4l-6.2.6c1.4 2.6-1.2 5.6-4.8 4.8-2.8 2.8-8.6 2-9.4-2.4-2.4-.6-5.2-2-6.6-3.2z'/%3E%3Cpath fill='%23C43C28' d='M40.4 20.2l5.4 2.2-5.4 2.2z'/%3E%3Ccircle cx='35.2' cy='19.6' r='2' fill='%23FBF4E6'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="portfolio-bar">
+    <div class="portfolio-bar-inner">
+      <a href="../">← All projects</a>
+      <span>Portfolio project by Bryan Sadler</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="The Goldfinch home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#E2A01A" />
+          <path fill="#1C1712" d="M12.5 31.5c1.2-8 8.6-11.4 15.2-8.6 1.2-4.2 7.2-5.4 9.6-1.6 2.6.2 4.4 2.6 3.2 5 2.2 1.2 2 4.6-1 5.4l-6.2.6c1.4 2.6-1.2 5.6-4.8 4.8-2.8 2.8-8.6 2-9.4-2.4-2.4-.6-5.2-2-6.6-3.2z" />
+          <path fill="#C43C28" d="M40.4 20.2l5.4 2.2-5.4 2.2z" />
+          <circle cx="35.2" cy="19.6" r="2" fill="#FBF4E6" />
+          <path d="M16 27.5q7 2.2 11 7" fill="none" stroke="#FBF4E6" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">The Goldfinch</span>
+          <span class="brand-sub">Café &amp; Kitchen</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="menu-button" popovertarget="site-menu" aria-controls="site-menu" aria-expanded="false">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          Menu
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Menu</a></li>
+          <li><a href="this-week.html" aria-current="page">This Week</a></li>
+          <li><a href="manager.html">Manager Board (demo)</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="week-page wrap">
+      <p class="eyebrow" id="week-range"></p>
+      <h1>This week’s specials</h1>
+      <p class="lede">Published and sold-out dishes dated for the current week, Monday through Sunday. The list updates live if the kitchen changes the board.</p>
+      <div id="week-board" class="week-board" style="margin-top:1.2rem"></div>
+      <p id="week-empty" class="empty-state" hidden>No specials are listed for this week just yet.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">The Goldfinch</p>
+        <p>214 Bloom Street<br />Raleigh, NC 27604</p>
+        <p><a href="mailto:hello@goldfinchcafe.example">hello@goldfinchcafe.example</a><br />Mon–Sat, 8:00am–9:00pm · Closed Sunday</p>
+        <p class="footer-links"><a href="contact.html">Contact</a><a href="index.html#about-build">About this build</a></p>
+      </div>
+      <p class="footer-note">A demonstration with a fictional café and a fictional kitchen — not a real restaurant. Please do not enter personal emails or phone numbers.</p>
+    </div>
+  </footer>
+  <script type="module" src="js/week.js"></script>
+
+  <script src="js/nav.js"></script>
+</body>
+</html>

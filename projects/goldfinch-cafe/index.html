@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Goldfinch | Today’s specials on Bloom Street</title>
+  <meta name="description" content="A fictional Raleigh café whose daily specials board updates live when the kitchen publishes a dish." />
+  <link rel="canonical" href="https://maxroidrage.github.io/projects/goldfinch-cafe/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23E2A01A'/%3E%3Cpath fill='%231C1712' d='M12.5 31.5c1.2-8 8.6-11.4 15.2-8.6 1.2-4.2 7.2-5.4 9.6-1.6 2.6.2 4.4 2.6 3.2 5 2.2 1.2 2 4.6-1 5.4l-6.2.6c1.4 2.6-1.2 5.6-4.8 4.8-2.8 2.8-8.6 2-9.4-2.4-2.4-.6-5.2-2-6.6-3.2z'/%3E%3Cpath fill='%23C43C28' d='M40.4 20.2l5.4 2.2-5.4 2.2z'/%3E%3Ccircle cx='35.2' cy='19.6' r='2' fill='%23FBF4E6'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="portfolio-bar">
+    <div class="portfolio-bar-inner">
+      <a href="../">← All projects</a>
+      <span>Portfolio project by Bryan Sadler</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="The Goldfinch home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#E2A01A" />
+          <path fill="#1C1712" d="M12.5 31.5c1.2-8 8.6-11.4 15.2-8.6 1.2-4.2 7.2-5.4 9.6-1.6 2.6.2 4.4 2.6 3.2 5 2.2 1.2 2 4.6-1 5.4l-6.2.6c1.4 2.6-1.2 5.6-4.8 4.8-2.8 2.8-8.6 2-9.4-2.4-2.4-.6-5.2-2-6.6-3.2z" />
+          <path fill="#C43C28" d="M40.4 20.2l5.4 2.2-5.4 2.2z" />
+          <circle cx="35.2" cy="19.6" r="2" fill="#FBF4E6" />
+          <path d="M16 27.5q7 2.2 11 7" fill="none" stroke="#FBF4E6" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">The Goldfinch</span>
+          <span class="brand-sub">Café &amp; Kitchen</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="menu-button" popovertarget="site-menu" aria-controls="site-menu" aria-expanded="false">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          Menu
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html" aria-current="page">Menu</a></li>
+          <li><a href="this-week.html">This Week</a></li>
+          <li><a href="manager.html">Manager Board (demo)</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="home-hero wrap">
+      <p class="eyebrow">Bloom Street, Raleigh</p>
+      <h1>A neighborhood café with a board that changes before lunch does.</h1>
+      <p class="lede">The Goldfinch serves a short seasonal menu and a handful of daily specials from an open kitchen on Bloom Street. Today’s board below updates the moment the kitchen publishes a dish — no reprint, no phone tree.</p>
+      <p class="home-cta">
+        <a class="btn btn-primary" href="#todays-specials">See today’s specials</a>
+        <a class="btn btn-ghost" href="this-week.html">This week’s board</a>
+      </p>
+    </section>
+
+    <section class="section wrap" id="todays-specials" aria-labelledby="specials-heading">
+      <div class="specials-head">
+        <div>
+          <p class="eyebrow" id="specials-date"></p>
+          <h2 id="specials-heading">Today’s specials</h2>
+          <p class="lede">Live from the kitchen board. Sold-out dishes stay listed so you can see what went fast.</p>
+        </div>
+      </div>
+      <p id="specials-live" class="sr-only" aria-live="polite"></p>
+      <div id="specials-board" class="specials-board"></div>
+      <p id="specials-empty" class="empty-state" hidden>No specials are on the board for today just yet.</p>
+    </section>
+
+    <section class="menu-section wrap" aria-labelledby="menu-heading">
+      <h2 id="menu-heading">The regular menu</h2>
+      <p class="lede">A short list that stays put. Specials sit on the board above and change through the week.</p>
+
+      <div class="menu-group">
+        <h3 class="eyebrow" style="margin-bottom:0.7rem">Starters</h3>
+        <ul class="menu-grid">
+          <li class="menu-card"><div class="special-card-top"><h3>Chicory salad</h3><p class="price">$13</p></div><p>Bitter greens, toasted pecans, shaved apple, and a sorghum vinaigrette.</p></li>
+          <li class="menu-card"><div class="special-card-top"><h3>Cast-iron cornbread</h3><p class="price">$8</p></div><p>Whipped honey butter and a pinch of smoked salt.</p></li>
+          <li class="menu-card"><div class="special-card-top"><h3>Boiled peanuts</h3><p class="price">$7</p></div><p>Chili oil, lime, and plenty of napkins.</p></li>
+        </ul>
+      </div>
+
+      <div class="menu-group">
+        <h3 class="eyebrow" style="margin-bottom:0.7rem">Mains</h3>
+        <ul class="menu-grid">
+          <li class="menu-card"><div class="special-card-top"><h3>Seared trout</h3><p class="price">$26</p></div><p>Brown-butter potatoes, lemon, and wilted greens.</p></li>
+          <li class="menu-card"><div class="special-card-top"><h3>Goldfinch burger</h3><p class="price">$18</p></div><p>Chuck blend, house pickle, aged cheddar, and a toasted potato bun.</p></li>
+          <li class="menu-card"><div class="special-card-top"><h3>Farro bowl</h3><p class="price">$17</p></div><p>Roasted squash, herb yogurt, and a soft egg. Vegetarian.</p></li>
+          <li class="menu-card"><div class="special-card-top"><h3>Roast pork shoulder</h3><p class="price">$24</p></div><p>Carolina gold rice, pan juices, and a vinegar slaw.</p></li>
+        </ul>
+      </div>
+
+      <div class="menu-group">
+        <h3 class="eyebrow" style="margin-bottom:0.7rem">Desserts &amp; drinks</h3>
+        <ul class="menu-grid">
+          <li class="menu-card"><div class="special-card-top"><h3>Buttermilk pie</h3><p class="price">$10</p></div><p>A thin slice, a little nutmeg, and unsweetened cream.</p></li>
+          <li class="menu-card"><div class="special-card-top"><h3>Chocolate rye cookie</h3><p class="price">$5</p></div><p>Sea salt on top, still a little warm if the timing is kind.</p></li>
+          <li class="menu-card"><div class="special-card-top"><h3>Drip coffee or house cola</h3><p class="price">$4</p></div><p>Bottomless coffee until 2pm. Cola made with citrus peel and warm spice.</p></li>
+          <li class="menu-card"><div class="special-card-top"><h3>Sparkling tea or cider</h3><p class="price">$5–9</p></div><p>Jasmine spritz or a dry natural cider from the cooler.</p></li>
+        </ul>
+      </div>
+      <p class="hours-note">Open Monday through Saturday, 8:00am–9:00pm. Closed Sunday. The kitchen is fictional — a portfolio demonstration, not a real restaurant.</p>
+    </section>
+
+    <section class="auto-section wrap" aria-labelledby="auto-heading">
+      <div class="auto-panel">
+        <h2 id="auto-heading">Automation log</h2>
+        <p class="lede">What actually happened the last time a special was published. Steps are only marked when the work really ran — this panel will not pretend a sheet row or email went out if they have not.</p>
+        <ol class="auto-log">
+          <li class="auto-step" data-step="1" data-idle-meta="Waiting for a special to be published from the manager board.">
+            <span class="step-num">1</span>
+            <div>
+              <p class="step-title">Special published</p>
+              <p class="step-meta">Waiting for a special to be published from the manager board.</p>
+            </div>
+            <span class="step-flag">Waiting</span>
+          </li>
+          <li class="auto-step" data-step="2" data-idle-meta="The public board updates live when a special is published or marked sold out.">
+            <span class="step-num">2</span>
+            <div>
+              <p class="step-title">Menu board updated</p>
+              <p class="step-meta">The public board updates live when a special is published or marked sold out.</p>
+            </div>
+            <span class="step-flag">Waiting</span>
+          </li>
+          <li class="auto-step" data-step="3" data-idle-meta="A server-side hook will append a row to the Goldfinch Café Specials sheet once the existing Apps Script web app is updated. That hop is not live yet.">
+            <span class="step-num">3</span>
+            <div>
+              <p class="step-title">Logged to the Specials sheet</p>
+              <p class="step-meta">A server-side hook will append a row to the Goldfinch Café Specials sheet once the existing Apps Script web app is updated. That hop is not live yet.</p>
+            </div>
+            <span class="step-flag">Waiting</span>
+          </li>
+          <li class="auto-step" data-step="4" data-idle-meta="A Zap will send a branded “Today’s specials” email to a stand-in subscriber when that sheet row appears. The email hop is not live yet.">
+            <span class="step-num">4</span>
+            <div>
+              <p class="step-title">Subscriber email sent by the Zap</p>
+              <p class="step-meta">A Zap will send a branded “Today’s specials” email to a stand-in subscriber when that sheet row appears. The email hop is not live yet.</p>
+            </div>
+            <span class="step-flag">Waiting</span>
+          </li>
+          <li class="auto-step is-ready" data-step="5" data-idle-meta="A square graphic and a caption can be generated on the manager board. Nothing is posted to a social account.">
+            <span class="step-num">5</span>
+            <div>
+              <p class="step-title">Social graphic and caption ready</p>
+              <p class="step-meta">A square graphic and a caption can be generated on the manager board. Nothing is posted to a social account.</p>
+            </div>
+            <span class="step-flag">Ready in-browser</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="about-build" id="about-build">
+      <div class="about-build-inner">
+        <details>
+          <summary>About this build</summary>
+          <div class="about-build-body">
+            <p>A workflow I’ve built for restaurants and cafés: the kitchen publishes a daily special, the public menu board updates immediately, a row can be logged to a Specials sheet, a subscriber email can follow from a Zap, and a shareable social graphic is ready in the browser — without a manager copying the same dish into a website, a spreadsheet, an inbox, and a design tool.</p>
+            <h3>The problem</h3>
+            <p>Specials often live on a chalkboard, in a group chat, and in a social caption that someone writes later. The website lags behind. Guests see yesterday’s dish, the sheet is missing a row, and a sold-out item stays listed as available until someone remembers to take it down.</p>
+            <h3>The solution</h3>
+            <p>This site is a public face for that workflow. Managers enter a dish, a short description, a price, a category, dietary tags, the date, and a status on a demo board. <strong>Publishing</strong> pushes the special live to today’s board through Supabase Realtime, including in another open tab. Marking it <strong>Sold out</strong> updates that state live as well. Drafts stay off the public board.</p>
+            <p>A server-side hook is written to append one row to the Google Sheet <strong>Goldfinch Café Specials</strong> (tab: Today’s Specials) when a special is first published. A second Zap is set up to send a branded “Today’s specials” email when that row appears. Because the form does not collect guest emails, the message is sent only to <strong>bryanwsadler@gmail.com</strong> as a stand-in subscriber. The hook is not armed until the existing Apps Script web app is updated to accept a <code>type</code> field — until then, this page will not claim that a sheet row or email went out.</p>
+            <p>The manager board can already draw a 1080×1080 social graphic and a template caption in the browser, with a hook ready for an AI-written caption later. Nothing is posted to a real social account. Hook credentials stay in Supabase Vault — never in this static site.</p>
+            <p>The café, kitchen, and Bloom Street address on these pages are fictional, so the workflow can be tried without using a real business or real guest data. Please do not enter emails or phone numbers.</p>
+            <h3>Tech</h3>
+            <ul>
+              <li><strong>Supabase</strong> stores the specials, enforces row-level security and rate limits, and pushes live changes over Realtime.</li>
+              <li><strong>Vanilla HTML, CSS, and JavaScript</strong> — static files with no build step, hosted on GitHub Pages.</li>
+              <li>Social graphics are drawn on a <strong>canvas</strong> in the browser. Captions are template-based today, with a single <code>writeCaption()</code> function left as the place an LLM can plug in later.</li>
+            </ul>
+            <h3>The planned Zap</h3>
+            <p>Webhooks by Zapier is still a Premium app, so this pipeline does not use a Catch Hook. The durable Free-plan pattern is the same one used on Wren &amp; Watt: a server-side append to the sheet when a special is published, then a two-step Zap with trigger <strong>Google Sheets → New Spreadsheet Row</strong> (instant, personal Drive, not Team Drive) and action <strong>Gmail → Send Email</strong>. Appends are de-duplicated by special id and capped at five successful sends per hour so a busy demo cannot burn the monthly task allotment.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">The Goldfinch</p>
+        <p>214 Bloom Street<br />Raleigh, NC 27604</p>
+        <p><a href="mailto:hello@goldfinchcafe.example">hello@goldfinchcafe.example</a><br />Mon–Sat, 8:00am–9:00pm · Closed Sunday</p>
+        <p class="footer-links"><a href="contact.html">Contact</a><a href="index.html#about-build">About this build</a></p>
+      </div>
+      <p class="footer-note">A demonstration with a fictional café and a fictional kitchen — not a real restaurant. Please do not enter personal emails or phone numbers.</p>
+    </div>
+  </footer>
+  <script type="module" src="js/public.js"></script>
+
+  <script src="js/nav.js"></script>
+</body>
+</html>

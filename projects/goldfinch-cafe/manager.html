@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manager Board (demo) | The Goldfinch</title>
+  <meta name="description" content="Demo kitchen board for publishing daily specials at The Goldfinch. Portfolio only." />
+  <link rel="canonical" href="https://maxroidrage.github.io/projects/goldfinch-cafe/manager.html" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23E2A01A'/%3E%3Cpath fill='%231C1712' d='M12.5 31.5c1.2-8 8.6-11.4 15.2-8.6 1.2-4.2 7.2-5.4 9.6-1.6 2.6.2 4.4 2.6 3.2 5 2.2 1.2 2 4.6-1 5.4l-6.2.6c1.4 2.6-1.2 5.6-4.8 4.8-2.8 2.8-8.6 2-9.4-2.4-2.4-.6-5.2-2-6.6-3.2z'/%3E%3Cpath fill='%23C43C28' d='M40.4 20.2l5.4 2.2-5.4 2.2z'/%3E%3Ccircle cx='35.2' cy='19.6' r='2' fill='%23FBF4E6'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="portfolio-bar">
+    <div class="portfolio-bar-inner">
+      <a href="../">← All projects</a>
+      <span>Portfolio project by Bryan Sadler</span>
+    </div>
+  </div>
+  <div class="demo-banner">
+    <p>Portfolio demo — fictional café, rate-limited form, and no real guest data. Do not enter emails or phone numbers.</p>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="The Goldfinch home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#E2A01A" />
+          <path fill="#1C1712" d="M12.5 31.5c1.2-8 8.6-11.4 15.2-8.6 1.2-4.2 7.2-5.4 9.6-1.6 2.6.2 4.4 2.6 3.2 5 2.2 1.2 2 4.6-1 5.4l-6.2.6c1.4 2.6-1.2 5.6-4.8 4.8-2.8 2.8-8.6 2-9.4-2.4-2.4-.6-5.2-2-6.6-3.2z" />
+          <path fill="#C43C28" d="M40.4 20.2l5.4 2.2-5.4 2.2z" />
+          <circle cx="35.2" cy="19.6" r="2" fill="#FBF4E6" />
+          <path d="M16 27.5q7 2.2 11 7" fill="none" stroke="#FBF4E6" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">The Goldfinch</span>
+          <span class="brand-sub">Café &amp; Kitchen</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="menu-button" popovertarget="site-menu" aria-controls="site-menu" aria-expanded="false">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          Menu
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Menu</a></li>
+          <li><a href="this-week.html">This Week</a></li>
+          <li><a href="manager.html" aria-current="page">Manager Board (demo)</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="admin-grid wrap">
+      <div class="panel">
+        <p class="eyebrow">Kitchen demo</p>
+        <h1>Manager Board</h1>
+        <p class="lede">Publish a special to push it onto today’s public board. Mark one sold out to see that state update live. This is a portfolio demo — don’t enter real guest information. Submissions are limited to five from this browser per hour.</p>
+        <form class="special-form" id="special-form">
+          <div class="field">
+            <label for="dish_name">Dish name</label>
+            <input id="dish_name" name="dish_name" type="text" maxlength="80" required autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="description">Short description</label>
+            <textarea id="description" name="description" maxlength="280" required></textarea>
+            <p class="hint">Up to 280 characters. No emails or phone numbers.</p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="price">Price (USD)</label>
+              <input id="price" name="price" type="number" min="0" max="99999" step="0.01" required />
+            </div>
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category" required>
+                <option value="starter">Starter</option>
+                <option value="main">Main</option>
+                <option value="dessert">Dessert</option>
+                <option value="drink">Drink</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label" id="tags-label">Dietary tags</span>
+            <div class="tag-fields" role="group" aria-labelledby="tags-label">
+              <label><input type="checkbox" name="dietary_tags" value="V" /> Vegetarian</label>
+              <label><input type="checkbox" name="dietary_tags" value="VG" /> Vegan</label>
+              <label><input type="checkbox" name="dietary_tags" value="GF" /> Gluten-free</label>
+              <label><input type="checkbox" name="dietary_tags" value="spicy" /> Spicy</label>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="available_on">Available date</label>
+              <input id="available_on" name="available_on" type="date" required />
+            </div>
+            <div class="field">
+              <label for="status">Status</label>
+              <select id="status" name="status">
+                <option value="draft">Draft</option>
+                <option value="published" selected>Published</option>
+                <option value="sold_out">Sold out</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Save special</button>
+            <p class="form-message" id="form-message" role="status"></p>
+          </div>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>On this board</h2>
+        <p class="lede">Seed specials are included so you can mark one sold out. Specials you add in this browser also appear here.</p>
+        <div id="admin-list" class="admin-list"></div>
+        <p id="admin-empty" class="empty-state" hidden>No specials to manage just yet.</p>
+      </div>
+    </section>
+
+    <section class="social-section wrap" id="social-panel" hidden>
+      <div class="panel">
+        <p class="eyebrow">Shareable, not posted</p>
+        <h2>Social graphic and caption</h2>
+        <p class="lede" id="social-meta">A 1080×1080 image drawn in the browser, plus a template caption. Nothing is sent to a social account.</p>
+        <div class="social-layout">
+          <div>
+            <canvas id="social-canvas" width="1080" height="1080" aria-label="Social graphic preview"></canvas>
+          </div>
+          <div>
+            <label for="social-caption">Caption</label>
+            <textarea id="social-caption" readonly></textarea>
+            <p class="hint">Template-based for now. A later pass can swap in an AI-written caption without changing this page.</p>
+            <div class="form-actions" style="margin-top:0.8rem">
+              <button type="button" class="btn btn-primary" id="download-graphic">Download graphic</button>
+              <button type="button" class="btn btn-ghost" id="copy-caption">Copy caption</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">The Goldfinch</p>
+        <p>214 Bloom Street<br />Raleigh, NC 27604</p>
+        <p><a href="mailto:hello@goldfinchcafe.example">hello@goldfinchcafe.example</a><br />Mon–Sat, 8:00am–9:00pm · Closed Sunday</p>
+        <p class="footer-links"><a href="contact.html">Contact</a><a href="index.html#about-build">About this build</a></p>
+      </div>
+      <p class="footer-note">A demonstration with a fictional café and a fictional kitchen — not a real restaurant. Please do not enter personal emails or phone numbers.</p>
+    </div>
+  </footer>
+  <script type="module" src="js/admin.js"></script>
+
+  <script src="js/nav.js"></script>
+</body>
+</html>

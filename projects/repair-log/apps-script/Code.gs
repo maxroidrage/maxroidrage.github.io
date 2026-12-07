@@ -1,21 +1,32 @@
 /**
- * Wren & Watt — append a completed job to the Repair Log sheet.
+ * Shared web app for portfolio demos.
  *
- * Deploy this as a Web app from the spreadsheet:
- *  1. Open the sheet, then Extensions → Apps Script.
- *  2. Paste this file, set SHARED_SECRET to a long random string
- *     (the same value you will store in Supabase Vault).
- *  3. Deploy → New deployment → Type: Web app.
- *     Execute as: Me
- *     Who has access: Anyone
- *     (The shared secret is what authorizes the request.
- *      Do not put this URL in the public website.)
- *  4. Copy the web app URL into Supabase Vault (and tell the agent
- *     so the database trigger can be turned on).
+ * Backward compatible with the Wren & Watt repair-log flow: if the
+ * payload has no type, or type is "repair_job", a row is appended to
+ * the Repair Log "Completed Jobs" tab (same columns as before).
+ *
+ * If type is "special", a row is appended to Goldfinch Café Specials,
+ * tab "Today's Specials".
+ *
+ * IMPORTANT when updating an existing deployment:
+ *  - Keep the SHARED_SECRET already in this Apps Script project.
+ *    Do not replace it with the placeholder below.
+ *  - Deploy → Manage deployments → edit the existing web app →
+ *    Version: New version → Deploy. The URL stays the same, so
+ *    Supabase Vault does not need to change.
  */
-const SPREADSHEET_ID = "18tkwskt43qgr3iqJbfMTK6Lj8gqjV6rOZ2qND3KhyMI";
-const SHEET_NAME = "Completed Jobs";
+const REPAIR_SPREADSHEET_ID = "18tkwskt43qgr3iqJbfMTK6Lj8gqjV6rOZ2qND3KhyMI";
+const REPAIR_SHEET_NAME = "Completed Jobs";
+const SPECIALS_SPREADSHEET_ID = "1TP-3FzaNxmR8HtmGKvzon2WjXusIl4zi9k9bUr2LT5Q";
+const SPECIALS_SHEET_NAME = "Today's Specials";
+
+// Keep the secret already stored in the live Apps Script project.
+// The value in this repo file is a placeholder only.
 const SHARED_SECRET = "REPLACE_WITH_A_LONG_RANDOM_SECRET";
+
+// Aliases so older notes that mention these names still read correctly.
+const SPREADSHEET_ID = REPAIR_SPREADSHEET_ID;
+const SHEET_NAME = REPAIR_SHEET_NAME;
 
 function doPost(e) {
   const output = ContentService.createTextOutput;
@@ -31,24 +42,54 @@ function doPost(e) {
       return json({ ok: false, error: "unauthorized" });
     }
 
-    const row = [
-      payload.logged_at || "",
-      payload.job_id || "",
-      payload.employee || "",
-      payload.appliance_type || "",
-      payload.model_number || "",
-      payload.notes || "",
-      payload.completed_on || "",
-      payload.status || "completed",
-    ];
-
-    const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_NAME);
-    if (!sheet) {
-      return json({ ok: false, error: "sheet not found" });
+    const type = String(payload.type || "repair_job").toLowerCase();
+    if (type === "special") {
+      return appendSpecial(payload, json);
     }
-    sheet.appendRow(row);
-    return json({ ok: true });
+    return appendRepairJob(payload, json);
   } catch (err) {
     return json({ ok: false, error: String(err) });
   }
+}
+
+function appendRepairJob(payload, json) {
+  const row = [
+    payload.logged_at || "",
+    payload.job_id || "",
+    payload.employee || "",
+    payload.appliance_type || "",
+    payload.model_number || "",
+    payload.notes || "",
+    payload.completed_on || "",
+    payload.status || "completed",
+  ];
+  const sheet = SpreadsheetApp.openById(REPAIR_SPREADSHEET_ID).getSheetByName(REPAIR_SHEET_NAME);
+  if (!sheet) {
+    return json({ ok: false, error: "sheet not found" });
+  }
+  sheet.appendRow(row);
+  return json({ ok: true, type: "repair_job" });
+}
+
+function appendSpecial(payload, json) {
+  const tags = Array.isArray(payload.dietary_tags)
+    ? payload.dietary_tags.join(", ")
+    : (payload.dietary_tags || "");
+  const row = [
+    payload.logged_at || "",
+    payload.special_id || "",
+    payload.dish_name || "",
+    payload.description || "",
+    payload.price || "",
+    payload.category || "",
+    tags,
+    payload.available_on || "",
+    payload.status || "published",
+  ];
+  const sheet = SpreadsheetApp.openById(SPECIALS_SPREADSHEET_ID).getSheetByName(SPECIALS_SHEET_NAME);
+  if (!sheet) {
+    return json({ ok: false, error: "specials sheet not found" });
+  }
+  sheet.appendRow(row);
+  return json({ ok: true, type: "special" });
 }

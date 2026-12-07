@@ -28,7 +28,12 @@
   --shadow: 0 12px 32px rgba(28, 25, 22, 0.08);
   --header-h: 4.25rem;
   --max: 1120px;
+  --page-pad: 1.25rem;
+  --page-pad-sm: 1rem;
+  --section-top: 2.4rem;
+  --section-top-sm: 1.6rem;
 }
+
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -83,7 +88,7 @@ a { color: var(--copper-deep); }
 .portfolio-bar-inner{
   max-width:var(--max);
   margin:0 auto;
-  padding:0.6rem 1.25rem;
+  padding:0.6rem var(--page-pad);
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -109,7 +114,7 @@ a { color: var(--copper-deep); }
   max-width: var(--max);
   margin: 0 auto;
   min-height: var(--header-h);
-  padding: 0.7rem 1.25rem;
+  padding: 0.7rem var(--page-pad);
   display: flex;
   align-items: center;
   gap: 1.25rem;
@@ -318,9 +323,36 @@ h2 { font-size: 1.45rem; }
   margin: 0.7rem 0 0;
 }
 
+/* Shared page container and first-section offset.
+   Area Checker (.hero, .workspace, .log-section) is the reference. */
+.wrap,
+.hero,
+.workspace,
+.log-section,
+.services,
+.header-inner,
+.portfolio-bar-inner,
+.about-build-inner,
+.footer-inner {
+  max-width: var(--max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--page-pad);
+  padding-right: var(--page-pad);
+}
+
+.hero,
+.home-hero,
+.jobs,
+.contact-page,
+.admin-grid {
+  padding-top: var(--section-top);
+}
+
 /* Hero / jobs */
 .jobs {
-  padding: 2.4rem 0 1.2rem;
+  padding-top: var(--section-top);
+  padding-bottom: 1.2rem;
 }
 .jobs-head {
   display: flex;
@@ -597,7 +629,8 @@ h2 { font-size: 1.45rem; }
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: 1.4rem;
-  padding: 2.2rem 0 2.6rem;
+  padding-top: var(--section-top);
+  padding-bottom: 2.6rem;
   align-items: start;
 }
 .panel {
@@ -750,7 +783,7 @@ textarea { min-height: 7rem; resize: vertical; }
 .about-build-inner{
   max-width:var(--max);
   margin:0 auto;
-  padding:0 1.25rem;
+  padding:0 var(--page-pad);
 }
 .about-build details{
   background:var(--surface);
@@ -796,7 +829,7 @@ textarea { min-height: 7rem; resize: vertical; }
 .footer-inner {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 var(--page-pad);
   display: grid;
   grid-template-columns: 1fr 1.2fr;
   gap: 1.5rem;
@@ -823,24 +856,37 @@ textarea { min-height: 7rem; resize: vertical; }
   .admin-grid, .footer-inner { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  .header-inner, .wrap, .portfolio-bar-inner, .about-build-inner, .footer-inner {
-    padding-left: 1rem;
-    padding-right: 1rem;
+  .wrap,
+  .hero,
+  .workspace,
+  .log-section,
+  .services,
+  .header-inner,
+  .portfolio-bar-inner,
+  .about-build-inner,
+  .footer-inner {
+    padding-left: var(--page-pad-sm);
+    padding-right: var(--page-pad-sm);
+  }
+  .hero,
+  .home-hero,
+  .jobs,
+  .contact-page,
+  .admin-grid {
+    padding-top: var(--section-top-sm);
   }
   .field-row { grid-template-columns: 1fr; }
 }
 
 
 /* ===== Area checker (from the original service-area page) ===== */
-/* Hero / form */
-.hero, .workspace, .log-section, .services, .footer-inner {
+/* Hero / form — horizontal inset comes from the shared container rule */
+.hero, .workspace, .log-section, .services {
   max-width: var(--max);
   margin: 0 auto;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
 }
 
-.hero { padding-top: 2.4rem; padding-bottom: 0.5rem; }
+.hero { padding-bottom: 0.5rem; }
 
 .eyebrow {
   margin: 0 0 0.55rem;
@@ -1285,11 +1331,6 @@ textarea { min-height: 7rem; resize: vertical; }
   #map { height: 20rem; }
 }
 @media (max-width: 560px) {
-  .hero, .workspace, .log-section, .services {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-  .hero { padding-top: 1.6rem; }
   .form-row { flex-direction: column; }
   .form-row button[type="submit"] { width: 100%; }
   .stat-grid { grid-template-columns: 1fr; }
@@ -1347,7 +1388,7 @@ textarea { min-height: 7rem; resize: vertical; }
 
 /* ===== Combined site: landing and contact ===== */
 .home-hero {
-  padding: 2.6rem 0 1.2rem;
+  padding-bottom: 1.2rem;
 }
 .home-hero h1 {
   font-family: var(--font-display);
@@ -1408,7 +1449,7 @@ textarea { min-height: 7rem; resize: vertical; }
 .area-summary { margin-top: 1rem; }
 .teaser-empty { color: var(--ink-soft); }
 
-.contact-page { padding: 2.4rem 0 2.6rem; }
+.contact-page { padding-bottom: 2.6rem; }
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Copperline Makers Fair | Tickets for a day in the Freight Shed</title>
+  <meta name="description" content="A fictional Durham makers fair with live seat counts, QR tickets, and a demo check-in desk." />
+  <link rel="canonical" href="https://maxroidrage.github.io/projects/copperline-fair/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231F6F68'/%3E%3Cpath fill='none' stroke='%23F1EFE8' stroke-width='2.2' stroke-linecap='round' d='M10 34h28M12 30c8-14 16-14 24 0'/%3E%3Ccircle cx='24' cy='16' r='3.2' fill='%23E85D3A'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Sora:wght@400;500;600;700&amp;family=Syne:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/event.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="portfolio-bar">
+    <div class="portfolio-bar-inner">
+      <a href="../">← All projects</a>
+      <span>Portfolio project by Bryan Sadler</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Copperline Makers Fair home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#1F6F68" />
+          <path d="M10 34h28M12 30c8-14 16-14 24 0" fill="none" stroke="#F1EFE8" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="24" cy="16" r="3.2" fill="#E85D3A" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Copperline</span>
+          <span class="brand-sub">Makers Fair</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="menu-button" popovertarget="site-menu" aria-controls="site-menu" aria-expanded="false">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          Menu
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html" aria-current="page">Event</a></li>
+          <li><a href="index.html#schedule">Schedule</a></li>
+          <li><a href="index.html#register">Register</a></li>
+          <li><a href="check-in.html">Check-in (demo)</a></li>
+          <li><a href="index.html#about-build">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="home-hero wrap">
+      <p class="eyebrow">Durham, North Carolina</p>
+      <h1>One Saturday in the Freight Shed for people who make things.</h1>
+      <p class="lede">Copperline is a fictional one-day makers fair under the long roof at 88 Copperline Way. The seat count below updates live as people register. After you sign up, you get a ticket with a QR code — no email address required on this form.</p>
+      <ul class="hero-meta">
+        <li><strong id="event-date-label">Saturday, April 17, 2027</strong></li>
+        <li>10:00am–6:00pm</li>
+        <li>The Freight Shed, 88 Copperline Way</li>
+      </ul>
+      <p class="home-cta">
+        <a class="btn btn-primary" href="#register">Get a ticket</a>
+        <a class="btn btn-ghost" href="#schedule">See the schedule</a>
+      </p>
+    </section>
+
+    <section class="section wrap" id="seats" aria-labelledby="seats-heading">
+      <h2 id="seats-heading">Seats remaining</h2>
+      <p class="lede">A live count from the registration desk. Sold-out types stay listed so you can see what went first.</p>
+      <p id="seats-live" class="sr-only" aria-live="polite"></p>
+      <div class="seats-panel">
+        <div class="seats-total">
+          <p class="seats-kicker">Open tickets</p>
+          <p class="seats-number" id="seats-total">—</p>
+          <p class="seats-note" id="seats-total-note">Loading live counts…</p>
+        </div>
+        <div class="seats-card">
+          <p class="seats-kicker">General</p>
+          <p class="seats-number" id="seats-general">—</p>
+          <p class="seats-note">of 40</p>
+        </div>
+        <div class="seats-card">
+          <p class="seats-kicker">VIP</p>
+          <p class="seats-number" id="seats-vip">—</p>
+          <p class="seats-note">of 12</p>
+        </div>
+        <div class="seats-card">
+          <p class="seats-kicker">Volunteer</p>
+          <p class="seats-number" id="seats-volunteer">—</p>
+          <p class="seats-note">of 8</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="schedule" aria-labelledby="schedule-heading">
+      <h2 id="schedule-heading">Saturday’s schedule</h2>
+      <div class="agenda">
+        <article class="agenda-row">
+          <p class="agenda-time">10:00am</p>
+          <div>
+            <h3>Doors and first coffee</h3>
+            <p>The shed opens. Makers are already at their benches; coffee is on the yard table.</p>
+          </div>
+        </article>
+        <article class="agenda-row">
+          <p class="agenda-time">11:00am</p>
+          <div>
+            <h3>What we made this winter</h3>
+            <p>Short opening talks from Hearthloom, Spoke &amp; Snip, and Meadowvolt.</p>
+          </div>
+        </article>
+        <article class="agenda-row">
+          <p class="agenda-time">12:30pm</p>
+          <div>
+            <h3>Lunch in the shed yard</h3>
+            <p>A simple table — bring a sandwich or buy a bowl from the pop-up kitchen.</p>
+          </div>
+        </article>
+        <article class="agenda-row">
+          <p class="agenda-time">1:30pm</p>
+          <div>
+            <h3>Bench talks</h3>
+            <p>Rotating 20-minute demos at each stall. VIP ticket holders have a reserved bench.</p>
+          </div>
+        </article>
+        <article class="agenda-row">
+          <p class="agenda-time">3:00pm</p>
+          <div>
+            <h3>Repair cafe</h3>
+            <p>Bring a small tool or lamp. Volunteers help with basic fixes; no drop-off repairs.</p>
+          </div>
+        </article>
+        <article class="agenda-row">
+          <p class="agenda-time">4:30pm</p>
+          <div>
+            <h3>Prize table and close</h3>
+            <p>A few shop credits, then the floor wraps at 6:00pm.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="makers" aria-labelledby="makers-heading">
+      <h2 id="makers-heading">Makers on the floor</h2>
+      <p class="lede">Every name here is fictional — invented so the fair has a face, not so it could be mistaken for a real market.</p>
+      <div class="makers">
+        <article class="maker-card">
+          <h3>Hearthloom Ceramics</h3>
+          <p>Stoneware bowls and a short throwing demo at the back wall.</p>
+        </article>
+        <article class="maker-card">
+          <h3>Spoke &amp; Snip Letterpress</h3>
+          <p>Posters, place cards, and a tabletop press you can watch cycle.</p>
+        </article>
+        <article class="maker-card">
+          <h3>Meadowvolt</h3>
+          <p>Small-run lamps and a bench for battery swaps and soldering questions.</p>
+        </article>
+        <article class="maker-card">
+          <h3>Bindery Noon</h3>
+          <p>Hand-sewn notebooks and a simple pamphlet-stitch workshop at 2:00pm.</p>
+        </article>
+        <article class="maker-card">
+          <h3>Riverclay Studio</h3>
+          <p>Tiles and jewelry from a shared clay practice just east of the river.</p>
+        </article>
+        <article class="maker-card">
+          <h3>Narrowpath Wood</h3>
+          <p>Spoons, cutting boards, and a quiet corner for grain-and-finish talk.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="register" aria-labelledby="register-heading">
+      <h2 id="register-heading">Register for a ticket</h2>
+      <div class="register-grid">
+        <form class="special-form" id="register-form" novalidate>
+          <p>
+            <label for="display_name">First name or nickname <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="display_name" name="display_name" required maxlength="40" autocomplete="nickname" enterkeyhint="next" aria-describedby="display_name-hint display_name-error" />
+            <span class="field-hint" id="display_name-hint">This is printed on your ticket. Please do not enter an email or phone number.</span>
+            <span class="field-error" id="display_name-error" role="status"></span>
+          </p>
+          <fieldset class="ticket-types">
+            <legend>Ticket type <span class="req" aria-hidden="true">*</span></legend>
+            <label class="ticket-choice">
+              <input type="radio" name="ticket_type" value="general" />
+              <span><strong>General</strong><span>Full-day floor access. Complimentary for this demo — no payment is collected.</span></span>
+            </label>
+            <label class="ticket-choice">
+              <input type="radio" name="ticket_type" value="vip" />
+              <span><strong>VIP</strong><span>Early entry at 9:30am and a reserved bench at the afternoon talks.</span></span>
+            </label>
+            <label class="ticket-choice">
+              <input type="radio" name="ticket_type" value="volunteer" />
+              <span><strong>Volunteer</strong><span>A shift ticket. Volunteers get lunch and a closing-table credit.</span></span>
+            </label>
+            <span class="field-error" id="ticket_type-error" role="status"></span>
+          </fieldset>
+          <p>
+            <label for="interest">What do you want to see? <span class="field-hint">(optional)</span></label>
+            <input type="text" id="interest" name="interest" maxlength="80" aria-describedby="interest-error" />
+            <span class="field-error" id="interest-error" role="status"></span>
+          </p>
+          <p class="demo-note">This form does not collect an email address. When the sheet-and-email hop is armed, a ticket confirmation is sent only to <strong>bryanwsadler@gmail.com</strong> as a stand-in inbox — not to guests.</p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="register-submit">Get my ticket</button>
+            <p class="form-message" id="form-message" role="status"></p>
+          </div>
+        </form>
+        <aside>
+          <p class="lede">Your ticket includes a QR code generated in the browser and a downloadable calendar file for April 17. Check-in staff can scan the code or type the ticket number at the demo desk.</p>
+          <p><a class="btn btn-ghost" href="check-in.html">Open the check-in desk</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="auto-section wrap" aria-labelledby="auto-heading">
+      <div class="auto-panel">
+        <h2 id="auto-heading">Automation log</h2>
+        <p class="lede">What actually happened the last time someone registered. Steps are only marked when the work really ran — this panel will not pretend a sheet row or email went out if they have not.</p>
+        <ol class="auto-log">
+          <li class="auto-step" data-step="1" data-idle-meta="Waiting for a registration from the form on this page.">
+            <span class="step-num">1</span>
+            <div>
+              <p class="step-title">Registration received</p>
+              <p class="step-meta">Waiting for a registration from the form on this page.</p>
+            </div>
+            <span class="step-flag">Waiting</span>
+          </li>
+          <li class="auto-step" data-step="2" data-idle-meta="A ticket number and an unguessable QR token are issued as soon as the registration is saved.">
+            <span class="step-num">2</span>
+            <div>
+              <p class="step-title">Ticket issued with a QR code</p>
+              <p class="step-meta">A ticket number and an unguessable QR token are issued as soon as the registration is saved.</p>
+            </div>
+            <span class="step-flag">Waiting</span>
+          </li>
+          <li class="auto-step" data-step="3" data-idle-meta="A server-side hook will append a row to the Copperline Makers Fair Registrations sheet once the existing Apps Script web app is updated. That hop is not live yet.">
+            <span class="step-num">3</span>
+            <div>
+              <p class="step-title">Logged to the Registrations sheet</p>
+              <p class="step-meta">A server-side hook will append a row to the Copperline Makers Fair Registrations sheet once the existing Apps Script web app is updated. That hop is not live yet.</p>
+            </div>
+            <span class="step-flag">Waiting</span>
+          </li>
+          <li class="auto-step" data-step="4" data-idle-meta="A Zap will send a branded ticket confirmation to a stand-in inbox when that sheet row appears. The email hop is not live yet.">
+            <span class="step-num">4</span>
+            <div>
+              <p class="step-title">Confirmation email sent by the Zap</p>
+              <p class="step-meta">A Zap will send a branded ticket confirmation to a stand-in inbox when that sheet row appears. The email hop is not live yet.</p>
+            </div>
+            <span class="step-flag">Waiting</span>
+          </li>
+          <li class="auto-step is-ready" data-step="5" data-idle-meta="The demo check-in desk can scan or type a ticket code and will reject a duplicate scan.">
+            <span class="step-num">5</span>
+            <div>
+              <p class="step-title">Check-in desk ready</p>
+              <p class="step-meta">The demo check-in desk can scan or type a ticket code and will reject a duplicate scan.</p>
+            </div>
+            <span class="step-flag">Ready</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="about-build" id="about-build">
+      <div class="about-build-inner">
+        <details>
+          <summary>About this build</summary>
+          <div class="about-build-body">
+            <p>A workflow I’ve built for events and ticketing desks: someone registers, a ticket with a QR code is issued immediately, a row can be logged to a Registrations sheet, a confirmation email can follow from a Zap, and door staff can scan or type the code without a shared spreadsheet open on a phone.</p>
+            <h3>The problem</h3>
+            <p>Small events often juggle a form, a spreadsheet, a confirmation email, and a paper list at the door. Seat counts lag. Ticket numbers get reused. A guest shows a screenshot of someone else’s pass, and there is no reliable way to mark it used.</p>
+            <h3>The solution</h3>
+            <p>This site is a public face for that workflow. Guests enter a first name or nickname, a ticket type, and an optional interest. <strong>Registering</strong> issues an unguessable ticket token (not a sequential id) and a short ticket number, then opens a ticket page with a QR code generated in the browser, a PNG download, and an add-to-calendar file. The seats-remaining counters update live through Supabase Realtime, including in another open tab.</p>
+            <p>The demo check-in desk can scan that QR with the device camera or accept a typed ticket number. A security-definer RPC validates the token, marks the ticket checked in, and rejects a second scan with the time of the first check-in. The public site never lists attendee names; the door list shows ticket numbers, types, and times only.</p>
+            <p>A server-side hook is written to append one row to the Google Sheet <strong>Copperline Makers Fair Registrations</strong> (tab: Registrations) when a ticket is first issued. A Zap is set up to send a branded confirmation to <strong>bryanwsadler@gmail.com</strong> as a stand-in inbox, with the ticket number and a link to the ticket page. Because the form does not collect guest emails, nothing is sent to attendees. The hook is not armed until the existing Apps Script web app is updated to accept a <code>type</code> of <code>registration</code> — until then, this page will not claim that a sheet row or email went out.</p>
+            <p>The fair, the Freight Shed, and the Copperline Way address are fictional, so the workflow can be tried without using a real event or real guest data. Please do not enter emails or phone numbers.</p>
+            <h3>Tech</h3>
+            <ul>
+              <li><strong>Supabase</strong> stores tickets, enforces row-level security, capacity, and rate limits, and pushes live seat counts over Realtime. Check-in and registration go through RPCs, not open table writes.</li>
+              <li><strong>Vanilla HTML, CSS, and JavaScript</strong> — static files with no build step, hosted on GitHub Pages.</li>
+              <li>QR codes are drawn in the browser with a small vendored library. Check-in uses the <strong>BarcodeDetector</strong> API where it exists, with a jsQR fallback, or a typed ticket number.</li>
+            </ul>
+            <h3>The planned Zap</h3>
+            <p>Webhooks by Zapier is still a Premium app, so this pipeline does not use a Catch Hook. The durable Free-plan pattern is the same one used on Wren &amp; Watt and The Goldfinch: a server-side append to the sheet when a ticket is issued, then a two-step Zap with trigger <strong>Google Sheets → New Spreadsheet Row</strong> (instant, personal Drive) and action <strong>Gmail → Send Email</strong>. Appends will be de-duplicated by registration id and capped at five successful sends per hour, separate from the other portfolio caps, once the hook is armed.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Copperline Makers Fair</p>
+        <p>The Freight Shed<br />88 Copperline Way<br />Durham, NC 27701</p>
+        <p><a href="mailto:hello@copperlinefair.example">hello@copperlinefair.example</a><br />Saturday, April 17, 2027 · 10:00am–6:00pm</p>
+        <p class="footer-links"><a href="check-in.html">Check-in (demo)</a><a href="index.html#about-build">About this build</a></p>
+      </div>
+      <p class="footer-note">A demonstration with a fictional event and a fictional venue — not a real fair. Please do not enter personal emails or phone numbers.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -8,6 +8,13 @@
  * If type is "special", a row is appended to Goldfinch Café Specials,
  * tab "Today's Specials".
  *
+ * If type is "registration", a row is appended to Copperline Makers
+ * Fair Registrations, tab "Registrations".
+ *
+ * If type is "reschedule", a row is appended to Greenline Reschedule
+ * Notices, tab "Reschedule Notices". (For the upcoming weather-aware
+ * landscaping project; the hook is not used until that build.)
+ *
  * IMPORTANT when updating an existing deployment:
  *  - Keep the SHARED_SECRET already in this Apps Script project.
  *    Do not replace it with the placeholder below.
@@ -19,6 +26,10 @@ const REPAIR_SPREADSHEET_ID = "18tkwskt43qgr3iqJbfMTK6Lj8gqjV6rOZ2qND3KhyMI";
 const REPAIR_SHEET_NAME = "Completed Jobs";
 const SPECIALS_SPREADSHEET_ID = "1TP-3FzaNxmR8HtmGKvzon2WjXusIl4zi9k9bUr2LT5Q";
 const SPECIALS_SHEET_NAME = "Today's Specials";
+const REGISTRATION_SPREADSHEET_ID = "1c7ahTdQBAcq-CxTGgXIKyeGPJ_gFsvBwXvZHfywyb60";
+const REGISTRATION_SHEET_NAME = "Registrations";
+const RESCHEDULE_SPREADSHEET_ID = "19zdz84YuPzYZSKkhOCbw8Q5fJeabFPj7x23MGU5FLJ0";
+const RESCHEDULE_SHEET_NAME = "Reschedule Notices";
 
 // Keep the secret already stored in the live Apps Script project.
 // The value in this repo file is a placeholder only.
@@ -45,6 +56,12 @@ function doPost(e) {
     const type = String(payload.type || "repair_job").toLowerCase();
     if (type === "special") {
       return appendSpecial(payload, json);
+    }
+    if (type === "registration") {
+      return appendRegistration(payload, json);
+    }
+    if (type === "reschedule") {
+      return appendReschedule(payload, json);
     }
     return appendRepairJob(payload, json);
   } catch (err) {
@@ -92,4 +109,43 @@ function appendSpecial(payload, json) {
   }
   sheet.appendRow(row);
   return json({ ok: true, type: "special" });
+}
+
+function appendRegistration(payload, json) {
+  const row = [
+    payload.logged_at || "",
+    payload.registration_id || "",
+    payload.ticket_number || "",
+    payload.display_name || "",
+    payload.ticket_type || "",
+    payload.interest || "",
+    payload.ticket_url || "",
+    payload.status || "registered",
+  ];
+  const sheet = SpreadsheetApp.openById(REGISTRATION_SPREADSHEET_ID).getSheetByName(REGISTRATION_SHEET_NAME);
+  if (!sheet) {
+    return json({ ok: false, error: "registrations sheet not found" });
+  }
+  sheet.appendRow(row);
+  return json({ ok: true, type: "registration" });
+}
+
+function appendReschedule(payload, json) {
+  const row = [
+    payload.logged_at || "",
+    payload.job_id || "",
+    payload.customer || payload.customer_name || "",
+    payload.service || "",
+    payload.original_date || "",
+    payload.forecast_summary || "",
+    payload.rain_probability || "",
+    payload.proposed_new_date || "",
+    payload.status || "proposed",
+  ];
+  const sheet = SpreadsheetApp.openById(RESCHEDULE_SPREADSHEET_ID).getSheetByName(RESCHEDULE_SHEET_NAME);
+  if (!sheet) {
+    return json({ ok: false, error: "reschedule sheet not found" });
+  }
+  sheet.appendRow(row);
+  return json({ ok: true, type: "reschedule" });
 }

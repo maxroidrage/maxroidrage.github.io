@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Check-in desk (demo) | Copperline Makers Fair</title>
+  <meta name="description" content="Demo staff check-in for the fictional Copperline Makers Fair. Scan a ticket QR or type a ticket number." />
+  <link rel="canonical" href="https://maxroidrage.github.io/projects/copperline-fair/check-in.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231F6F68'/%3E%3Cpath fill='none' stroke='%23F1EFE8' stroke-width='2.2' stroke-linecap='round' d='M10 34h28M12 30c8-14 16-14 24 0'/%3E%3Ccircle cx='24' cy='16' r='3.2' fill='%23E85D3A'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Sora:wght@400;500;600;700&amp;family=Syne:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/vendor/jsQR.js" defer></script>
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/checkin.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="portfolio-bar">
+    <div class="portfolio-bar-inner">
+      <a href="../">← All projects</a>
+      <span>Portfolio project by Bryan Sadler</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Copperline Makers Fair home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#1F6F68" />
+          <path d="M10 34h28M12 30c8-14 16-14 24 0" fill="none" stroke="#F1EFE8" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="24" cy="16" r="3.2" fill="#E85D3A" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Copperline</span>
+          <span class="brand-sub">Makers Fair</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="menu-button" popovertarget="site-menu" aria-controls="site-menu" aria-expanded="false">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          Menu
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Event</a></li>
+          <li><a href="index.html#schedule">Schedule</a></li>
+          <li><a href="index.html#register">Register</a></li>
+          <li><a href="check-in.html" aria-current="page">Check-in (demo)</a></li>
+          <li><a href="index.html#about-build">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="demo-banner">
+    <p>Demo staff desk — this is a portfolio demonstration, not a real event door. Ticket numbers appear here; attendee names are only shown for the ticket you just scanned.</p>
+  </div>
+  <main id="main">
+    <section class="section wrap">
+      <p class="eyebrow">Staff desk</p>
+      <h1>Check-in</h1>
+      <p class="lede">Scan a Copperline ticket QR with this device’s camera, or type the ticket number. A second scan of the same ticket is rejected with the time it was first checked in.</p>
+      <p id="seats-live" class="sr-only" aria-live="polite"></p>
+      <div class="checkin-grid">
+        <div>
+          <div class="camera-stage">
+            <video id="camera" playsinline muted autoplay></video>
+            <p class="cam-hint" id="cam-hint">Camera is off until you start it. Typing a ticket number works either way.</p>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="start-camera">Start camera</button>
+            <button type="button" class="btn btn-ghost" id="stop-camera" hidden>Stop camera</button>
+          </div>
+          <form class="special-form" id="code-form">
+            <p>
+              <label for="code">Ticket number or token</label>
+              <input type="text" id="code" name="code" autocomplete="off" spellcheck="false" autocapitalize="characters" enterkeyhint="done" />
+            </p>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Check in</button>
+            </div>
+          </form>
+          <div id="checkin-result" class="checkin-result" hidden role="status"></div>
+        </div>
+        <aside>
+          <h2>Checked in · <span id="checkin-count">0</span></h2>
+          <p class="lede">Live list of ticket numbers and types only — no names.</p>
+          <ul class="checkin-list" id="checkin-list"></ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Copperline Makers Fair</p>
+        <p>The Freight Shed<br />88 Copperline Way<br />Durham, NC 27701</p>
+        <p><a href="mailto:hello@copperlinefair.example">hello@copperlinefair.example</a><br />Saturday, April 17, 2027 · 10:00am–6:00pm</p>
+        <p class="footer-links"><a href="check-in.html">Check-in (demo)</a><a href="index.html#about-build">About this build</a></p>
+      </div>
+      <p class="footer-note">A demonstration with a fictional event and a fictional venue — not a real fair. Please do not enter personal emails or phone numbers.</p>
+    </div>
+  </footer>
+</body>
+</html>

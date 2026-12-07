@@ -12,18 +12,15 @@ Guests can register for a general, VIP, or volunteer ticket, see a live seats-re
 
 There is no phone number or call button. The registration form does not collect an email address; when the sheet-and-email hop is armed, confirmations go only to bryanwsadler@gmail.com as a stand-in inbox.
 
-## Sheet and email hook (not armed yet)
+## Sheet and email hook (live)
 
-The notify function is written in the database, but the trigger is **not armed** until the existing Apps Script web app is updated as a New version (same URL) to accept `type: "registration"`. The same Code.gs update also adds `type: "reschedule"` for the upcoming Greenline Landscape Co. weather project, so that deployment only has to happen once more.
+The database trigger is armed. When a ticket is first issued, a server-side hook posts to the existing Apps Script web app with `type: "registration"`. That appends one row to [Copperline Makers Fair Registrations](https://docs.google.com/spreadsheets/d/1c7ahTdQBAcq-CxTGgXIKyeGPJ_gFsvBwXvZHfywyb60/edit) (tab: Registrations). The live Zap **Copperline Makers Fair — ticket confirmation email** then sends a branded confirmation to the stand-in inbox, with the ticket number and a link to the ticket page. Missing or `repair_job` payloads continue to use the Wren & Watt Repair Log path; `special` continues to use Goldfinch Café Specials. The shared script also accepts `type: "reschedule"` for the upcoming Greenline Landscape Co. weather project. Registration sends are de-duplicated per registration and capped at five successful sends per hour, separate from the other portfolio caps.
 
-To update the existing web app without changing its URL:
+If you need to change `Code.gs` later, keep the URL stable:
 
 1. Open the Apps Script project that already powers the shared web app.
-2. Replace `Code.gs` with the contents of `apps-script/Code.gs` in this folder (or `projects/repair-log/apps-script/Code.gs`). **Keep the `SHARED_SECRET` already in the project.** Do not paste the `REPLACE_WITH_A_LONG_RANDOM_SECRET` placeholder from the repo.
+2. Paste the updated `apps-script/Code.gs` (or `projects/repair-log/apps-script/Code.gs`). **Keep the `SHARED_SECRET` already in the project.** Do not paste the `REPLACE_WITH_A_LONG_RANDOM_SECRET` placeholder from the repo.
 3. Deploy → Manage deployments → edit the existing web app (pencil) → Version: **New version** → Deploy. The URL stays the same, so Supabase Vault does not need to change.
-4. After that, the database trigger in `supabase/enable-notify-trigger.sql` can be added so new registrations append to [Copperline Makers Fair Registrations](https://docs.google.com/spreadsheets/d/1c7ahTdQBAcq-CxTGgXIKyeGPJ_gFsvBwXvZHfywyb60/edit) (tab: Registrations). Missing or `repair_job` payloads continue to use the Repair Log path; `special` continues to use Goldfinch Café Specials.
-
-New registrations will be de-duplicated by registration id and capped at five successful sheet sends per hour, separate from the Wren & Watt and Goldfinch caps.
 
 ## Libraries
 

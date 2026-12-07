@@ -44,7 +44,7 @@ function renderJobs(jobs, target = list, emptyText = "No jobs are on the schedul
       : `<strong>${escapeHtml(formatDay(job.scheduled_date, {}, yr))}</strong>${escapeHtml(job.slot_time)}`;
     let noteText = "";
     if (approved) {
-      noteText = "Moved by the dispatcher to a better-weather day.";
+      noteText = "Moved by the dispatcher to a new day; the badge is the forecast for the new day.";
     } else if (job.dispatch_status === "flagged") {
       noteText = job.proposed_new_date
         ? `Proposed new date: ${formatDay(job.proposed_new_date)}.`
@@ -54,7 +54,7 @@ function renderJobs(jobs, target = list, emptyText = "No jobs are on the schedul
     } else if (job.badge === "pending") {
       noteText = "Forecast not available yet. We’ll check the weather as your date gets closer.";
     }
-    const pending = job.badge === "pending" && !approved;
+    const pending = job.badge === "pending";
     const windNote = job.wind_sensitive ? " · wind-sensitive" : "";
     return `
       <li class="job ${jobBadgeClass(job)}">

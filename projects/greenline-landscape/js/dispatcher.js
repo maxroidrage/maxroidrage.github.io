@@ -123,7 +123,7 @@ function renderApproved(jobs) {
           <h3>${escapeHtml(job.service)} · ${escapeHtml(job.customer_label)}${bookingTag(job)}</h3>
           <p class="admin-meta">${escapeHtml(job.job_code)} · approved ${escapeHtml(formatStamp(job.approved_at))}</p>
         </div>
-        <span class="badge badge-approved">Rescheduled</span>
+        <span class="badge badge-${job.badge || "pending"}">${escapeHtml(badgeTextPlain(job.badge))}</span>
       </div>
       <div class="move">
         <div><span>Was</span><strong>${escapeHtml(formatDay(job.approved_original_date))}</strong></div>
@@ -141,9 +141,7 @@ function renderBookings(jobs) {
     return;
   }
   bookingsList.innerHTML = bookings.map((job) => {
-    const status = job.dispatch_status === "approved"
-      ? '<span class="badge badge-approved">Rescheduled</span>'
-      : `<span class="badge badge-${job.badge || "pending"}">${escapeHtml(badgeTextPlain(job.badge))}</span>`;
+    const status = `<span class="badge badge-${job.badge || "pending"}">${escapeHtml(badgeTextPlain(job.badge))}</span>`;
     return `
     <article class="flag-card booking-card">
       <div class="flag-top">

@@ -348,12 +348,11 @@ function renderConfirmation(b) {
   const emailRow = document.getElementById("confirm-email-row");
   emailRow.hidden = !b.email_masked;
   document.getElementById("confirm-email").textContent = b.email_masked || "—";
-  const badge = b.dispatch_status === "approved" ? "approved" : b.badge;
   document.getElementById("confirm-forecast").innerHTML = `
     <div class="forecast-card day-${b.badge}">
       <div class="forecast-card-top">
         <strong>Forecast snapshot · ${escapeHtml(formatDay(b.scheduled_date))}</strong>
-        <span class="badge badge-${badge}">${b.dispatch_status === "approved" ? "Rescheduled" : badgeText(b.badge)}</span>
+        <span class="badge badge-${b.badge}">${badgeText(b.badge)}</span>
       </div>
       <p class="forecast-advice">${escapeHtml(b.forecast_summary || (b.badge === "pending" ? PENDING_TEXT : "Forecast not available yet."))}</p>
       ${b.proposed_new_date ? `<p class="hint">Proposed better day: ${escapeHtml(formatDay(b.proposed_new_date))}.</p>` : ""}

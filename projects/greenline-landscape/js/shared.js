@@ -54,7 +54,7 @@ export function weatherText(code) {
 }
 
 export function badgeLabel(job) {
-  if (job.dispatch_status === "approved") return "Rescheduled";
+  // The badge is always the forecast for the job's current (possibly rescheduled) date.
   if (job.badge === "go") return "Go";
   if (job.badge === "watch") return "Watch";
   if (job.badge === "reschedule") return "Reschedule";
@@ -62,7 +62,6 @@ export function badgeLabel(job) {
 }
 
 export function badgeClass(job) {
-  if (job.dispatch_status === "approved") return "badge-approved";
   return `badge-${job.badge || "pending"}`;
 }
 

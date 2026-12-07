@@ -223,7 +223,7 @@
       <div class="auto-panel">
         <h2 id="auto-heading">Automation log</h2>
         <p class="lede">What actually happened the last time someone registered. Steps are only marked when the work really ran — this panel will not pretend a sheet row or email went out if they have not.</p>
-        <ol class="auto-log">
+        <ol class="auto-log" aria-live="polite">
           <li class="auto-step" data-step="1" data-idle-meta="Waiting for a registration from the form on this page.">
             <span class="step-num">1</span>
             <div>
@@ -248,11 +248,11 @@
             </div>
             <span class="step-flag">Waiting</span>
           </li>
-          <li class="auto-step" data-step="4" data-idle-meta="A new sheet row triggers the live Zap, which emails a branded ticket confirmation to the stand-in inbox.">
+          <li class="auto-step" data-step="4" data-idle-meta="Once the sheet row lands, the Zap picks it up and emails a branded ticket confirmation to the stand-in inbox. This log cannot confirm delivery, so it says “handed to Zapier”.">
             <span class="step-num">4</span>
             <div>
-              <p class="step-title">Confirmation email sent by the Zap</p>
-              <p class="step-meta">A new sheet row triggers the live Zap, which emails a branded ticket confirmation to the stand-in inbox.</p>
+              <p class="step-title">Confirmation email handed to Zapier</p>
+              <p class="step-meta">Once the sheet row lands, the Zap picks it up and emails a branded ticket confirmation to the stand-in inbox. This log cannot confirm delivery, so it says “handed to Zapier”.</p>
             </div>
             <span class="step-flag">Waiting</span>
           </li>
@@ -279,6 +279,7 @@
             <h3>The solution</h3>
             <p>This site is a public face for that workflow. Guests enter a first name or nickname, a ticket type, and an optional interest. <strong>Registering</strong> issues an unguessable ticket token (not a sequential id) and a short ticket number, then opens a ticket page with a QR code generated in the browser, a PNG download, and an add-to-calendar file. The seats-remaining counters update live through Supabase Realtime, including in another open tab.</p>
             <p>The demo check-in desk can scan that QR with the device camera or accept a typed ticket number. A security-definer RPC validates the token, marks the ticket checked in, and rejects a second scan with the time of the first check-in. The public site never lists attendee names; the door list shows ticket numbers, types, and times only.</p>
+            <p>The automation log on the ticket page, and on the event page in the same browser session, shows what really happened to that one ticket. A security-definer RPC takes the ticket’s own token and returns only its sheet-send status: queued, logged to the sheet with the time the Apps Script confirmed it, skipped because of the hourly cap, or failed. It never lists other attendees. The email step says “handed to Zapier once the sheet row lands”, because the page cannot see whether Zapier delivered the email.</p>
             <p>A server-side hook appends one row to the Google Sheet <strong>Copperline Makers Fair Registrations</strong> (tab: Registrations) when a ticket is first issued. The live Zap — <strong>Copperline Makers Fair — ticket confirmation email</strong> — sends a branded confirmation to <strong>bryanwsadler@gmail.com</strong> as a stand-in inbox, with the ticket number and a link to the ticket page. Because the form does not collect guest emails, nothing is sent to attendees.</p>
             <p>The fair, the Freight Shed, and the Copperline Way address are fictional, so the workflow can be tried without using a real event or real guest data. Please do not enter emails or phone numbers.</p>
             <h3>Tech</h3>

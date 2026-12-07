@@ -6,6 +6,8 @@ import {
   eventDateLabel,
   friendlyError,
   formatStamp,
+  setAutoStep,
+  pollSendStatus,
 } from "./shared.js";
 
 const db = createDb();
@@ -156,6 +158,9 @@ if (!token) {
   } else {
     statusEl.textContent = "";
     fillTicket(data);
+    setAutoStep(1, "is-done", `${data.display_name} registered for a ${ticketTypeLabel(data.ticket_type)} ticket.`, "Done");
+    setAutoStep(2, "is-done", `Ticket ${data.ticket_number} was issued with a QR code.`, "Ticket issued");
+    pollSendStatus(db, token, { attempts: 8, delayMs: 1200 });
     document.getElementById("download-png").addEventListener("click", () => downloadPng(data));
     document.getElementById("download-ics").addEventListener("click", downloadIcs);
   }

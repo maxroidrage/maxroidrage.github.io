@@ -579,3 +579,89 @@ insert into public.event_registrations (
   ('CLF-B5C6D7E8', 'clf_seed_08_' || encode(extensions.gen_random_bytes(16), 'hex'), 'Theo', 'general', 'Woodwork', 'registered', true, null),
   ('CLF-F0A1B2C3', 'clf_seed_09_' || encode(extensions.gen_random_bytes(16), 'hex'), 'Rae', 'general', 'Jewelry', 'registered', true, null)
 on conflict (ticket_number) do nothing;
+
+-- Real per-ticket send status for the automation log (added 2026-12-07).
+-- Security definer; keyed by the visitor's own unguessable ticket token.
+-- Returns only sheet_status (queued, sent, skipped, failed, not_recorded, not_sent)
+-- and, when sent, the time the Apps Script response was recorded. No names, no other tickets.
+create or replace function public.get_registration_send_status(p_token text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  rec public.event_registrations%rowtype;
+  send_row private.event_registration_sheet_sends%rowtype;
+  resp net._http_response%rowtype;
+  code text;
+  sheet_status text;
+  logged_at timestamptz;
+  body_ok boolean := false;
+begin
+  code := btrim(coalesce(p_token, ''));
+  if code = '' or char_length(code) < 12 then
+    return jsonb_build_object('ok', false, 'error', 'missing_token');
+  end if;
+
+  select * into rec
+  from public.event_registrations r
+  where r.ticket_token = code;
+
+  if rec.id is null then
+    return jsonb_build_object('ok', false, 'error', 'not_found');
+  end if;
+
+  select * into send_row
+  from private.event_registration_sheet_sends s
+  where s.registration_id = rec.id;
+
+  if send_row.request_id is not null then
+    select * into resp
+    from net._http_response h
+    where h.id = send_row.request_id;
+  end if;
+
+  if rec.is_seed then
+    sheet_status := 'not_sent';
+  elsif coalesce(send_row.status, rec.notify_status) = 'skipped_rate_limit' then
+    sheet_status := 'skipped';
+  elsif send_row.registration_id is null and rec.notify_status is null then
+    sheet_status := 'not_recorded';
+  elsif send_row.request_id is null then
+    sheet_status := 'queued';
+  elsif resp.id is null then
+    sheet_status := 'queued';
+  elsif coalesce(resp.timed_out, false) or resp.error_msg is not null or coalesce(resp.status_code, 0) >= 400 then
+    sheet_status := 'failed';
+  else
+    begin
+      body_ok := coalesce((resp.content::jsonb ->> 'ok')::boolean, false)
+        and coalesce(resp.content::jsonb ->> 'type', '') = 'registration';
+    exception when others then
+      body_ok := false;
+    end;
+    if resp.status_code = 200 and body_ok then
+      sheet_status := 'sent';
+    else
+      sheet_status := 'failed';
+    end if;
+  end if;
+
+  logged_at := coalesce(resp.created, rec.sheet_logged_at, send_row.sent_at);
+
+  return jsonb_build_object(
+    'ok', true,
+    'sheet_status', sheet_status,
+    'sheet_logged_at', case when sheet_status = 'sent' then logged_at else null end,
+    'email_status', case
+      when sheet_status = 'sent' then 'handed_to_zapier'
+      when sheet_status = 'queued' then 'waiting'
+      else 'not_sent'
+    end
+  );
+end;
+$$;
+
+revoke all on function public.get_registration_send_status(text) from public;
+grant execute on function public.get_registration_send_status(text) to anon, authenticated;

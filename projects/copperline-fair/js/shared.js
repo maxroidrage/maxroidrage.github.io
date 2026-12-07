@@ -95,3 +95,72 @@ export function totalCapacity(stats) {
   if (!stats) return 0;
   return (Number(stats.general_capacity) || 0) + (Number(stats.vip_capacity) || 0) + (Number(stats.volunteer_capacity) || 0);
 }
+
+
+export function setAutoStep(num, state, meta, flag) {
+  const el = document.querySelector(`.auto-step[data-step="${num}"]`);
+  if (!el) return;
+  el.classList.remove("is-ready", "is-done", "is-skipped");
+  if (state) el.classList.add(state);
+  const metaEl = el.querySelector(".step-meta");
+  const flagEl = el.querySelector(".step-flag");
+  if (metaEl) metaEl.textContent = meta || el.getAttribute("data-idle-meta") || "";
+  if (flagEl) flagEl.textContent = flag || "Waiting";
+}
+
+export function applySendStatus(status) {
+  const sheet = status && status.sheet_status;
+  const when = status && status.sheet_logged_at ? formatStamp(status.sheet_logged_at) : "";
+
+  if (sheet === "sent") {
+    setAutoStep(3, "is-done", when ? `Logged to the Registrations sheet at ${when}.` : "Logged to the Registrations sheet.", "Logged to sheet");
+    setAutoStep(
+      4,
+      "is-ready",
+      "Handed to Zapier once the sheet row lands. This page cannot confirm that the email was delivered.",
+      "Handed to Zapier"
+    );
+    return true;
+  }
+  if (sheet === "skipped") {
+    setAutoStep(3, "is-skipped", "This registration was skipped because the hourly cap of five sheet rows was reached.", "Skipped");
+    setAutoStep(4, "is-skipped", "No confirmation email was handed to Zapier for this ticket.", "Skipped");
+    return true;
+  }
+  if (sheet === "failed") {
+    setAutoStep(3, "is-skipped", "The sheet hook did not confirm a row for this ticket.", "Failed");
+    setAutoStep(4, "is-skipped", "No confirmation email was handed to Zapier for this ticket.", "Not sent");
+    return true;
+  }
+  if (sheet === "queued") {
+    setAutoStep(3, "is-ready", "The sheet hook is queued. Waiting for the Apps Script response.", "Queued");
+    setAutoStep(4, "is-ready", "The confirmation email is handed to Zapier only after the sheet row lands.", "Waiting");
+    return false;
+  }
+  if (sheet === "not_recorded") {
+    setAutoStep(3, "", "No sheet-send record exists for this ticket. It was issued before the hook was armed.", "Not recorded");
+    setAutoStep(4, "", "No confirmation email was recorded for this ticket.", "Not recorded");
+    return true;
+  }
+  if (sheet === "not_sent") {
+    setAutoStep(3, "", "Seed tickets are not sent to the Registrations sheet.", "Not sent");
+    setAutoStep(4, "", "No confirmation email is sent for seed tickets.", "Not sent");
+    return true;
+  }
+  return false;
+}
+
+export async function pollSendStatus(db, token, { attempts = 8, delayMs = 1200 } = {}) {
+  let last = null;
+  for (let i = 0; i < attempts; i += 1) {
+    const { data, error } = await db.rpc("get_registration_send_status", { p_token: token });
+    if (!error && data && data.ok) {
+      last = data;
+      const done = applySendStatus(data);
+      if (done) return data;
+    }
+    await new Promise((resolve) => setTimeout(resolve, delayMs));
+  }
+  if (last) applySendStatus(last);
+  return last;
+}

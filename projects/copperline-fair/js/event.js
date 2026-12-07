@@ -7,6 +7,7 @@ import {
   ticketTypeLabel,
   ticketUrl,
   eventDateLabel,
+  pollSendStatus,
   friendlyError,
   remainingFor,
   totalRemaining,
@@ -155,8 +156,10 @@ form.addEventListener("submit", async (event) => {
   markIssued(data);
   if (message) {
     message.className = "form-message is-ok";
-    message.textContent = `You're in. Ticket ${data.ticket_number} is ready.`;
+    message.textContent = `You're in. Ticket ${data.ticket_number} is ready. Checking the sheet log…`;
   }
+  try { sessionStorage.setItem("clf_last_ticket", data.ticket_token); } catch (_) {}
+  await pollSendStatus(db, data.ticket_token, { attempts: 6, delayMs: 1000 });
   window.location.href = ticketUrl(data.ticket_token);
 });
 
@@ -171,3 +174,15 @@ db.channel("copperline-event-stats")
     }
   )
   .subscribe();
+
+// Returning visitors: show the real sheet outcome for the ticket this browser last registered.
+(async () => {
+  let lastToken = "";
+  try { lastToken = sessionStorage.getItem("clf_last_ticket") || ""; } catch (_) {}
+  if (!lastToken) return;
+  const { data, error } = await db.rpc("get_event_ticket", { p_token: lastToken });
+  if (error || !data || !data.ok) return;
+  markIssued(data);
+  await pollSendStatus(db, lastToken, { attempts: 3, delayMs: 1500 });
+})();
+

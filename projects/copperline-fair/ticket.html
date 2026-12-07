@@ -99,6 +99,55 @@
         </aside>
       </div>
     </section>
+
+    <section class="auto-section wrap" aria-labelledby="auto-heading">
+      <div class="auto-panel">
+        <h2 id="auto-heading">Automation log</h2>
+        <p class="lede">What actually happened for this ticket. Steps 3 and 4 use the sheet-send record for this ticket’s token only — no other attendees are listed.</p>
+        <ol class="auto-log" aria-live="polite">
+          <li class="auto-step" data-step="1" data-idle-meta="Waiting for this ticket to load.">
+            <span class="step-num">1</span>
+            <div>
+              <p class="step-title">Registration received</p>
+              <p class="step-meta">Waiting for this ticket to load.</p>
+            </div>
+            <span class="step-flag">Waiting</span>
+          </li>
+          <li class="auto-step" data-step="2" data-idle-meta="A ticket number and an unguessable QR token are issued as soon as the registration is saved.">
+            <span class="step-num">2</span>
+            <div>
+              <p class="step-title">Ticket issued with a QR code</p>
+              <p class="step-meta">A ticket number and an unguessable QR token are issued as soon as the registration is saved.</p>
+            </div>
+            <span class="step-flag">Waiting</span>
+          </li>
+          <li class="auto-step" data-step="3" data-idle-meta="Checking whether this ticket was logged to the Copperline Makers Fair Registrations sheet.">
+            <span class="step-num">3</span>
+            <div>
+              <p class="step-title">Logged to the Registrations sheet</p>
+              <p class="step-meta">Checking whether this ticket was logged to the Copperline Makers Fair Registrations sheet.</p>
+            </div>
+            <span class="step-flag">Waiting</span>
+          </li>
+          <li class="auto-step" data-step="4" data-idle-meta="The confirmation email is handed to Zapier once the sheet row lands. This page cannot confirm delivery.">
+            <span class="step-num">4</span>
+            <div>
+              <p class="step-title">Confirmation email handed to Zapier</p>
+              <p class="step-meta">The confirmation email is handed to Zapier once the sheet row lands. This page cannot confirm delivery.</p>
+            </div>
+            <span class="step-flag">Waiting</span>
+          </li>
+          <li class="auto-step is-ready" data-step="5" data-idle-meta="The demo check-in desk can scan or type a ticket code and will reject a duplicate scan.">
+            <span class="step-num">5</span>
+            <div>
+              <p class="step-title">Check-in desk ready</p>
+              <p class="step-meta">The demo check-in desk can scan or type a ticket code and will reject a duplicate scan.</p>
+            </div>
+            <span class="step-flag">Ready</span>
+          </li>
+        </ol>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="footer-inner">

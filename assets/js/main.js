@@ -46,7 +46,14 @@
     pBtn.addEventListener('click', function(e){
       e.preventDefault();
       e.stopPropagation();
-      if(projectsOpen()) closeProjects(); else openProjects();
+      if(projectsOpen()){
+        /* Same as Escape: the button still has focus, so block the
+           :focus-within rule from keeping the desktop panel open. */
+        pItem.classList.add('esc-closed');
+        closeProjects();
+      } else {
+        openProjects();
+      }
     });
     pItem.addEventListener('mouseenter', function(){ if(!compactNav()) openProjects(); });
     pItem.addEventListener('mouseleave', function(){ if(!compactNav()) scheduleCloseProjects(); });

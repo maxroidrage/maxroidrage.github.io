@@ -110,6 +110,7 @@
               <li><strong>Role-play:</strong> you play the rep in a chat with a Gemini-played customer who has hidden objections. “End call” saves the transcript and grades it.</li>
               <li><strong>Grading:</strong> the questionnaire, the transcript, and strict instructions go to Gemini with a fixed JSON schema. The function checks every item, and an “asked” or “partial” evidence quote must appear word for word in the transcript.</li>
               <li><strong>Limits:</strong> per-browser and site-wide hourly caps keep the free-tier AI usage in check. The Gemini key stays on the server and is never in this site’s code.</li>
+              <li><strong>Manager alert:</strong> each new simulated or role-play report is logged to the “Call Reports” Google Sheet through the shared Apps Script. A Zap then emails the manager report (rep, score, missed questions, coaching note, report link) to a stand-in manager inbox. Alerts are deduped per report and capped at 5 per hour.</li>
             </ul>
             <p>Vantage Home Solar, its reps, and its customers are fictional.</p>
           </div>

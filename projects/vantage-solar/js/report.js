@@ -59,9 +59,9 @@ async function load() {
     const { data: a } = await db.rpc("get_callqa_alert_status", { p_call_code: t.call_code });
     const st = a && a.ok ? a.alert_status : "not_recorded";
     const text = {
-      sent: "Manager alert sent to the sheet and handed to Zapier for the email.",
+      sent: "Manager alert logged to the Call Reports sheet. The Zap emails the manager (stand-in inbox) when it picks up the new row, usually within a few minutes.",
       queued: "Manager alert queued.",
-      waiting_for_apps_script_type: "Manager alert is recorded and waiting: the shared Apps Script needs a “call_report” type before it can log this report to a sheet.",
+      waiting_for_apps_script_type: "Manager alert recorded while alerts were switched off.",
       skipped_rate_limit: "Manager alert skipped by the hourly cap (5 per hour).",
       failed: "Manager alert failed.",
       not_recorded: "No manager alert recorded.",

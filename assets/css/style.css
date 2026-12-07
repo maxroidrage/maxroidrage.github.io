@@ -615,3 +615,36 @@ html.palette-alt #fx-atmosphere .fx-orb{opacity:.08}
   #fx-atmosphere .fx-orb{animation:none!important;opacity:.05}
   #fx-atmosphere .fx-glow{display:none}
 }
+
+
+/* ---------- projects hub ---------- */
+.proj-hub{padding:calc(var(--navh) + 48px) 0 80px}
+.proj-hub .title{margin-top:10px}
+.proj-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.proj-filters button{border:1px solid var(--border);background:var(--surface);color:var(--muted);padding:8px 16px;border-radius:999px;font:600 .84rem var(--font);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.proj-filters button:hover{border-color:var(--accent);color:var(--text)}
+.proj-filters button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:36px}
+.proj-card{display:flex;flex-direction:column;text-decoration:none;overflow:hidden;transition:transform .25s,border-color .25s;padding:0}
+.proj-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.proj-card .thumb{aspect-ratio:16/10;overflow:hidden;background:var(--surface-2)}
+.proj-card .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 6s ease}
+.proj-card:hover .thumb img{transform:scale(1.03)}
+.proj-card .body{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+.proj-card .kind{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.proj-card h2{font-size:clamp(1.25rem,2vw,1.55rem);font-weight:800;margin:8px 0 10px;letter-spacing:-.02em}
+.proj-card p{margin:0 0 16px;color:var(--muted);flex:1}
+.proj-card .chips{display:flex;flex-wrap:wrap;gap:8px}
+.proj-empty{margin-top:36px;padding:36px 40px;max-width:640px}
+.proj-empty h2{font-size:clamp(1.4rem,2.4vw,1.8rem);margin:8px 0 12px}
+.proj-empty p{margin:0;color:var(--muted)}
+.proj-card[hidden],.proj-empty[hidden]{display:none !important}
+@media (max-width:720px){
+  .proj-hub{padding-top:calc(var(--navh) + 30px)}
+  .proj-grid{grid-template-columns:1fr;gap:18px}
+  .proj-empty{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .proj-card:hover{transform:none}
+  .proj-card:hover .thumb img{transform:none}
+}

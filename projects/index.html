@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Bryan Sadler</title>
+<meta name="description" content="Selected projects by Bryan Sadler, including AI art in ComfyUI, API-connected tools, and automations.">
+<script>
+  (function(){var d=document.documentElement;d.classList.remove('no-js');
+    var q=new URLSearchParams(location.search).get('palette');
+    var p=q||localStorage.getItem('bs-palette');
+    if(q)localStorage.setItem('bs-palette',q);
+    if(p==='alt')d.classList.add('palette-alt');})();
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="../" aria-label="Bryan Sadler, home">
+    <span class="mark">BS</span>
+    <span><b>Bryan Sadler</b><small>web designer · clarksville, tn</small></span>
+  </a>
+  <ul id="navlinks">
+    <li><a href="../">Home</a></li>
+    <li><a href="../#about">About</a></li>
+    <li><a href="../#work">Portfolio</a></li>
+    <li><a href="../#experience">Experience</a></li>
+    <li><a href="../#skills">Skills</a></li>
+    <li><a href="../comfyui/">ComfyUI</a></li>
+    <li><a href="#top" class="active">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="icon-btn" id="paletteBtn" type="button" aria-label="Switch color palette" title="Switch color palette">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+    </button>
+    <a class="btn primary talk" href="#contact">Get in touch <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9M8 4l5 4-5 4"/></svg></span></a>
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="proj-hub" id="top">
+  <div class="wrap">
+    <span class="eyebrow reveal">Projects</span>
+    <h1 class="title reveal">Selected <em>builds</em></h1>
+    <p class="lead reveal">A few things I’ve built, grouped by kind — AI art, APIs and connections, and automations.</p>
+
+    <div class="proj-filters reveal" role="group" aria-label="Filter projects by category">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="ai-art" aria-pressed="false">AI Art</button>
+      <button type="button" data-filter="apis" aria-pressed="false">APIs &amp; Connections</button>
+      <button type="button" data-filter="automations" aria-pressed="false">Automations</button>
+    </div>
+
+    <div class="proj-grid" id="proj-grid">
+      <a class="card proj-card reveal" href="../comfyui/" data-category="ai-art">
+        <div class="thumb">
+          <img src="../assets/img/comfyui/luna-kling-start-frame.jpg" alt="Luna holding a Moonrise can in front of a purple moon, the Kling start frame from the ComfyUI case study">
+        </div>
+        <div class="body">
+          <span class="kind">AI Art</span>
+          <h2>AI Art &amp; ComfyUI</h2>
+          <p>A ComfyUI case study, from the first Luna image to a finished video ad.</p>
+          <div class="chips">
+            <span class="chip">ComfyUI</span>
+            <span class="chip">LoRA</span>
+            <span class="chip">Kling</span>
+            <span class="chip">Figma</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="card proj-card reveal" href="service-area-checker/" data-category="apis">
+        <div class="thumb">
+          <img src="../assets/img/projects/wren-watt-service-area.webp" alt="Service-area checker map and travel-fee result for a Raleigh address">
+        </div>
+        <div class="body">
+          <span class="kind">APIs &amp; Connections</span>
+          <h2>Wren &amp; Watt Service-Area Checker</h2>
+          <p>A public address checker that geocodes, routes, and maps a service radius in the browser.</p>
+          <div class="chips">
+            <span class="chip">Nominatim</span>
+            <span class="chip">OSRM</span>
+            <span class="chip">Leaflet</span>
+            <span class="chip">Vanilla JS</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="card proj-empty" id="proj-empty" hidden>
+      <span class="eyebrow">Automations</span>
+      <h2>Coming soon</h2>
+      <p>Automation builds will live here — the same kind of workflows I set up for service businesses, shown as walkable projects. Check back shortly.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="card comfy-cta reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>Want to talk about a role?</h2>
+      <p>I’m looking for full-time work in web, automation, and AI-assisted design. Send me a note and I’ll be glad to walk you through a project.</p>
+      <div class="ctas">
+        <a class="btn primary" href="mailto:bryanwsadler@gmail.com">Email Me</a>
+        <a class="btn" href="../#contact">Contact page</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big" aria-hidden="true">BRYAN SADLER</div>
+    <div class="cols">
+      <span>© 2026 · Bryan Sadler · Web Designer &amp; Developer</span>
+      <nav aria-label="Footer"><a href="../#about">About</a><a href="../#work">Portfolio</a><a href="../#experience">Experience</a><a href="../#skills">Skills</a><a href="../comfyui/">ComfyUI</a><a href="#top">Projects</a><a href="#contact">Contact</a></nav>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/atmosphere.js"></script>
+<script src="../assets/js/projects.js"></script>
+</body>
+</html>

@@ -19,6 +19,11 @@
  * Call Reports (tab "Call Reports"), which triggers the Vantage manager
  * alert Zap.
  *
+ * If type is "booking", a row is appended to Greenline Bookings
+ * (tab "Bookings"), which can trigger a booking confirmation Zap.
+ * The Greenline customer booking page hook is built but disabled
+ * until this version is deployed.
+ *
  * IMPORTANT when updating an existing deployment:
  *  - Keep the SHARED_SECRET already in this Apps Script project.
  *    Do not replace it with the placeholder below.
@@ -41,6 +46,9 @@ const SHARED_SECRET = "REPLACE_WITH_A_LONG_RANDOM_SECRET";
 
 const CALL_REPORT_SPREADSHEET_ID = "1wKca1-A98tcrbO9mVVT3yM6UnvhoQJulA-A1bRYC3Qk";
 const CALL_REPORT_SHEET_NAME = "Call Reports";
+
+const BOOKING_SPREADSHEET_ID = "1TeAohqeOfkTFf7CQ_1exmgbu6wuntpmD4BduIW92Fwk";
+const BOOKING_SHEET_NAME = "Bookings";
 
 // Aliases so older notes that mention these names still read correctly.
 const SPREADSHEET_ID = REPAIR_SPREADSHEET_ID;
@@ -72,6 +80,9 @@ function doPost(e) {
     }
     if (type === "call_report") {
       return appendCallReport(payload, json);
+    }
+    if (type === "booking") {
+      return appendBooking(payload, json);
     }
     return appendRepairJob(payload, json);
   } catch (err) {
@@ -178,4 +189,25 @@ function appendCallReport(payload, json) {
   }
   sheet.appendRow(row);
   return json({ ok: true, type: "call_report" });
+}
+
+// Greenline Landscape Co. customer booking: first name and general area only.
+function appendBooking(payload, json) {
+  const row = [
+    payload.logged_at || "",
+    payload.booking_ref || "",
+    payload.first_name || "",
+    payload.area || "",
+    payload.service || "",
+    payload.booking_date || "",
+    payload.time_window || "",
+    payload.forecast_badge || "",
+    payload.forecast_summary || "",
+  ];
+  const sheet = SpreadsheetApp.openById(BOOKING_SPREADSHEET_ID).getSheetByName(BOOKING_SHEET_NAME);
+  if (!sheet) {
+    return json({ ok: false, error: "bookings sheet not found" });
+  }
+  sheet.appendRow(row);
+  return json({ ok: true, type: "booking" });
 }

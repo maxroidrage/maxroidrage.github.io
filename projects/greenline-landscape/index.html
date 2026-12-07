@@ -45,6 +45,7 @@
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html" aria-current="page">Services</a></li>
           <li><a href="schedule.html">This week’s schedule</a></li>
+          <li><a href="book.html">Book a service</a></li>
           <li><a href="dispatcher.html">Dispatcher (demo)</a></li>
           <li><a href="index.html#about-build">About</a></li>
         </ul>
@@ -58,7 +59,8 @@
         <h1>Yard care that <em>works around the weather</em></h1>
         <p class="lede">Mowing, hedges, planting, and cleanups for homes and small properties. We check the forecast for every job on the calendar, so a washout gets moved before the crew is on the road.</p>
         <div class="home-cta">
-          <a class="btn btn-primary" href="schedule.html">See this week’s schedule</a>
+          <a class="btn btn-primary" href="book.html">Book a service</a>
+          <a class="btn btn-ghost" href="schedule.html">See this week’s schedule</a>
           <a class="btn btn-ghost" href="#services">Our services</a>
         </div>
       </div>
@@ -110,6 +112,10 @@
           <span class="tag">Wind-sensitive</span>
         </li>
       </ul>
+    <div class="home-cta services-cta">
+        <a class="btn btn-primary" href="book.html">Book a service</a>
+        <p class="hint">See the forecast for your day before you book. Demo booking: first name and general area only.</p>
+      </div>
     </section>
 
     <section class="section wrap" id="weather-rules">
@@ -150,10 +156,14 @@
             <p><strong>This week’s schedule</strong> lists the coming week’s jobs with a real daily forecast for the Durham, NC service area from Open-Meteo. Each job gets a badge from fixed rules: <strong>Reschedule</strong> when the rain chance is 60% or higher, or when wind is over 25 mph for wind-sensitive work like hedge trimming, leaf cleanup, and pruning; <strong>Watch</strong> when the rain chance is 40–59%, or wind is 20–25 mph for wind-sensitive work; otherwise <strong>Go</strong>.</p>
             <p>The <strong>dispatcher demo</strong> shows the flagged jobs with a proposed new date: the first day in the next seven days that comes back Go. Approving a reschedule updates Supabase, and the public schedule updates live through Realtime. The same approval queues a server-side call to the Apps Script web app (type <code>reschedule</code>), which adds a row to the Google Sheet <strong>Greenline Reschedule Notices</strong>. A Zap watches that sheet and emails a branded notice to <strong>bryanwsadler@gmail.com</strong> as a stand-in inbox. Customers are fictional, so nothing goes to real customers.</p>
             <p>Nothing is emailed without an approval. A daily scheduled check (pg_cron) refreshes the forecast and rolls the demo jobs forward so the week never goes stale, and it can flag jobs, but it never sends a notice. Notices are de-duplicated per job and capped at five per hour, separate from the Wren &amp; Watt, Goldfinch, and Copperline caps.</p>
+            <h3>Customer booking page</h3>
+            <p><strong>Book a service</strong> lets a visitor pick a service, a day within the forecast window (tomorrow through 15 days ahead), and a morning or afternoon window. As soon as a day is picked, the page shows the real Open-Meteo forecast for that day with the same Go, Watch, or Reschedule badge the schedule uses, including the wind rule for wind-sensitive services. If the day is Watch or Reschedule, it suggests the nearest Go days as one-click choices. The visitor enters only a first name and a general area or neighborhood — no address, phone number, or email.</p>
+            <p>Bookings go through a security-definer RPC with input checks, hourly rate limits (3 per browser session, 20 site-wide), and a cap of 4 online bookings per day. Each booking is saved in the same jobs table as the demo jobs, tagged <strong>Online booking</strong>, so it appears live on the schedule and the dispatcher board through Realtime and gets the same daily forecast check and flagging. Visitor bookings stay on the calendar on the date they booked (they don’t roll forward with the demo jobs), and the daily reset removes each one the day after its visit. A dispatcher-approved new date for a visitor booking is kept until then.</p>
+            <p>The confirmation screen shows a booking reference (GB-…) and the forecast snapshot for the booked day, plus an automation log with real statuses. The confirmation email is built but <strong>switched off</strong>: the shared Apps Script now has a <code>booking</code> type that adds a row to the Google Sheet <strong>Greenline Bookings</strong>, but it has to be redeployed first. Until then, each booking is recorded as “waiting on redeploy”, and no Zap exists for it yet. In the demo, the confirmation email would go to the portfolio owner’s inbox as a stand-in.</p>
             <h3>Tech</h3>
             <ul>
               <li><strong>Open-Meteo</strong> — free daily forecast (rain probability, wind, temperature), fetched server-side through pg_net.</li>
-              <li><strong>Supabase</strong> — Postgres stores jobs, the forecast cache, and send records; row-level security allows public reads only; approvals go through a security-definer RPC; Realtime pushes schedule changes.</li>
+              <li><strong>Supabase</strong> — Postgres stores jobs, online bookings, the forecast cache, and send records; row-level security allows public reads only; approvals go through a security-definer RPC; Realtime pushes schedule changes.</li>
               <li><strong>pg_cron + pg_net</strong> — the daily forecast check and the Apps Script call.</li>
               <li><strong>Google Apps Script and Zapier</strong> — the sheet row and the email.</li>
               <li><strong>Vanilla HTML, CSS, and JavaScript</strong> — static files with no build step, hosted on GitHub Pages.</li>
@@ -171,7 +181,7 @@
         <p>Serving the Durham, NC area (demo service area)<br />hello@greenlinelandscape.example</p>
       </div>
       <div>
-        <p class="footer-links"><a href="schedule.html">This week’s schedule</a><a href="dispatcher.html">Dispatcher (demo)</a><a href="index.html#about-build">About this build</a></p>
+        <p class="footer-links"><a href="book.html">Book a service</a><a href="schedule.html">This week’s schedule</a><a href="dispatcher.html">Dispatcher (demo)</a><a href="index.html#about-build">About this build</a></p>
         <p class="footer-note">A demonstration with a fictional landscaping company and fictional jobs — not a real business. Please do not enter personal emails or phone numbers.</p>
       </div>
     </div>

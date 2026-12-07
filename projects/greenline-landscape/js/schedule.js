@@ -1,4 +1,5 @@
 import {
+  bookingTag,
   createDb,
   loadJobs,
   loadForecastDays,
@@ -49,7 +50,7 @@ function renderJobs(jobs) {
         <div class="job-date">${dateHtml}</div>
         <div>
           <h3>${escapeHtml(job.service)}</h3>
-          <p class="job-sub">${escapeHtml(job.customer_label)} · ${escapeHtml(job.job_code)}${windNote}</p>
+          <p class="job-sub">${escapeHtml(job.customer_label)} · ${escapeHtml(job.job_code)}${windNote}${bookingTag(job)}</p>
         </div>
         <dl class="job-weather">
           <div><dt>Forecast</dt><dd>${escapeHtml(weatherText(job.weather_code))}</dd></div>

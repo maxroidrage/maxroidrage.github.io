@@ -1,4 +1,5 @@
 import {
+  bookingTag,
   createDb,
   loadJobs,
   formatDay,
@@ -11,6 +12,7 @@ import {
 const db = createDb();
 const flaggedList = document.getElementById("flagged-list");
 const approvedList = document.getElementById("approved-list");
+const bookingsList = document.getElementById("bookings-list");
 const message = document.getElementById("dispatch-message");
 
 function setLog(step, state, meta, flag) {
@@ -38,7 +40,7 @@ function renderFlagged(jobs) {
     <article class="flag-card">
       <div class="flag-top">
         <div>
-          <h3>${escapeHtml(job.service)} · ${escapeHtml(job.customer_label)}</h3>
+          <h3>${escapeHtml(job.service)} · ${escapeHtml(job.customer_label)}${bookingTag(job)}</h3>
           <p class="admin-meta">${escapeHtml(job.job_code)}${job.wind_sensitive ? " · wind-sensitive service" : ""}</p>
         </div>
         <span class="badge badge-reschedule">Reschedule</span>
@@ -66,7 +68,7 @@ function renderApproved(jobs) {
     <article class="flag-card is-approved">
       <div class="flag-top">
         <div>
-          <h3>${escapeHtml(job.service)} · ${escapeHtml(job.customer_label)}</h3>
+          <h3>${escapeHtml(job.service)} · ${escapeHtml(job.customer_label)}${bookingTag(job)}</h3>
           <p class="admin-meta">${escapeHtml(job.job_code)} · approved ${escapeHtml(formatStamp(job.approved_at))}</p>
         </div>
         <span class="badge badge-approved">Rescheduled</span>
@@ -77,6 +79,38 @@ function renderApproved(jobs) {
         <div><span>Now</span><strong>${escapeHtml(formatDay(job.approved_new_date))}</strong></div>
       </div>
     </article>`).join("");
+}
+
+function renderBookings(jobs) {
+  if (!bookingsList) return;
+  const bookings = jobs.filter((j) => j.source === "booking");
+  if (!bookings.length) {
+    bookingsList.innerHTML = '<p class="empty-state">No online bookings yet. Try the Book a service page.</p>';
+    return;
+  }
+  bookingsList.innerHTML = bookings.map((job) => {
+    const status = job.dispatch_status === "approved"
+      ? '<span class="badge badge-approved">Rescheduled</span>'
+      : `<span class="badge badge-${job.badge || "pending"}">${escapeHtml(badgeTextPlain(job.badge))}</span>`;
+    return `
+    <article class="flag-card booking-card">
+      <div class="flag-top">
+        <div>
+          <h3>${escapeHtml(job.service)} · ${escapeHtml(job.customer_label)}${bookingTag(job)}</h3>
+          <p class="admin-meta">${escapeHtml(job.job_code)}${job.area_label ? ` · ${escapeHtml(job.area_label)}` : ""}${job.wind_sensitive ? " · wind-sensitive service" : ""}</p>
+        </div>
+        ${status}
+      </div>
+      <p class="admin-meta">${escapeHtml(formatDay(job.scheduled_date))} · ${escapeHtml(job.slot_time)} · Forecast: ${escapeHtml(weatherLine(job))}</p>
+    </article>`;
+  }).join("");
+}
+
+function badgeTextPlain(b) {
+  if (b === "go") return "Go";
+  if (b === "watch") return "Watch";
+  if (b === "reschedule") return "Reschedule";
+  return "Pending";
 }
 
 async function updateLog(jobs) {
@@ -137,6 +171,7 @@ async function refresh() {
     const jobs = await loadJobs(db);
     renderFlagged(jobs);
     renderApproved(jobs);
+    renderBookings(jobs);
     const code = await updateLog(jobs);
     if (code) pollNotice(code);
   } catch (err) {

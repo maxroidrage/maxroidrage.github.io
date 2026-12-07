@@ -74,7 +74,7 @@ export function roundOrDash(value, suffix = "") {
 export async function loadJobs(db) {
   const { data, error } = await db
     .from("greenline_jobs")
-    .select("job_code, customer_label, service, wind_sensitive, slot_offset, slot_time, sort_order, baseline_date, scheduled_date, badge, rain_probability, wind_mph, temp_high_f, temp_low_f, weather_code, forecast_summary, forecast_checked_at, proposed_new_date, proposed_summary, dispatch_status, approved_at, approved_original_date, approved_new_date")
+    .select("job_code, customer_label, service, source, area_label, wind_sensitive, slot_offset, slot_time, sort_order, baseline_date, scheduled_date, badge, rain_probability, wind_mph, temp_high_f, temp_low_f, weather_code, forecast_summary, forecast_checked_at, proposed_new_date, proposed_summary, dispatch_status, approved_at, approved_original_date, approved_new_date")
     .order("scheduled_date", { ascending: true })
     .order("sort_order", { ascending: true });
   if (error) throw error;
@@ -94,4 +94,8 @@ export function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (c) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   }[c]));
+}
+
+export function bookingTag(job) {
+  return job && job.source === "booking" ? ' <span class="job-tag">Online booking</span>' : "";
 }

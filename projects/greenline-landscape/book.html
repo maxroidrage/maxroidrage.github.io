@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book a service | Greenline Landscape Co.</title>
+  <meta name="description" content="Book a Greenline Landscape service and see the real forecast and Go, Watch, or Reschedule badge for your chosen day before you confirm." />
+  <link rel="canonical" href="https://maxroidrage.github.io/projects/greenline-landscape/book.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%232f6b3c'/%3E%3Cpath d='M8 36h32' stroke='%23d9a521' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M24 32c0-10 4-16 13-18-1 10-5 16-13 18z' fill='%23eef2df'/%3E%3Cpath d='M24 32c0-7-3-12-10-14 1 8 4 12 10 14z' fill='%23b9d4b4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&amp;family=Public+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/book.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="portfolio-bar">
+    <div class="portfolio-bar-inner">
+      <a href="../">← All projects</a>
+      <span>Portfolio project by Bryan Sadler</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Greenline Landscape Co. home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#2f6b3c" />
+          <path d="M8 36h32" stroke="#d9a521" stroke-width="3" stroke-linecap="round" />
+          <path d="M24 32c0-10 4-16 13-18-1 10-5 16-13 18z" fill="#eef2df" />
+          <path d="M24 32c0-7-3-12-10-14 1 8 4 12 10 14z" fill="#b9d4b4" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Greenline</span>
+          <span class="brand-sub">Landscape Co.</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="menu-button" popovertarget="site-menu" aria-controls="site-menu" aria-expanded="false">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          Menu
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Services</a></li>
+          <li><a href="schedule.html">This week’s schedule</a></li>
+          <li><a href="book.html" aria-current="page">Book a service</a></li>
+          <li><a href="dispatcher.html">Dispatcher (demo)</a></li>
+          <li><a href="index.html#about-build">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section wrap book-page" id="book-form-section">
+      <div class="schedule-head">
+        <div>
+          <p class="eyebrow">Greenline Landscape Co. · Durham, NC area · Demo booking</p>
+          <h1>Book a service</h1>
+          <p class="lede">Pick a service, a day in the next two weeks, and a time window. As soon as you pick a day, you’ll see the real Open-Meteo forecast for that day and its Go, Watch, or Reschedule badge, with better-weather days suggested if needed.</p>
+        </div>
+      </div>
+
+      <div class="book-grid">
+        <form class="contact-form book-form" id="booking-form" novalidate>
+          <fieldset class="field">
+            <legend>1. Service</legend>
+            <div class="choice-grid" id="service-choices"><p class="hint">Loading services…</p></div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>2. Day</legend>
+            <p class="field-hint" id="day-hint">Days you can book, with the rain chance for each.</p>
+            <div class="day-grid" id="day-choices" role="radiogroup" aria-label="Booking day"></div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>3. Time window</legend>
+            <div class="choice-row">
+              <label class="choice-pill"><input type="radio" name="time_window" value="Morning (8am–12pm)" checked /> Morning (8am–12pm)</label>
+              <label class="choice-pill"><input type="radio" name="time_window" value="Afternoon (12pm–4pm)" /> Afternoon (12pm–4pm)</label>
+            </div>
+          </fieldset>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="first-name">4. First name</label>
+              <input id="first-name" name="first_name" type="text" maxlength="30" autocomplete="off" required />
+            </div>
+            <div class="field">
+              <label for="area">General area or neighborhood</label>
+              <input id="area" name="area" type="text" maxlength="40" autocomplete="off" placeholder="e.g. North Durham" required />
+            </div>
+          </div>
+          <p class="demo-note">Demo: please use a made-up first name and a general area only. Don’t enter an address, phone number, or email. The booking confirmation email goes to the portfolio owner’s inbox as a stand-in, not to a customer.</p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="book-btn">Book this visit</button>
+          </div>
+          <p class="form-message" id="book-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="forecast-panel" aria-labelledby="forecast-panel-heading">
+          <p class="eyebrow">Forecast for your day</p>
+          <h2 id="forecast-panel-heading">Pick a day to see its forecast</h2>
+          <div id="forecast-detail"><p class="hint">The badge uses the same rules as the schedule: Reschedule at 60% rain or higher, or wind over 25 mph for wind-sensitive services; Watch at 40–59% rain, or wind 20–25 mph for wind-sensitive services.</p></div>
+          <div id="suggestion-box" hidden>
+            <h3>Better-weather days nearby</h3>
+            <p class="hint">One click switches your booking to that day.</p>
+            <div class="chip-row" id="suggestion-chips"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section wrap" id="confirmation" hidden aria-labelledby="confirm-heading">
+      <p class="eyebrow">Booking confirmed (demo)</p>
+      <h1 id="confirm-heading">Thanks, <span id="confirm-name">there</span>. Your visit is booked.</h1>
+      <div class="confirm-grid">
+        <div class="panel confirm-card">
+          <p class="ref-label">Booking reference</p>
+          <p class="booking-ref" id="confirm-ref">—</p>
+          <dl class="confirm-details">
+            <div><dt>Service</dt><dd id="confirm-service">—</dd></div>
+            <div><dt>Day</dt><dd id="confirm-day">—</dd></div>
+            <div><dt>Time window</dt><dd id="confirm-window">—</dd></div>
+            <div><dt>Area</dt><dd id="confirm-area">—</dd></div>
+          </dl>
+          <div class="forecast-snapshot" id="confirm-forecast"></div>
+          <p class="hint">Your booking is on the schedule and the dispatcher board now, and it gets the same daily forecast check and flagging as every other job.</p>
+          <div class="form-actions">
+            <a class="btn btn-primary" href="schedule.html">See it on the schedule</a>
+            <button type="button" class="btn btn-ghost" id="book-another">Book another visit</button>
+          </div>
+        </div>
+        <div class="auto-panel">
+          <h2>Automation log</h2>
+          <p class="lede">Real statuses for this booking. Each step is marked only when the work really ran.</p>
+          <ol class="auto-log" aria-live="polite">
+            <li class="auto-step" data-step="1">
+              <span class="step-num">1</span>
+              <div>
+                <p class="step-title">Booking saved to the schedule</p>
+                <p class="step-meta" id="blog-1-meta">—</p>
+              </div>
+              <span class="step-flag" id="blog-1-flag">Waiting</span>
+            </li>
+            <li class="auto-step" data-step="2">
+              <span class="step-num">2</span>
+              <div>
+                <p class="step-title">Forecast checked for your day</p>
+                <p class="step-meta" id="blog-2-meta">—</p>
+              </div>
+              <span class="step-flag" id="blog-2-flag">Waiting</span>
+            </li>
+            <li class="auto-step" data-step="3">
+              <span class="step-num">3</span>
+              <div>
+                <p class="step-title">Logged to the Greenline Bookings sheet</p>
+                <p class="step-meta" id="blog-3-meta">—</p>
+              </div>
+              <span class="step-flag" id="blog-3-flag">Waiting</span>
+            </li>
+            <li class="auto-step" data-step="4">
+              <span class="step-num">4</span>
+              <div>
+                <p class="step-title">Confirmation email handed to Zapier</p>
+                <p class="step-meta" id="blog-4-meta">—</p>
+              </div>
+              <span class="step-flag" id="blog-4-flag">Waiting</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Greenline Landscape Co.</p>
+        <p>Serving the Durham, NC area (demo service area)<br />hello@greenlinelandscape.example</p>
+      </div>
+      <div>
+        <p class="footer-links"><a href="book.html">Book a service</a><a href="schedule.html">This week’s schedule</a><a href="dispatcher.html">Dispatcher (demo)</a><a href="index.html#about-build">About this build</a></p>
+        <p class="footer-note">A demonstration with a fictional landscaping company and fictional jobs — not a real business. Please do not enter personal emails or phone numbers.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -211,7 +211,7 @@ function resetLogIdle() {
   autoSteps.forEach((el) => {
     const n = el.getAttribute("data-step");
     if (n === "3" || n === "4") {
-      setStep(el, "is-ready", "Ready to connect", el.dataset.idleMeta);
+      setStep(el, "is-ready", "Zap on", el.dataset.idleMeta);
     } else {
       setStep(el, "is-idle", "Waiting", el.dataset.idleMeta);
     }
@@ -230,8 +230,8 @@ function runAutomationLog(job) {
   const light2 = () => setStep(s2, "is-done", "Done", "The public slideshow added this completed job.");
   if (delay) setTimeout(light2, delay);
   else light2();
-  setStep(s3, "is-ready", "Ready to connect", "A Google Sheet row is the next step — not sent yet.");
-  setStep(s4, "is-ready", "Ready to connect", "A customer email would send after the sheet row — not sent yet.");
+  setStep(s3, "is-ready", "Zap on", "The live Zap is on, but this page does not append the sheet row, so this step stays unconfirmed here.");
+  setStep(s4, "is-ready", "Zap on", "A branded email sends to the stand-in customer after a sheet row is added. This page does not send mail itself.");
 }
 
 async function loadJobs() {

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vantage Home Solar | Call questionnaire QA dashboard</title>
+  <meta name="description" content="A fictional solar sales team whose manager dashboard checks every call transcript against the required questionnaire with an AI reviewer." />
+  <link rel="canonical" href="https://maxroidrage.github.io/projects/vantage-solar/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231f1a3d'/%3E%3Cpath d='M27 6 12 27h10l-2 15 16-22H26z' fill='%23f2a516'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="portfolio-bar">
+    <div class="portfolio-bar-inner">
+      <a href="../">← All projects</a>
+      <span>Portfolio project by Bryan Sadler</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Vantage Home Solar home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#2d2657" />
+          <path d="M27 6 12 27h10l-2 15 16-22H26z" fill="#f2a516" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Vantage</span>
+          <span class="brand-sub">Home Solar · Call QA</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="menu-button" popovertarget="site-menu" aria-controls="site-menu" aria-expanded="false">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          Menu
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html" aria-current="page">Dashboard</a></li>
+          <li><a href="roleplay.html">Role-play a call</a></li>
+          <li><a href="questionnaire.html">Questionnaire</a></li>
+          <li><a href="index.html#about-build">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="v-hero wrap">
+      <p class="eyebrow">Vantage Home Solar · Sales manager dashboard (demo)</p>
+      <h1>Did every rep ask <em>every required question?</em></h1>
+      <p class="lede">Each sales call transcript is checked against the required questionnaire by an AI reviewer. It marks every question asked, partial, or missed, quotes the exact words as evidence, and writes a coaching note for the rep’s manager.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" id="simulate-btn">Simulate a call</button>
+        <a class="btn btn-amber" href="roleplay.html">Role-play a call yourself</a>
+        <p class="hint" id="simulate-status" role="status" aria-live="polite">Simulated calls are written and graded by Gemini, then appear below live.</p>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><span>Calls on file</span><strong id="kpi-calls">—</strong><small>seeded, simulated, and role-play</small></div>
+        <div class="kpi"><span>Average score</span><strong id="kpi-avg">—</strong><small>asked = 1, partial = ½</small></div>
+        <div class="kpi"><span>Most-missed question</span><strong id="kpi-missed">—</strong><small id="kpi-missed-label">across graded calls</small></div>
+        <div class="kpi"><span>New AI calls</span><strong id="kpi-new">—</strong><small>simulated or role-play</small></div>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="dash-grid">
+        <div class="panel-card">
+          <h2>Rep scorecards</h2>
+          <p class="lede">Average questionnaire coverage per rep, with each rep’s most recent graded calls.</p>
+          <div class="scorecards" id="scorecards"></div>
+        </div>
+        <div class="panel-card">
+          <h2>Miss rate by question</h2>
+          <p class="lede">Share of graded calls where the rep missed each required item.</p>
+          <ul class="q-rates" id="q-rates"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="panel-card">
+        <h2>Recent calls</h2>
+        <p class="lede">Open any call to see the report with highlighted evidence.</p>
+        <div class="table-scroll">
+          <table class="calls">
+            <thead>
+              <tr><th scope="col">Call</th><th scope="col">Rep</th><th scope="col">Customer</th><th scope="col">When</th><th scope="col">Score</th><th scope="col">Missed</th></tr>
+            </thead>
+            <tbody id="recent-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-build" id="about-build">
+      <div class="about-build-inner">
+        <details>
+          <summary>About this build</summary>
+          <div class="about-build-body">
+            <p>Based on an interview question: a sales manager wants to know that reps ask every questionnaire question on their calls. This demo shows how an LLM can read each transcript, compare it with the questionnaire, and send the manager a report that names the rep.</p>
+            <ul>
+              <li><strong>Seeded history:</strong> 30 fictional calls across five reps, written with Gemini (gemini-3.5-flash-lite) so each rep has a consistent habit, then graded once by the same model.</li>
+              <li><strong>Simulate a call:</strong> a Supabase Edge Function asks Gemini to write a new transcript for a random rep, quietly skipping questions according to that rep’s habits. It saves the transcript, grades it, and the dashboard updates through Supabase Realtime.</li>
+              <li><strong>Role-play:</strong> you play the rep in a chat with a Gemini-played customer who has hidden objections. “End call” saves the transcript and grades it.</li>
+              <li><strong>Grading:</strong> the questionnaire, the transcript, and strict instructions go to Gemini with a fixed JSON schema. The function checks every item, and an “asked” or “partial” evidence quote must appear word for word in the transcript.</li>
+              <li><strong>Limits:</strong> per-browser and site-wide hourly caps keep the free-tier AI usage in check. The Gemini key stays on the server and is never in this site’s code.</li>
+            </ul>
+            <p>Vantage Home Solar, its reps, and its customers are fictional.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Vantage Home Solar</p>
+        <p>Sales team call quality (demo)<br />manager@vantagehomesolar.example</p>
+      </div>
+      <div>
+        <p class="footer-links"><a href="index.html">Dashboard</a><a href="roleplay.html">Role-play a call</a><a href="questionnaire.html">Questionnaire</a><a href="index.html#about-build">About this build</a></p>
+        <p class="footer-note">A demonstration with a fictional solar sales team, fictional reps, and fictional or AI-generated calls — not a real business. Please do not type personal information into the role-play chat.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

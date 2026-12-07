@@ -716,6 +716,13 @@ html.palette-alt #fx-atmosphere .fx-orb{opacity:.08}
     pointer-events:auto;
     transition-delay:0s;
   }
+  /* After Escape, the trigger may still be focused; don't reopen until hover or a new keyboard open. */
+  .has-menu.esc-closed:focus-within:not(:hover) > .nav-sub{
+    visibility:hidden;
+    opacity:0;
+    pointer-events:none;
+    transition-delay:0s;
+  }
 }
 @media (max-width:1120px){
   .nav ul.nav-sub::before{content:none}

@@ -26,6 +26,7 @@
   function openProjects(){
     if(!pItem || !pBtn) return;
     clearTimeout(closeTimer);
+    pItem.classList.remove('esc-closed');
     pItem.classList.add('open');
     pBtn.setAttribute('aria-expanded','true');
   }
@@ -74,6 +75,7 @@
     document.addEventListener('keydown', function(e){
       if(e.key === 'Escape' && projectsOpen()){
         e.preventDefault();
+        pItem.classList.add('esc-closed');
         closeProjects();
         skipFocusOpen = true;
         pBtn.focus();

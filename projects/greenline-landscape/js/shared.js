@@ -14,10 +14,10 @@ export function parseDate(iso) {
   return new Date(Date.UTC(y, m - 1, d, 12));
 }
 
-export function formatDay(iso, opts = {}) {
+export function formatDay(iso, opts = {}, withYear = false) {
   const d = parseDate(iso);
   if (!d) return "";
-  return d.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric", ...opts });
+  return d.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric", ...(withYear ? { year: "numeric" } : {}), ...opts });
 }
 
 export function formatStamp(iso) {
@@ -58,7 +58,7 @@ export function badgeLabel(job) {
   if (job.badge === "go") return "Go";
   if (job.badge === "watch") return "Watch";
   if (job.badge === "reschedule") return "Reschedule";
-  return "Pending";
+  return "Pending forecast";
 }
 
 export function badgeClass(job) {

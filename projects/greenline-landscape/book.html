@@ -58,7 +58,7 @@
         <div>
           <p class="eyebrow">Greenline Landscape Co. · Durham, NC area · Demo booking</p>
           <h1>Book a service</h1>
-          <p class="lede">Pick a service, a day in the next two weeks, and a time window. As soon as you pick a day, you’ll see the real Open-Meteo forecast for that day and its Go, Watch, or Reschedule badge, with better-weather days suggested if needed.</p>
+          <p class="lede">Pick a service, any date up to 12 months ahead, and a time window. As soon as you pick a day, you’ll see the real Open-Meteo forecast for that day and its Go, Watch, or Reschedule badge, with better-weather days suggested if needed.</p>
         </div>
       </div>
 
@@ -71,8 +71,16 @@
 
           <fieldset class="field">
             <legend>2. Day</legend>
-            <p class="field-hint" id="day-hint">Days you can book, with the rain chance for each.</p>
-            <div class="day-grid" id="day-choices" role="radiogroup" aria-label="Booking day"></div>
+            <div class="date-picker-row">
+              <label class="date-picker-label" for="booking-date">Choose a date</label>
+              <input class="date-input" id="booking-date" name="booking_date" type="date" aria-describedby="day-hint" />
+            </div>
+            <p class="field-hint" id="day-hint">Loading the booking window…</p>
+            <details class="glance">
+              <summary>Next 14 days at a glance (optional helper)</summary>
+              <p class="field-hint" id="glance-hint">Rain chance and badge for each day. Pick one to use it, or choose any other date above.</p>
+              <div class="day-grid" id="day-choices" role="group" aria-label="Forecast for the next 14 days"></div>
+            </details>
           </fieldset>
 
           <fieldset class="field">
@@ -93,7 +101,15 @@
               <input id="area" name="area" type="text" maxlength="40" autocomplete="off" placeholder="e.g. North Durham" required />
             </div>
           </div>
-          <p class="demo-note">Demo: please use a made-up first name and a general area only. Don’t enter an address, phone number, or email. The booking confirmation email goes to the portfolio owner’s inbox as a stand-in, not to a customer.</p>
+          <div class="field email-field">
+            <label for="email">5. Email for the confirmation</label>
+            <input id="email" name="email" type="email" maxlength="120" autocomplete="off" inputmode="email" spellcheck="false" placeholder="you@example.com" required />
+          </div>
+          <div class="hp-field" aria-hidden="true">
+            <label for="company-website">Leave this field empty</label>
+            <input id="company-website" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <p class="demo-note">Portfolio demo: Greenline Landscape Co. is fictional, and a booking here is not a real appointment. Please use a made-up first name and a general area, and no address or phone number. The booking confirmation email is sent to the email address you enter, so use your own address if you’d like to see it.</p>
 
           <div class="form-actions">
             <button type="submit" class="btn btn-primary" id="book-btn">Book this visit</button>
@@ -126,6 +142,7 @@
             <div><dt>Day</dt><dd id="confirm-day">—</dd></div>
             <div><dt>Time window</dt><dd id="confirm-window">—</dd></div>
             <div><dt>Area</dt><dd id="confirm-area">—</dd></div>
+            <div id="confirm-email-row" hidden><dt>Confirmation email</dt><dd id="confirm-email">—</dd></div>
           </dl>
           <div class="forecast-snapshot" id="confirm-forecast"></div>
           <p class="hint">Your booking is on the schedule and the dispatcher board now, and it gets the same daily forecast check and flagging as every other job.</p>

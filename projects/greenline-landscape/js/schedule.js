@@ -18,22 +18,30 @@ const strip = document.getElementById("week-strip");
 const note = document.getElementById("forecast-note");
 const live = document.getElementById("schedule-live");
 
+function nyTodayIso() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
+}
+function addDaysIso(iso, n) {
+  return new Date(Date.parse(iso + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+}
+
 function jobBadgeClass(job) {
   if (job.dispatch_status === "approved") return "is-approved";
   return `badge-${job.badge || "pending"}`;
 }
 
-function renderJobs(jobs) {
-  if (!list) return;
+function renderJobs(jobs, target = list, emptyText = "No jobs are on the schedule right now.") {
+  if (!target) return;
   if (!jobs.length) {
-    list.innerHTML = '<li class="empty-state">No jobs are on the schedule right now.</li>';
+    target.innerHTML = `<li class="empty-state">${escapeHtml(emptyText)}</li>`;
     return;
   }
-  list.innerHTML = jobs.map((job) => {
+  target.innerHTML = jobs.map((job) => {
     const approved = job.dispatch_status === "approved";
+    const yr = Boolean(job.scheduled_date && job.scheduled_date.slice(0, 4) !== nyTodayIso().slice(0, 4));
     const dateHtml = approved
-      ? `<span class="was">Was ${escapeHtml(formatDay(job.approved_original_date))}</span><strong>${escapeHtml(formatDay(job.scheduled_date))}</strong>${escapeHtml(job.slot_time)}`
-      : `<strong>${escapeHtml(formatDay(job.scheduled_date))}</strong>${escapeHtml(job.slot_time)}`;
+      ? `<span class="was">Was ${escapeHtml(formatDay(job.approved_original_date))}</span><strong>${escapeHtml(formatDay(job.scheduled_date, {}, yr))}</strong>${escapeHtml(job.slot_time)}`
+      : `<strong>${escapeHtml(formatDay(job.scheduled_date, {}, yr))}</strong>${escapeHtml(job.slot_time)}`;
     let noteText = "";
     if (approved) {
       noteText = "Moved by the dispatcher to a better-weather day.";
@@ -43,7 +51,10 @@ function renderJobs(jobs) {
         : "No Go day in the next seven days yet.";
     } else if (job.badge === "watch") {
       noteText = "Stays on the calendar; the crew keeps an eye on it.";
+    } else if (job.badge === "pending") {
+      noteText = "Forecast not available yet. We’ll check the weather as your date gets closer.";
     }
+    const pending = job.badge === "pending" && !approved;
     const windNote = job.wind_sensitive ? " · wind-sensitive" : "";
     return `
       <li class="job ${jobBadgeClass(job)}">
@@ -53,7 +64,7 @@ function renderJobs(jobs) {
           <p class="job-sub">${escapeHtml(job.customer_label)} · ${escapeHtml(job.job_code)}${windNote}${bookingTag(job)}</p>
         </div>
         <dl class="job-weather">
-          <div><dt>Forecast</dt><dd>${escapeHtml(weatherText(job.weather_code))}</dd></div>
+          <div><dt>Forecast</dt><dd>${pending ? "Not yet" : escapeHtml(weatherText(job.weather_code))}</dd></div>
           <div><dt>Rain</dt><dd>${escapeHtml(roundOrDash(job.rain_probability, "%"))}</dd></div>
           <div><dt>Wind</dt><dd>${escapeHtml(roundOrDash(job.wind_mph, " mph"))}</dd></div>
           <div><dt>High</dt><dd>${escapeHtml(roundOrDash(job.temp_high_f, "°F"))}</dd></div>
@@ -90,7 +101,16 @@ function renderStrip(days) {
 async function refresh(announce) {
   try {
     const [jobs, days] = await Promise.all([loadJobs(db), loadForecastDays(db)]);
-    renderJobs(jobs);
+    // "This week" = today through six days ahead (America/New_York, same as the database).
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
+    const weekEnd = addDaysIso(today, 6);
+    renderJobs(jobs.filter((j) => !j.scheduled_date || j.scheduled_date <= weekEnd));
+    const later = jobs.filter((j) => j.scheduled_date && j.scheduled_date > weekEnd);
+    const laterSection = document.getElementById("later-section");
+    if (laterSection) {
+      laterSection.hidden = later.length === 0;
+      renderJobs(later, document.getElementById("later-list"), "No later bookings.");
+    }
     renderStrip(days);
     const latest = days.map((d) => d.fetched_at).filter(Boolean).sort().pop();
     if (note) {

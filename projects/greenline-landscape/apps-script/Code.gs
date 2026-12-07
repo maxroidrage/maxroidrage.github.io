@@ -21,6 +21,8 @@
  *
  * If type is "booking", a row is appended to Greenline Bookings
  * (tab "Bookings"), which can trigger a booking confirmation Zap.
+ * Column J is the booker's email (added for the Greenline booking
+ * confirmation; the Supabase hook sends it as "email").
  * The Greenline customer booking page hook is built but disabled
  * until this version is deployed.
  *
@@ -203,6 +205,7 @@ function appendBooking(payload, json) {
     payload.time_window || "",
     payload.forecast_badge || "",
     payload.forecast_summary || "",
+    payload.email || "",
   ];
   const sheet = SpreadsheetApp.openById(BOOKING_SPREADSHEET_ID).getSheetByName(BOOKING_SHEET_NAME);
   if (!sheet) {

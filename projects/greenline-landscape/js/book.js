@@ -26,6 +26,11 @@ const bookAnother = document.getElementById("book-another");
 let options = null;
 let selectedDate = null;
 const TOKEN_KEY = "greenline_last_booking_token";
+const dateInput = document.getElementById("booking-date");
+const PENDING_TEXT = "Forecast not available yet. We’ll check the weather as your date gets closer.";
+let dateError = "";
+const formOpenedAt = performance.now();
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function getSessionId() {
   const key = "greenline_booking_session";
@@ -54,7 +59,7 @@ function badgeFor(day, windSensitive) {
 }
 
 function badgeText(b) {
-  return b === "go" ? "Go" : b === "watch" ? "Watch" : b === "reschedule" ? "Reschedule" : "Pending";
+  return b === "go" ? "Go" : b === "watch" ? "Watch" : b === "reschedule" ? "Reschedule" : "Pending forecast";
 }
 
 function selectedService() {
@@ -63,9 +68,36 @@ function selectedService() {
   return { service: el.value, wind_sensitive: el.dataset.wind === "true" };
 }
 
-function bookableDays() {
+function forecastDays() {
   if (!options) return [];
-  return options.days.filter((d) => d.date >= options.first_date && d.date <= options.last_date);
+  return options.days.filter((d) => d.date >= options.first_date && (!options.forecast_last_date || d.date <= options.forecast_last_date));
+}
+
+function inForecastRange(date) {
+  return Boolean(options && options.forecast_last_date && date >= options.today && date <= options.forecast_last_date);
+}
+
+function bookedOn(date) {
+  if (!options) return 0;
+  const d = dayInfo(date);
+  if (d) return Number(d.booked) || 0;
+  return Number((options.booked_by_date || {})[date]) || 0;
+}
+
+function isFull(date) {
+  return bookedOn(date) >= Number(options.day_capacity);
+}
+
+function addDays(iso, n) {
+  const d = new Date(Date.parse(iso + "T12:00:00Z") + n * 86400000);
+  return d.toISOString().slice(0, 10);
+}
+
+function dayLabel(iso) {
+  if (!iso) return "";
+  const y = iso.slice(0, 4);
+  const thisYear = options && options.today ? options.today.slice(0, 4) : y;
+  return y === thisYear ? formatDay(iso) : formatDay(iso, {}, true);
 }
 
 function dayInfo(date) {
@@ -73,9 +105,12 @@ function dayInfo(date) {
 }
 
 function renderServices() {
-  serviceChoices.innerHTML = options.services.map((s, i) => `
+  const current = selectedService();
+  const currentName = current ? current.service : (options.services[0] && options.services[0].service);
+  serviceChoices.innerHTML = options.services.map((s) => `
     <label class="service-choice">
-      <span><input type="radio" name="service" value="${escapeHtml(s.service)}" data-wind="${s.wind_sensitive ? "true" : "false"}" ${i === 0 ? "checked" : ""} /> ${escapeHtml(s.service)}</span>
+      <input type="radio" name="service" value="${escapeHtml(s.service)}" data-wind="${s.wind_sensitive ? "true" : "false"}" ${s.service === currentName ? "checked" : ""} />
+      <span class="service-name">${escapeHtml(s.service)}</span>
       ${s.wind_sensitive ? "<small>Wind-sensitive</small>" : ""}
     </label>`).join("");
 }
@@ -83,19 +118,24 @@ function renderServices() {
 function renderDays() {
   const svc = selectedService();
   const wind = svc ? svc.wind_sensitive : false;
-  const days = bookableDays();
+  const days = forecastDays();
+  if (options) {
+    dateInput.min = options.first_date;
+    dateInput.max = options.last_date;
+    const months = options.max_booking_months || 12;
+    dayHint.textContent = `Book any date from ${dayLabel(options.first_date)} to ${dayLabel(options.last_date)} (up to ${months} months ahead). The forecast covers ${dayLabel(options.first_date)} to ${dayLabel(options.forecast_last_date)}; later dates are booked as “Pending forecast”.`;
+  }
+  if (selectedDate && dateInput.value !== selectedDate) dateInput.value = selectedDate;
   dayChoices.innerHTML = days.map((d) => {
     const b = badgeFor(d, wind);
-    const full = Number(d.booked) >= Number(options.day_capacity);
-    return `<button type="button" class="day-choice day-${b}" role="radio" aria-checked="${selectedDate === d.date ? "true" : "false"}" data-date="${d.date}" ${full ? "disabled" : ""}>
+    const full = isFull(d.date);
+    const pressed = selectedDate === d.date;
+    return `<button type="button" class="day-choice day-${b}${pressed ? " is-selected" : ""}" aria-pressed="${pressed ? "true" : "false"}" data-date="${d.date}" ${full ? "disabled" : ""}>
       <strong>${escapeHtml(formatDay(d.date))}</strong>
       <span>${escapeHtml(roundOrDash(d.rain_probability, "%"))} rain</span>
       <span>${full ? "Fully booked" : badgeText(b)}</span>
     </button>`;
   }).join("");
-  if (days.length) {
-    dayHint.textContent = `${formatDay(options.first_date)} to ${formatDay(options.last_date)} · badge for ${svc ? svc.service : "your service"}${wind ? " (wind-sensitive)" : ""}.`;
-  }
 }
 
 function dateDiffDays(a, b) {
@@ -103,7 +143,7 @@ function dateDiffDays(a, b) {
 }
 
 function nearestGoDays(date, wind) {
-  return bookableDays()
+  return forecastDays()
     .filter((d) => d.date !== date && badgeFor(d, wind) === "go" && Number(d.booked) < Number(options.day_capacity))
     .map((d) => ({ d, dist: Math.abs(dateDiffDays(d.date, date)) }))
     .sort((a, b) => a.dist - b.dist || a.d.date.localeCompare(b.d.date))
@@ -119,13 +159,32 @@ function renderForecastPanel() {
   const svc = selectedService();
   const wind = svc ? svc.wind_sensitive : false;
   if (!selectedDate) {
-    forecastHeading.textContent = "Pick a day to see its forecast";
+    forecastHeading.textContent = "Pick a date to see its forecast";
+    suggestionBox.hidden = true;
+    if (dateError) {
+      forecastDetail.innerHTML = `<p class="form-message is-error">${escapeHtml(dateError)}</p>`;
+    }
+    return;
+  }
+  forecastHeading.textContent = dayLabel(selectedDate);
+
+  if (!inForecastRange(selectedDate)) {
+    forecastDetail.innerHTML = `
+      <div class="forecast-card day-pending">
+        <div class="forecast-card-top">
+          <strong>No forecast yet for this date</strong>
+          <span class="badge badge-pending">Pending forecast</span>
+        </div>
+        <p class="forecast-advice">${escapeHtml(PENDING_TEXT)}</p>
+        <p class="hint">You can still book this date. Once it comes within the 16-day Open-Meteo forecast, the daily check gives it a Go, Watch, or Reschedule badge, and the dispatcher can propose a better day if needed.</p>
+      </div>`;
     suggestionBox.hidden = true;
     return;
   }
+
   const day = dayInfo(selectedDate);
-  const b = badgeFor(day, wind);
-  forecastHeading.textContent = formatDay(selectedDate, { weekday: "long" });
+  let b = badgeFor(day, wind);
+  if (!day) b = "pending";
   const advice = b === "go"
     ? "Good weather for this visit. Go ahead and book it."
     : b === "watch"
@@ -145,6 +204,7 @@ function renderForecastPanel() {
         <div><dt>High</dt><dd>${escapeHtml(roundOrDash(day ? day.temp_high_f : null, "°F"))}</dd></div>
       </dl>
       <p class="forecast-advice">${escapeHtml(advice)}${wind ? " This service is wind-sensitive, so wind counts toward the badge." : ""}</p>
+      ${isFull(selectedDate) ? `<p class="form-message is-error">This day is fully booked (${options.day_capacity} online bookings). Please pick another date.</p>` : ""}
       ${day && day.fetched_at ? `<p class="hint">Open-Meteo forecast, checked ${escapeHtml(formatStamp(day.fetched_at))}.</p>` : ""}
     </div>`;
 
@@ -159,9 +219,34 @@ function renderForecastPanel() {
 
 function selectDate(date) {
   selectedDate = date;
+  dateError = "";
+  dateInput.value = date || "";
+  dateInput.setCustomValidity("");
   renderDays();
   renderForecastPanel();
 }
+
+// Validate a date typed or picked in the native date input.
+function applyDateInput() {
+  const v = dateInput.value;
+  dateError = "";
+  if (!v || !options) {
+    selectedDate = null;
+  } else if (v < options.first_date) {
+    selectedDate = null;
+    dateError = `Please pick a date from ${dayLabel(options.first_date)} onward.`;
+  } else if (v > options.last_date) {
+    selectedDate = null;
+    dateError = `Please pick a date on or before ${dayLabel(options.last_date)} (${options.max_booking_months || 12} months ahead).`;
+  } else {
+    selectedDate = v;
+  }
+  renderDays();
+  renderForecastPanel();
+}
+
+dateInput.addEventListener("change", applyDateInput);
+dateInput.addEventListener("input", applyDateInput);
 
 dayChoices.addEventListener("click", (event) => {
   const btn = event.target.closest("button[data-date]");
@@ -173,8 +258,7 @@ suggestionChips.addEventListener("click", (event) => {
   const btn = event.target.closest("button[data-date]");
   if (!btn) return;
   selectDate(btn.dataset.date);
-  const chosen = dayChoices.querySelector(`button[data-date="${btn.dataset.date}"]`);
-  if (chosen) chosen.focus();
+  dateInput.focus();
 });
 
 serviceChoices.addEventListener("change", () => {
@@ -193,8 +277,10 @@ function errorText(code) {
     bad_area: "Please enter a general area or neighborhood (no street numbers).",
     bad_service: "Please pick a service.",
     bad_time_window: "Please pick a time window.",
-    bad_date: "Please pick a day in the booking window.",
+    bad_date: "Please pick a date from tomorrow up to 12 months ahead.",
     day_full: "That day is fully booked. Please pick another day.",
+    bad_email: "Please enter a valid email address for the confirmation.",
+    too_fast: "That was submitted very quickly. Please check your details and try again.",
     rate_limited_session: "You’ve made several bookings in the last hour. Please try again later.",
     rate_limited_global: "The demo booking limit for this hour has been reached. Please try again later.",
   }[code] || "The booking could not be saved right now. Please try again.";
@@ -206,10 +292,15 @@ form.addEventListener("submit", async (event) => {
   const window_ = form.querySelector('input[name="time_window"]:checked');
   const first = document.getElementById("first-name").value.trim();
   const area = document.getElementById("area").value.trim();
+  const emailEl = document.getElementById("email");
+  const email = emailEl.value.trim();
+  const honeypot = document.getElementById("company-website").value;
   if (!svc) return setMessage("Please pick a service.", "error");
-  if (!selectedDate) return setMessage("Please pick a day.", "error");
+  if (!selectedDate) return setMessage(dateError || "Please pick a date.", "error");
+  if (isFull(selectedDate)) return setMessage("That day is fully booked. Please pick another date.", "error");
   if (!first) return setMessage("Please enter a first name.", "error");
   if (!area) return setMessage("Please enter a general area or neighborhood.", "error");
+  if (!email || !EMAIL_RE.test(email) || !emailEl.checkValidity()) return setMessage("Please enter a valid email address for the confirmation.", "error");
 
   bookBtn.disabled = true;
   setMessage("Saving your booking…");
@@ -220,6 +311,9 @@ form.addEventListener("submit", async (event) => {
     p_service: svc.service,
     p_date: selectedDate,
     p_time_window: window_ ? window_.value : "",
+    p_email: email,
+    p_website: honeypot,
+    p_elapsed_ms: Math.round(performance.now() - formOpenedAt),
   });
   bookBtn.disabled = false;
   if (error || !data || !data.ok) {
@@ -251,6 +345,9 @@ function renderConfirmation(b) {
     : formatDay(b.scheduled_date, { weekday: "long" });
   document.getElementById("confirm-window").textContent = b.time_window;
   document.getElementById("confirm-area").textContent = b.area || "—";
+  const emailRow = document.getElementById("confirm-email-row");
+  emailRow.hidden = !b.email_masked;
+  document.getElementById("confirm-email").textContent = b.email_masked || "—";
   const badge = b.dispatch_status === "approved" ? "approved" : b.badge;
   document.getElementById("confirm-forecast").innerHTML = `
     <div class="forecast-card day-${b.badge}">
@@ -258,14 +355,18 @@ function renderConfirmation(b) {
         <strong>Forecast snapshot · ${escapeHtml(formatDay(b.scheduled_date))}</strong>
         <span class="badge badge-${badge}">${b.dispatch_status === "approved" ? "Rescheduled" : badgeText(b.badge)}</span>
       </div>
-      <p class="forecast-advice">${escapeHtml(b.forecast_summary || "Forecast not available yet.")}</p>
+      <p class="forecast-advice">${escapeHtml(b.forecast_summary || (b.badge === "pending" ? PENDING_TEXT : "Forecast not available yet."))}</p>
       ${b.proposed_new_date ? `<p class="hint">Proposed better day: ${escapeHtml(formatDay(b.proposed_new_date))}.</p>` : ""}
     </div>`;
 
   setBlog(1, "is-done", `${b.booking_ref} saved ${formatStamp(b.created_at)} and added to the schedule.`, "Saved");
-  setBlog(2, b.forecast_checked_at ? "is-done" : "", b.forecast_checked_at
-    ? `Open-Meteo forecast checked ${formatStamp(b.forecast_checked_at)}: ${badgeText(b.badge)}.`
-    : "No forecast for this day yet.", b.forecast_checked_at ? "Checked" : "Waiting");
+  if (b.badge === "pending") {
+    setBlog(2, "", "Pending forecast: this date is beyond the 16-day Open-Meteo forecast. The daily check will give it a Go, Watch, or Reschedule badge once it enters the forecast window.", "Pending forecast");
+  } else {
+    setBlog(2, b.forecast_checked_at ? "is-done" : "", b.forecast_checked_at
+      ? `Open-Meteo forecast checked ${formatStamp(b.forecast_checked_at)}: ${badgeText(b.badge)}.`
+      : "No forecast for this day yet.", b.forecast_checked_at ? "Checked" : "Waiting");
+  }
 
   const s = b.sheet_status;
   if (s === "sent") {
@@ -276,7 +377,10 @@ function renderConfirmation(b) {
     setBlog(3, "is-skipped", "Not logged: this booking was made before confirmation emails were switched on, so nothing was sent to the Greenline Bookings sheet.", "Not logged");
     setBlog(4, "", "No confirmation email was sent for this booking.", "Not sent");
   } else if (s === "skipped") {
-    setBlog(3, "is-skipped", "Skipped because the hourly cap of five booking confirmations was reached.", "Skipped");
+    const dailyEmail = b.email_result === "skipped_email_daily_limit";
+    setBlog(3, "is-skipped", dailyEmail
+      ? "Skipped: a confirmation was already sent to this email address in the last 24 hours (limit: one per address per day)."
+      : "Skipped because the hourly cap of five booking confirmations was reached.", "Skipped");
     setBlog(4, "is-skipped", "No confirmation was handed to Zapier.", "Not sent");
   } else if (s === "failed") {
     setBlog(3, "is-skipped", "The sheet hook did not confirm a row for this booking.", "Failed");
@@ -329,7 +433,7 @@ async function loadOptions() {
     return;
   }
   options = data;
-  if (selectedDate && !bookableDays().some((d) => d.date === selectedDate)) selectedDate = null;
+  if (selectedDate && options && (selectedDate < options.first_date || selectedDate > options.last_date)) selectedDate = null;
   renderServices();
   renderDays();
   renderForecastPanel();

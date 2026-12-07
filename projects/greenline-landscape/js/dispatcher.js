@@ -1,4 +1,5 @@
 import {
+  loadForecastDays,
   bookingTag,
   createDb,
   loadJobs,
@@ -30,6 +31,51 @@ function weatherLine(job) {
   return `${weatherText(job.weather_code)}, ${roundOrDash(job.rain_probability, "%")} rain, wind up to ${roundOrDash(job.wind_mph, " mph")}`;
 }
 
+
+// Dispatcher-chosen dates, kept across live refreshes (job_code -> YYYY-MM-DD).
+const chosenDates = {};
+let forecastDays = [];
+let currentJobs = [];
+
+function nyToday() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
+}
+function addDaysIso(iso, n) {
+  return new Date(Date.parse(iso + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+}
+function pickerMin() {
+  return addDaysIso(nyToday(), 1);
+}
+function pickerMax() {
+  const d = new Date(nyToday() + "T12:00:00Z");
+  d.setUTCFullYear(d.getUTCFullYear() + 1);
+  return d.toISOString().slice(0, 10);
+}
+function dayWithYear(iso) {
+  if (!iso) return "";
+  return iso.slice(0, 4) === nyToday().slice(0, 4) ? formatDay(iso) : formatDay(iso, {}, true);
+}
+function badgeForDay(day, wind) {
+  if (!day || (day.rain_probability == null && day.wind_mph == null)) return "pending";
+  const rain = Number(day.rain_probability ?? 0);
+  const windMph = Number(day.wind_mph ?? 0);
+  if (rain >= 60) return "reschedule";
+  if (wind && windMph > 25) return "reschedule";
+  if (rain >= 40) return "watch";
+  if (wind && windMph >= 20) return "watch";
+  return "go";
+}
+function forecastForChosen(job) {
+  const chosen = chosenDates[job.job_code] ?? job.proposed_new_date ?? "";
+  if (!chosen) return "Pick a new date.";
+  if (chosen === job.scheduled_date) return "That’s the current date. Pick a different day.";
+  const day = forecastDays.find((d) => d.forecast_date === chosen);
+  if (!day) return `${dayWithYear(chosen)}: forecast not available yet. It will be checked once the date is within the 16-day forecast.`;
+  const b = badgeForDay(day, job.wind_sensitive);
+  const label = b === "go" ? "Go" : b === "watch" ? "Watch" : b === "reschedule" ? "Reschedule" : "Pending forecast";
+  return `Forecast for ${dayWithYear(chosen)}: ${weatherLine(day)} · ${label}${job.proposed_new_date && chosen === job.proposed_new_date ? " (suggested clear day)" : ""}`;
+}
+
 function renderFlagged(jobs) {
   const flagged = jobs.filter((j) => j.dispatch_status === "flagged");
   if (!flagged.length) {
@@ -52,8 +98,14 @@ function renderFlagged(jobs) {
         <div><span>Proposed</span><strong>${job.proposed_new_date ? escapeHtml(formatDay(job.proposed_new_date)) : "None in 7 days"}</strong></div>
       </div>
       ${job.proposed_summary ? `<p class="admin-meta">Proposed day: ${escapeHtml(job.proposed_summary)}</p>` : ""}
-      <div class="admin-actions">
-        <button type="button" class="btn btn-primary" data-approve="${escapeHtml(job.job_code)}" ${job.proposed_new_date ? "" : "disabled"}>Approve reschedule</button>
+      <div class="resched-picker">
+        <label for="new-date-${escapeHtml(job.job_code)}">New date (pick any date from tomorrow, up to 12 months ahead)</label>
+        <input class="date-input" type="date" id="new-date-${escapeHtml(job.job_code)}" data-date-for="${escapeHtml(job.job_code)}"
+          min="${escapeHtml(pickerMin())}" max="${escapeHtml(pickerMax())}" value="${escapeHtml(chosenDates[job.job_code] ?? job.proposed_new_date ?? "")}" />
+        <p class="resched-forecast" data-forecast-for="${escapeHtml(job.job_code)}">${forecastForChosen(job)}</p>
+      </div>
+      <div class="admin-actions resched-actions">
+        <button type="button" class="btn btn-primary" data-approve="${escapeHtml(job.job_code)}">Approve reschedule</button>
       </div>
     </article>`).join("");
 }
@@ -101,7 +153,7 @@ function renderBookings(jobs) {
         </div>
         ${status}
       </div>
-      <p class="admin-meta">${escapeHtml(formatDay(job.scheduled_date))} · ${escapeHtml(job.slot_time)} · Forecast: ${escapeHtml(weatherLine(job))}</p>
+      <p class="admin-meta">${escapeHtml(dayWithYear(job.scheduled_date))} · ${escapeHtml(job.slot_time)} · ${job.badge === "pending" ? "Forecast not available yet. We’ll check the weather as your date gets closer." : `Forecast: ${escapeHtml(weatherLine(job))}`}</p>
     </article>`;
   }).join("");
 }
@@ -110,7 +162,7 @@ function badgeTextPlain(b) {
   if (b === "go") return "Go";
   if (b === "watch") return "Watch";
   if (b === "reschedule") return "Reschedule";
-  return "Pending";
+  return "Pending forecast";
 }
 
 async function updateLog(jobs) {
@@ -168,7 +220,9 @@ async function pollNotice(jobCode) {
 
 async function refresh() {
   try {
-    const jobs = await loadJobs(db);
+    const [jobs, days] = await Promise.all([loadJobs(db), loadForecastDays(db)]);
+    forecastDays = days;
+    currentJobs = jobs;
     renderFlagged(jobs);
     renderApproved(jobs);
     renderBookings(jobs);
@@ -179,33 +233,59 @@ async function refresh() {
   }
 }
 
+function approveErrorText(code, reason) {
+  return {
+    already_approved: `${code} was already approved.`,
+    not_flagged: `${code} is not flagged right now.`,
+    rate_limited: "Too many approvals in the last hour. Try again later.",
+    date_not_future: "Pick a new date from tomorrow onward.",
+    date_too_far: "Pick a new date within the next 12 months.",
+    same_date: "That’s the current date. Pick a different day.",
+    day_full: "That day already has the maximum number of online bookings. Pick another day.",
+    no_proposed_date: "Pick a new date for this job.",
+  }[reason] || "The reschedule could not be approved right now.";
+}
+
+// Remember the dispatcher's chosen date and update the forecast line in place.
+flaggedList.addEventListener("input", (event) => {
+  const input = event.target.closest("input[data-date-for]");
+  if (!input) return;
+  const code = input.getAttribute("data-date-for");
+  chosenDates[code] = input.value;
+  const line = flaggedList.querySelector(`[data-forecast-for="${CSS.escape(code)}"]`);
+  const job = currentJobs.find((j) => j.job_code === code);
+  if (line && job) line.textContent = forecastForChosen(job);
+});
+
 flaggedList.addEventListener("click", async (event) => {
   const btn = event.target.closest("button[data-approve]");
   if (!btn) return;
   const code = btn.getAttribute("data-approve");
+  const input = flaggedList.querySelector(`input[data-date-for="${CSS.escape(code)}"]`);
+  const newDate = input ? input.value : "";
+  if (!newDate) {
+    message.className = "form-message is-error";
+    message.textContent = `Pick a new date for ${code}.`;
+    return;
+  }
   btn.disabled = true;
   message.className = "form-message";
   message.textContent = `Approving ${code}…`;
-  const { data, error } = await db.rpc("approve_greenline_reschedule", { p_job_code: code });
+  const { data, error } = await db.rpc("approve_greenline_reschedule", { p_job_code: code, p_new_date: newDate });
   if (error || !data || !data.ok) {
-    const reason = data && data.error;
     message.className = "form-message is-error";
-    message.textContent = reason === "already_approved"
-      ? `${code} was already approved.`
-      : reason === "not_flagged"
-        ? `${code} is not flagged right now.`
-        : reason === "rate_limited"
-          ? "Too many approvals in the last hour. Try again later."
-          : "The reschedule could not be approved right now.";
+    message.textContent = approveErrorText(code, data && data.error);
     btn.disabled = false;
     return;
   }
+  delete chosenDates[code];
   message.className = "form-message is-ok";
-  message.textContent = `${code} moved from ${formatDay(data.original_date)} to ${formatDay(data.new_date)}. Checking the sheet log…`;
+  message.textContent = `${code} moved from ${dayWithYear(data.original_date)} to ${dayWithYear(data.new_date)}. Checking the sheet log…`;
   await refresh();
 });
 
 await refresh();
 db.channel("greenline-dispatch")
   .on("postgres_changes", { event: "*", schema: "public", table: "greenline_jobs" }, refresh)
+  .on("postgres_changes", { event: "*", schema: "public", table: "greenline_forecast_days" }, refresh)
   .subscribe();

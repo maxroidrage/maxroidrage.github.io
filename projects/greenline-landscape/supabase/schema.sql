@@ -1008,3 +1008,39 @@ begin
 end;
 $function$
 ;
+
+-- =====================================================================
+-- v2 (Dec 7, 2026): date picker up to 12 months ahead, dispatcher custom
+-- reschedule date, and a private confirmation email address.
+-- =====================================================================
+-- Booking horizon: tomorrow .. today + max_booking_months (12).
+alter table private.greenline_booking_settings
+  add column if not exists max_booking_months integer not null default 12,
+  add column if not exists per_email_daily_cap integer not null default 1,  -- confirmations per email address per 24h
+  add column if not exists min_submit_ms integer not null default 3000;     -- minimum time on the form
+-- private.greenline_max_booking_date() = today + max_booking_months.
+-- create_greenline_booking(...) and approve_greenline_reschedule(p_job_code, p_new_date default null)
+--   reject dates before tomorrow or after greenline_max_booking_date(); the approval also rejects the
+--   current date and a day that already has day_capacity online bookings.
+-- Dates beyond the 16-day Open-Meteo forecast get badge 'pending' ("Pending forecast") until the
+--   daily forecast check brings them into the forecast window; then they get go/watch/reschedule.
+-- Daily reset: visitor bookings are deleted only when their visit date is before today, so
+--   far-future bookings are kept.
+
+-- Booker's email: private table, no grants to anon/authenticated, not in Realtime,
+-- not read by any public RPC except to return a masked form (b***@example.com)
+-- from get_greenline_booking_status for the booker's own confirmation screen.
+create table if not exists private.greenline_booking_contacts (
+  job_id uuid primary key references public.greenline_jobs (id) on delete cascade,
+  email text not null,
+  email_norm text not null,
+  created_at timestamptz not null default now()
+);
+revoke all on private.greenline_booking_contacts from public, anon, authenticated;
+alter table private.greenline_booking_sends add column if not exists email_result text;
+
+-- create_greenline_booking now takes p_email (validated server-side), p_website (honeypot,
+-- must be empty) and p_elapsed_ms (>= min_submit_ms). The old 6-argument version was dropped.
+-- private.greenline_send_booking_confirmation passes the email to the Apps Script as "email".
+-- The deployed Apps Script booking branch writes columns A-I only; the repo copy adds column J
+-- (Email) and needs a redeploy before the sheet (and the Zap) can use the booker's email.

@@ -132,19 +132,19 @@
             </div>
             <span class="step-flag">Waiting</span>
           </li>
-          <li class="auto-step" data-step="3" data-idle-meta="A server-side hook will append a row to the Goldfinch Café Specials sheet once the existing Apps Script web app is updated. That hop is not live yet.">
+          <li class="auto-step" data-step="3" data-idle-meta="When a special is first published, a server-side hook appends one row to the Goldfinch Café Specials sheet (once per special, and at most five times an hour).">
             <span class="step-num">3</span>
             <div>
               <p class="step-title">Logged to the Specials sheet</p>
-              <p class="step-meta">A server-side hook will append a row to the Goldfinch Café Specials sheet once the existing Apps Script web app is updated. That hop is not live yet.</p>
+              <p class="step-meta">When a special is first published, a server-side hook appends one row to the Goldfinch Café Specials sheet (once per special, and at most five times an hour).</p>
             </div>
             <span class="step-flag">Waiting</span>
           </li>
-          <li class="auto-step" data-step="4" data-idle-meta="A Zap will send a branded “Today’s specials” email to a stand-in subscriber when that sheet row appears. The email hop is not live yet.">
+          <li class="auto-step" data-step="4" data-idle-meta="A new sheet row triggers the live Zap, which emails a branded “Today’s specials” note to the stand-in subscriber.">
             <span class="step-num">4</span>
             <div>
               <p class="step-title">Subscriber email sent by the Zap</p>
-              <p class="step-meta">A Zap will send a branded “Today’s specials” email to a stand-in subscriber when that sheet row appears. The email hop is not live yet.</p>
+              <p class="step-meta">A new sheet row triggers the live Zap, which emails a branded “Today’s specials” note to the stand-in subscriber.</p>
             </div>
             <span class="step-flag">Waiting</span>
           </li>
@@ -170,7 +170,7 @@
             <p>Specials often live on a chalkboard, in a group chat, and in a social caption that someone writes later. The website lags behind. Guests see yesterday’s dish, the sheet is missing a row, and a sold-out item stays listed as available until someone remembers to take it down.</p>
             <h3>The solution</h3>
             <p>This site is a public face for that workflow. Managers enter a dish, a short description, a price, a category, dietary tags, the date, and a status on a demo board. <strong>Publishing</strong> pushes the special live to today’s board through Supabase Realtime, including in another open tab. Marking it <strong>Sold out</strong> updates that state live as well. Drafts stay off the public board.</p>
-            <p>A server-side hook is written to append one row to the Google Sheet <strong>Goldfinch Café Specials</strong> (tab: Today’s Specials) when a special is first published. A second Zap is set up to send a branded “Today’s specials” email when that row appears. Because the form does not collect guest emails, the message is sent only to <strong>bryanwsadler@gmail.com</strong> as a stand-in subscriber. The hook is not armed until the existing Apps Script web app is updated to accept a <code>type</code> field — until then, this page will not claim that a sheet row or email went out.</p>
+            <p>A server-side hook appends one row to the Google Sheet <strong>Goldfinch Café Specials</strong> (tab: Today’s Specials) when a special is first published. The live Zap — <strong>Goldfinch Café — today’s specials email</strong> — sends a branded “Today’s specials” email when that row appears. Because the form does not collect guest emails, the message is sent only to <strong>bryanwsadler@gmail.com</strong> as a stand-in subscriber.</p>
             <p>The manager board can already draw a 1080×1080 social graphic and a template caption in the browser, with a hook ready for an AI-written caption later. Nothing is posted to a real social account. Hook credentials stay in Supabase Vault — never in this static site.</p>
             <p>The café, kitchen, and Bloom Street address on these pages are fictional, so the workflow can be tried without using a real business or real guest data. Please do not enter emails or phone numbers.</p>
             <h3>Tech</h3>
@@ -179,8 +179,8 @@
               <li><strong>Vanilla HTML, CSS, and JavaScript</strong> — static files with no build step, hosted on GitHub Pages.</li>
               <li>Social graphics are drawn on a <strong>canvas</strong> in the browser. Captions are template-based today, with a single <code>writeCaption()</code> function left as the place an LLM can plug in later.</li>
             </ul>
-            <h3>The planned Zap</h3>
-            <p>Webhooks by Zapier is still a Premium app, so this pipeline does not use a Catch Hook. The durable Free-plan pattern is the same one used on Wren &amp; Watt: a server-side append to the sheet when a special is published, then a two-step Zap with trigger <strong>Google Sheets → New Spreadsheet Row</strong> (instant, personal Drive, not Team Drive) and action <strong>Gmail → Send Email</strong>. Appends are de-duplicated by special id and capped at five successful sends per hour so a busy demo cannot burn the monthly task allotment.</p>
+            <h3>The Zap</h3>
+            <p>Webhooks by Zapier is still a Premium app, so this pipeline does not use a Catch Hook. The durable Free-plan pattern is the same one used on Wren &amp; Watt: a server-side append to the sheet when a special is published, then a two-step Zap with trigger <strong>Google Sheets → New Spreadsheet Row</strong> (instant, personal Drive, not Team Drive) and action <strong>Gmail → Send Email</strong>. That hop is live. Appends are de-duplicated by special id and capped at five successful specials sends per hour, separate from the Wren &amp; Watt repair-log cap, so a busy demo cannot burn the monthly task allotment.</p>
           </div>
         </details>
       </div>

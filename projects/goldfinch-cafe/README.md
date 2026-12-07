@@ -13,16 +13,15 @@ The kitchen can publish a daily special, the public menu board updates immediate
 
 There is no phone number or call button.
 
-## Apps Script update (required before the sheet and email hops go live)
+## Sheet and email hook (live)
 
-The notify hook is written in the database but **not armed**, so a published special cannot accidentally land on the Wren & Watt Repair Log sheet.
+The database trigger is armed. When a special is first published, a server-side hook posts to the existing Apps Script web app with `type: "special"`. That appends one row to [Goldfinch Café Specials](https://docs.google.com/spreadsheets/d/1TP-3FzaNxmR8HtmGKvzon2WjXusIl4zi9k9bUr2LT5Q/edit) (tab: Today’s Specials). The live Zap **Goldfinch Café — today’s specials email** then sends a branded email to the stand-in subscriber. Missing or `repair_job` payloads continue to use the Wren & Watt Repair Log path. Specials sends are de-duplicated per special and capped at five successful sends per hour, separate from the repair-log cap.
 
-To extend the existing web app without changing its URL:
+If you need to change `Code.gs` later, keep the URL stable:
 
-1. Open the Apps Script project that already powers the Repair Log web app (the one deployed for Wren & Watt).
-2. Replace `Code.gs` with the contents of `apps-script/Code.gs` in this folder (or `projects/repair-log/apps-script/Code.gs`). **Keep the `SHARED_SECRET` already in the project.** Do not paste the `REPLACE_WITH_A_LONG_RANDOM_SECRET` placeholder from the repo.
+1. Open the Apps Script project that already powers the shared web app.
+2. Paste the updated `apps-script/Code.gs` (or `projects/repair-log/apps-script/Code.gs`). **Keep the `SHARED_SECRET` already in the project.** Do not paste the `REPLACE_WITH_A_LONG_RANDOM_SECRET` placeholder from the repo.
 3. Deploy → Manage deployments → edit the existing web app (pencil) → Version: **New version** → Deploy. The URL stays the same, so Supabase Vault does not need to change.
-4. After that, the database trigger can be added so published specials append to [Goldfinch Café Specials](https://docs.google.com/spreadsheets/d/1TP-3FzaNxmR8HtmGKvzon2WjXusIl4zi9k9bUr2LT5Q/edit) (tab: Today’s Specials). Missing or `repair_job` payloads continue to use the Repair Log path.
 
 ## Social graphic
 

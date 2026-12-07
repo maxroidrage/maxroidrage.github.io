@@ -765,7 +765,7 @@ a { color: var(--copper-deep); }
   border: 1.5px solid var(--line);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow);
-  max-height: 16.5rem;
+  max-height: 22rem;
   overflow: auto;
 }
 .suggestions[hidden] { display: none !important; }

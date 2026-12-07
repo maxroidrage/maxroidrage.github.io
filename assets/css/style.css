@@ -650,7 +650,10 @@ html.palette-alt #fx-atmosphere .fx-orb{opacity:.08}
 }
 
 
-.nav{overflow:visible}
+/* Keep the frosted nav bar without clipping the Projects dropdown.
+   backdrop-filter on the same box as overflow content will clip the panel. */
+.nav{overflow:visible;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav::before{content:"";position:absolute;inset:0;border-radius:inherit;background:inherit;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:none;z-index:-1}
 
 /* ---------- projects nav dropdown ---------- */
 .has-menu{position:relative}

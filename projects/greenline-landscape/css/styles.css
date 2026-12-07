@@ -1276,3 +1276,9 @@ label .req { color: var(--paprika); }
 
 .dispatch-grid { margin-top: 1.2rem; }
 .sub-heading { margin-top: 1.6rem; }
+.job-date .was {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  text-decoration: line-through;
+}

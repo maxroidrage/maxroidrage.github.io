@@ -31,11 +31,11 @@ function renderJobs(jobs) {
   list.innerHTML = jobs.map((job) => {
     const approved = job.dispatch_status === "approved";
     const dateHtml = approved
-      ? `<s>${escapeHtml(formatDay(job.approved_original_date))}</s><strong>${escapeHtml(formatDay(job.scheduled_date))}</strong>${escapeHtml(job.slot_time)}`
+      ? `<span class="was">Was ${escapeHtml(formatDay(job.approved_original_date))}</span><strong>${escapeHtml(formatDay(job.scheduled_date))}</strong>${escapeHtml(job.slot_time)}`
       : `<strong>${escapeHtml(formatDay(job.scheduled_date))}</strong>${escapeHtml(job.slot_time)}`;
     let noteText = "";
     if (approved) {
-      noteText = `Moved by the dispatcher from ${formatDay(job.approved_original_date)}.`;
+      noteText = "Moved by the dispatcher to a better-weather day.";
     } else if (job.dispatch_status === "flagged") {
       noteText = job.proposed_new_date
         ? `Proposed new date: ${formatDay(job.proposed_new_date)}.`

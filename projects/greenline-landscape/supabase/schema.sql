@@ -612,7 +612,7 @@ create table if not exists private.greenline_booking_rate_events (
 
 create table if not exists private.greenline_booking_settings (
   id boolean primary key default true check (id),
-  confirmations_enabled boolean not null default false,  -- DISABLED until Apps Script "booking" type is deployed
+  confirmations_enabled boolean not null default false,  -- now true: enabled Dec 7, 2026 after the Apps Script "booking" type was deployed
   apps_script_type text not null default 'booking',
   day_capacity integer not null default 4,               -- online bookings per day
   session_hourly_cap integer not null default 3,

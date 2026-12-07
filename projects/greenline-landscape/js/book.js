@@ -273,8 +273,8 @@ function renderConfirmation(b) {
     setBlog(3, "is-done", `Logged to the Greenline Bookings sheet${when}.`, "Logged to sheet");
     setBlog(4, "is-ready", "Handed to Zapier once the sheet row lands. This log cannot confirm that the email was delivered.", "Handed to Zapier");
   } else if (s === "waiting_for_apps_script_type") {
-    setBlog(3, "is-skipped", "Waiting: the shared Apps Script needs the new “booking” type deployed before it can log bookings to the Greenline Bookings sheet.", "Waiting on redeploy");
-    setBlog(4, "", "The confirmation email is sent by the Zap only after the sheet row lands.", "Not sent");
+    setBlog(3, "is-skipped", "Not logged: this booking was made before confirmation emails were switched on, so nothing was sent to the Greenline Bookings sheet.", "Not logged");
+    setBlog(4, "", "No confirmation email was sent for this booking.", "Not sent");
   } else if (s === "skipped") {
     setBlog(3, "is-skipped", "Skipped because the hourly cap of five booking confirmations was reached.", "Skipped");
     setBlog(4, "is-skipped", "No confirmation was handed to Zapier.", "Not sent");

@@ -663,8 +663,6 @@ html.palette-alt #fx-atmosphere .fx-orb{opacity:.08}
 .nav .nav-sub-btn:focus-visible,
 .nav .nav-sub-btn.active,
 .nav .nav-sub-btn[aria-expanded="true"]{color:var(--text);background:var(--surface-2)}
-.has-menu.open .nav-sub-btn .caret,
-.nav .nav-sub-btn[aria-expanded="true"] .caret{transform:translateY(1px) rotate(225deg)}
 .nav ul.nav-sub{
   display:none;
   position:absolute;
@@ -685,12 +683,42 @@ html.palette-alt #fx-atmosphere .fx-orb{opacity:.08}
   box-shadow:var(--shadow);
   z-index:80;
 }
+/* Invisible bridge so the pointer can travel from the trigger into the panel. */
+.nav ul.nav-sub::before{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:100%;
+  height:14px;
+}
 .nav ul.nav-sub a{display:block;padding:9px 12px;border-radius:10px;font-size:.86rem;color:var(--muted);text-decoration:none;white-space:nowrap}
 .nav ul.nav-sub a:hover,
 .nav ul.nav-sub a:focus-visible,
 .nav ul.nav-sub a[aria-current="page"]{color:var(--text);background:var(--surface-2)}
-.has-menu.open > .nav-sub{display:flex}
+.has-menu:hover .nav-sub-btn .caret,
+.has-menu:focus-within .nav-sub-btn .caret,
+.has-menu.open .nav-sub-btn .caret,
+.nav .nav-sub-btn[aria-expanded="true"] .caret{transform:translateY(1px) rotate(225deg)}
+@media (min-width:1121px){
+  .nav ul.nav-sub{
+    display:flex;
+    visibility:hidden;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .12s ease, visibility 0s linear .25s, pointer-events 0s linear .25s;
+  }
+  .has-menu:hover > .nav-sub,
+  .has-menu:focus-within > .nav-sub,
+  .has-menu.open > .nav-sub{
+    visibility:visible;
+    opacity:1;
+    pointer-events:auto;
+    transition-delay:0s;
+  }
+}
 @media (max-width:1120px){
+  .nav ul.nav-sub::before{content:none}
   .has-menu.open > .nav-sub,
   .nav .nav-sub-btn[aria-expanded="true"] + .nav-sub{
     display:flex;
@@ -705,5 +733,8 @@ html.palette-alt #fx-atmosphere .fx-orb{opacity:.08}
     box-shadow:none;
     background:transparent;
     border-radius:12px;
+    visibility:visible;
+    opacity:1;
+    pointer-events:auto;
   }
 }

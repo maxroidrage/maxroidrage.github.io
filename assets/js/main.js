@@ -20,17 +20,24 @@
   var pItem = document.querySelector('.has-menu');
   var pBtn = document.getElementById('projectsBtn');
   var pMenu = document.getElementById('projects-submenu');
+  var closeTimer = 0;
   function compactNav(){ return window.matchMedia('(max-width:1120px)').matches; }
   function projectsOpen(){ return pBtn && pBtn.getAttribute('aria-expanded') === 'true'; }
   function openProjects(){
     if(!pItem || !pBtn) return;
+    clearTimeout(closeTimer);
     pItem.classList.add('open');
     pBtn.setAttribute('aria-expanded','true');
   }
   function closeProjects(){
     if(!pItem || !pBtn) return;
+    clearTimeout(closeTimer);
     pItem.classList.remove('open');
     pBtn.setAttribute('aria-expanded','false');
+  }
+  function scheduleCloseProjects(){
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(closeProjects, 250);
   }
   if(pItem && pBtn && pMenu){
     pBtn.addEventListener('click', function(e){
@@ -40,7 +47,7 @@
       if(projectsOpen()) closeProjects(); else openProjects();
     });
     pItem.addEventListener('mouseenter', function(){ if(!compactNav()) openProjects(); });
-    pItem.addEventListener('mouseleave', function(){ if(!compactNav()) closeProjects(); });
+    pItem.addEventListener('mouseleave', function(){ if(!compactNav()) scheduleCloseProjects(); });
     var skipFocusOpen = false;
     pItem.addEventListener('focusin', function(){ if(!compactNav() && !skipFocusOpen) openProjects(); });
     pItem.addEventListener('focusout', function(e){

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Staff board (demo) | Wren &amp; Watt Appliance Co.</title>
+  <meta name="description" content="Demo staff board for logging appliance repair jobs. Sample data only — do not enter real customer information." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23234036'/%3E%3Cpath fill='%23F3EDE4' d='M8.8 29.2c.8-8 8.2-13.4 16.2-11.6 1.4-4.8 8.2-6.6 11.2-2.2 3.6.4 5.8 3.8 4 6.8 3 1.8 2.4 6-1.6 6.8l-7 .8c1.8 3.4-1.4 7.4-5.8 6.4-3.4 3.6-10 2.2-10.6-3.4-2.8-.6-6-2.2-6.4-3.6z'/%3E%3Cpath fill='%23C45C26' d='M34.2 9.2l1.2 2.8 3 .4-2.2 2 .6 3-2.6-1.6-2.6 1.6.6-3-2.2-2 3-.4z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Figtree:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="portfolio-bar">
+    <div class="portfolio-bar-inner">
+      <a href="../">← All projects</a>
+      <span>Portfolio project by Bryan Sadler</span>
+    </div>
+  </div>
+
+  <div class="demo-banner" role="status">
+    <p>DEMO admin — submissions are public sample data and may be reset. Do not enter real customer emails, phone numbers, or full names.</p>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Wren and Watt Appliance Co. home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="currentColor" />
+          <path fill="#F3EDE4" d="M8.8 29.2c.8-8 8.2-13.4 16.2-11.6 1.4-4.8 8.2-6.6 11.2-2.2 3.6.4 5.8 3.8 4 6.8 3 1.8 2.4 6-1.6 6.8l-7 .8c1.8 3.4-1.4 7.4-5.8 6.4-3.4 3.6-10 2.2-10.6-3.4-2.8-.6-6-2.2-6.4-3.6z" />
+          <path fill="#C45C26" d="M34.2 9.2l1.2 2.8 3 .4-2.2 2 .6 3-2.6-1.6-2.6 1.6.6-3-2.2-2 3-.4z" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Wren &amp; Watt</span>
+          <span class="brand-sub">Appliance Co.</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Completed jobs</a>
+        <a href="admin.html" aria-current="page">Staff board (demo)</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="header-phone" href="tel:+19195550148">(919) 555-0148</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap admin-grid">
+    <section class="panel" aria-labelledby="form-heading">
+      <p class="eyebrow">Staff board</p>
+      <h1 id="form-heading">Log a repair job</h1>
+      <p class="lede">Record the technician, appliance, and notes. Marking a job completed adds it to the public slideshow immediately.</p>
+
+      <form id="job-form" class="job-form" novalidate>
+        <div class="field">
+          <label for="employee-select">Employee</label>
+          <select id="employee-select" name="employee" required>
+            <option value="" disabled selected>Select a technician</option>
+          </select>
+          <input id="employee-custom" name="employee_custom" type="text" maxlength="60" autocomplete="off" placeholder="Technician name" hidden />
+          <p class="hint">Use a staff name, not a customer’s name.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="appliance">Appliance type</label>
+            <select id="appliance" name="appliance_type" required>
+              <option value="" disabled selected>Select type</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="model">Model number</label>
+            <input id="model" name="model_number" type="text" maxlength="40" required autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes">Repair notes</label>
+          <textarea id="notes" name="notes" maxlength="500" aria-describedby="notes-hint notes-count"></textarea>
+          <p id="notes-hint" class="hint">What was repaired. No emails, phones, or customer last names.</p>
+          <p id="notes-count" class="char-count">0 / 500</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="status">Status</label>
+            <select id="status" name="status" required>
+              <option value="in_progress">In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="completed-on">Date completed</label>
+            <input id="completed-on" name="completed_on" type="date" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn">Save job</button>
+          <p class="hint" id="remain-count"></p>
+        </div>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="list-heading">
+      <p class="eyebrow">Recent jobs</p>
+      <h2 id="list-heading">Update a status</h2>
+      <p class="lede">Marking In Progress as Completed pushes that card to the public slideshow live.</p>
+      <p class="sr-only" id="list-live" aria-live="polite"></p>
+      <p id="list-empty" class="hint">No jobs yet.</p>
+      <ul class="job-list" id="job-list"></ul>
+    </section>
+  </main>
+
+  <section class="about-build" id="about-build">
+    <div class="about-build-inner">
+      <details>
+        <summary>About this build</summary>
+        <div class="about-build-body">
+          <p>A workflow I’ve built for service businesses that want finished jobs to show up on a public board the moment a technician marks the work complete — without a dispatcher copying the same update into a website, a spreadsheet, and an email.</p>
+          <h3>The problem</h3>
+          <p>When a repair is done, the office still has to tell the rest of the shop, update anything customers can see, log the job for the record, and let the customer know. Those steps are easy to skip or delay if they all happen by hand.</p>
+          <h3>The solution</h3>
+          <p>Staff enter the technician, appliance, model, short notes, the completion date, and the status on a private board. Marking a job <strong>Completed</strong> records it and updates this public slideshow live, including in another open tab, through Supabase Realtime. The automation log on this page shows the intended next steps: append a Google Sheet row, then send a customer email. Those last two steps are marked “ready to connect” until a real Zap is wired up — this demo does not pretend they already sent.</p>
+          <p>The company and technician names on this page are fictional, so the workflow can be tried without using a real business or real customer data. Please do not enter emails, phone numbers, or customer last names.</p>
+          <h3>Tech</h3>
+          <ul>
+            <li><strong>Supabase</strong> stores the jobs, enforces row-level security and rate limits, and pushes live changes over Realtime.</li>
+            <li><strong>Vanilla HTML, CSS, and JavaScript</strong> — static files with no build step, hosted on GitHub Pages.</li>
+            <li>The public board is a scroll-snap carousel with previous/next controls, markers, a pause button, keyboard support, and reduced-motion handling.</li>
+          </ul>
+          <h3>Connecting the Zap (next)</h3>
+          <p>Webhooks by Zapier is still a Premium app, so a Catch Hook trigger cannot be turned on with Zapier’s Free plan. (Zapier’s help article lists the webhook tutorial under every plan, but staff confirmed in October 2026 that Webhooks by Zapier remains premium.)</p>
+          <p>The free-plan pattern that still works — and stays inside the Free plan’s two-step Zap limit — is:</p>
+          <ol>
+            <li>Create a Google Sheet with a header row for job fields (technician, appliance, model, notes, completed date, status).</li>
+            <li>When a job is marked completed, a small backend or a Google Apps Script appends one row to that sheet. (GitHub Pages has no server, so this hop cannot live in the static site itself.)</li>
+            <li>In Zapier, create a two-step Zap: trigger <strong>Google Sheets → New Spreadsheet Row</strong> (instant, and Sheets is not a premium app), action <strong>Gmail → Send Email</strong>.</li>
+            <li>Map the sheet columns into the email, then turn the Zap on. Use a personal (not Team Drive) spreadsheet so the trigger stays instant.</li>
+          </ol>
+          <p>We’ll wire that Sheet + Gmail Zap together in a later pass. Nothing is sent from this demo until then.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Wren &amp; Watt Appliance Co.</p>
+        <p>3500 Meridian Commerce Dr<br />Raleigh, NC 27616</p>
+        <p><a href="tel:+19195550148">(919) 555-0148</a><br />Mon–Sat, 7:30am–6:00pm</p>
+      </div>
+      <p class="footer-note">A completed-jobs board built for service businesses. This is a demonstration with fictional staff — not a real company. Submissions are public sample data and may be reset.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

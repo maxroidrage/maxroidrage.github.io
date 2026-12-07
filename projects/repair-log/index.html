@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Completed Jobs | Wren &amp; Watt Appliance Co.</title>
+  <meta name="description" content="A live slideshow of completed appliance repairs for Wren &amp; Watt Appliance Co., a portfolio demonstration of a service-business job board." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23234036'/%3E%3Cpath fill='%23F3EDE4' d='M8.8 29.2c.8-8 8.2-13.4 16.2-11.6 1.4-4.8 8.2-6.6 11.2-2.2 3.6.4 5.8 3.8 4 6.8 3 1.8 2.4 6-1.6 6.8l-7 .8c1.8 3.4-1.4 7.4-5.8 6.4-3.4 3.6-10 2.2-10.6-3.4-2.8-.6-6-2.2-6.4-3.6z'/%3E%3Cpath fill='%23C45C26' d='M34.2 9.2l1.2 2.8 3 .4-2.2 2 .6 3-2.6-1.6-2.6 1.6.6-3-2.2-2 3-.4z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Figtree:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="portfolio-bar">
+    <div class="portfolio-bar-inner">
+      <a href="../">← All projects</a>
+      <span>Portfolio project by Bryan Sadler</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Wren and Watt Appliance Co. home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="currentColor" />
+          <path fill="#F3EDE4" d="M8.8 29.2c.8-8 8.2-13.4 16.2-11.6 1.4-4.8 8.2-6.6 11.2-2.2 3.6.4 5.8 3.8 4 6.8 3 1.8 2.4 6-1.6 6.8l-7 .8c1.8 3.4-1.4 7.4-5.8 6.4-3.4 3.6-10 2.2-10.6-3.4-2.8-.6-6-2.2-6.4-3.6z" />
+          <path fill="#C45C26" d="M34.2 9.2l1.2 2.8 3 .4-2.2 2 .6 3-2.6-1.6-2.6 1.6.6-3-2.2-2 3-.4z" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Wren &amp; Watt</span>
+          <span class="brand-sub">Appliance Co.</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#jobs" aria-current="page">Completed jobs</a>
+        <a href="admin.html">Staff board (demo)</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="header-phone" href="tel:+19195550148">(919) 555-0148</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="jobs wrap" id="jobs" aria-labelledby="jobs-heading">
+      <div class="jobs-head">
+        <div>
+          <p class="eyebrow">Recently completed</p>
+          <h1 id="jobs-heading">Work we’ve finished</h1>
+          <p class="lede">Each card is a completed repair. New jobs appear here as soon as a technician marks them done — no page refresh needed.</p>
+        </div>
+      </div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <h2>No completed jobs yet</h2>
+        <p>When a repair is marked completed on the staff board, it will show up here.</p>
+      </div>
+
+      <div id="carousel" class="carousel" role="region" aria-roledescription="carousel" aria-label="Completed repair jobs" hidden>
+        <div class="carousel-toolbar">
+          <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Previous jobs">Prev</button>
+          <button type="button" class="carousel-btn" id="carousel-next" aria-label="Next jobs">Next</button>
+          <button type="button" class="carousel-btn" id="carousel-pause" aria-label="Pause slideshow">Pause</button>
+        </div>
+        <div class="carousel-viewport">
+          <ul class="carousel-track" id="carousel-track" tabindex="0"></ul>
+        </div>
+        <div class="carousel-dots" id="carousel-dots"></div>
+        <p class="sr-only" id="carousel-status" aria-live="polite"></p>
+      </div>
+      <p class="sr-only" id="jobs-live" aria-live="polite"></p>
+    </section>
+
+    <section class="auto-section wrap" aria-labelledby="auto-heading">
+      <div class="auto-panel">
+        <p class="eyebrow">Automation log</p>
+        <h2 id="auto-heading">What happens when a job is completed</h2>
+        <p class="lede">Steps 1 and 2 run in this demo. Steps 3 and 4 are ready to connect with a Google Sheet and Gmail Zap — they are not sent from this page.</p>
+        <ol class="auto-log">
+          <li class="auto-step" data-step="1" data-idle-meta="Waiting for the next completed job.">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div>
+              <p class="step-title">New completed job recorded</p>
+              <p class="step-meta">Waiting for the next completed job.</p>
+            </div>
+            <span class="step-flag">Waiting</span>
+          </li>
+          <li class="auto-step" data-step="2" data-idle-meta="The public slideshow updates as soon as a job is marked completed.">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div>
+              <p class="step-title">Public slideshow updated</p>
+              <p class="step-meta">The public slideshow updates as soon as a job is marked completed.</p>
+            </div>
+            <span class="step-flag">Waiting</span>
+          </li>
+          <li class="auto-step is-ready" data-step="3" data-idle-meta="A Google Sheet row is the next step — not sent yet.">
+            <span class="step-num" aria-hidden="true">3</span>
+            <div>
+              <p class="step-title">Job logged to a sheet</p>
+              <p class="step-meta">A Google Sheet row is the next step — not sent yet.</p>
+            </div>
+            <span class="step-flag">Ready to connect</span>
+          </li>
+          <li class="auto-step is-ready" data-step="4" data-idle-meta="A customer email would send after the sheet row — not sent yet.">
+            <span class="step-num" aria-hidden="true">4</span>
+            <div>
+              <p class="step-title">Customer notification email</p>
+              <p class="step-meta">A customer email would send after the sheet row — not sent yet.</p>
+            </div>
+            <span class="step-flag">Ready to connect</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <section class="about-build" id="about-build">
+    <div class="about-build-inner">
+      <details>
+        <summary>About this build</summary>
+        <div class="about-build-body">
+          <p>A workflow I’ve built for service businesses that want finished jobs to show up on a public board the moment a technician marks the work complete — without a dispatcher copying the same update into a website, a spreadsheet, and an email.</p>
+          <h3>The problem</h3>
+          <p>When a repair is done, the office still has to tell the rest of the shop, update anything customers can see, log the job for the record, and let the customer know. Those steps are easy to skip or delay if they all happen by hand.</p>
+          <h3>The solution</h3>
+          <p>Staff enter the technician, appliance, model, short notes, the completion date, and the status on a private board. Marking a job <strong>Completed</strong> records it and updates this public slideshow live, including in another open tab, through Supabase Realtime. The automation log on this page shows the intended next steps: append a Google Sheet row, then send a customer email. Those last two steps are marked “ready to connect” until a real Zap is wired up — this demo does not pretend they already sent.</p>
+          <p>The company and technician names on this page are fictional, so the workflow can be tried without using a real business or real customer data. Please do not enter emails, phone numbers, or customer last names.</p>
+          <h3>Tech</h3>
+          <ul>
+            <li><strong>Supabase</strong> stores the jobs, enforces row-level security and rate limits, and pushes live changes over Realtime.</li>
+            <li><strong>Vanilla HTML, CSS, and JavaScript</strong> — static files with no build step, hosted on GitHub Pages.</li>
+            <li>The public board is a scroll-snap carousel with previous/next controls, markers, a pause button, keyboard support, and reduced-motion handling.</li>
+          </ul>
+          <h3>Connecting the Zap (next)</h3>
+          <p>Webhooks by Zapier is still a Premium app, so a Catch Hook trigger cannot be turned on with Zapier’s Free plan. (Zapier’s help article lists the webhook tutorial under every plan, but staff confirmed in October 2026 that Webhooks by Zapier remains premium.)</p>
+          <p>The free-plan pattern that still works — and stays inside the Free plan’s two-step Zap limit — is:</p>
+          <ol>
+            <li>Create a Google Sheet with a header row for job fields (technician, appliance, model, notes, completed date, status).</li>
+            <li>When a job is marked completed, a small backend or a Google Apps Script appends one row to that sheet. (GitHub Pages has no server, so this hop cannot live in the static site itself.)</li>
+            <li>In Zapier, create a two-step Zap: trigger <strong>Google Sheets → New Spreadsheet Row</strong> (instant, and Sheets is not a premium app), action <strong>Gmail → Send Email</strong>.</li>
+            <li>Map the sheet columns into the email, then turn the Zap on. Use a personal (not Team Drive) spreadsheet so the trigger stays instant.</li>
+          </ol>
+          <p>We’ll wire that Sheet + Gmail Zap together in a later pass. Nothing is sent from this demo until then.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Wren &amp; Watt Appliance Co.</p>
+        <p>3500 Meridian Commerce Dr<br />Raleigh, NC 27616</p>
+        <p><a href="tel:+19195550148">(919) 555-0148</a><br />Mon–Sat, 7:30am–6:00pm</p>
+      </div>
+      <p class="footer-note">A completed-jobs board built for service businesses. This is a demonstration with fictional staff — not a real company. Submissions are public sample data and may be reset.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/public.js"></script>
+</body>
+</html>

@@ -165,16 +165,36 @@ function setPaused(next) {
   else startAuto();
 }
 
+function formatStamp(iso) {
+  if (!iso) return "";
+  try {
+    return new Date(iso).toLocaleString("en-US", {
+      timeZone: "America/Chicago",
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+    });
+  } catch {
+    return "";
+  }
+}
+
 function onCompletedJob(job, { source }) {
   if (!job || job.status !== "completed") return;
   const existing = jobs.findIndex((j) => j.id === job.id);
-  const flashJob = { ...job, _flash: true };
-  if (existing >= 0) {
-    jobs[existing] = flashJob;
-  } else {
-    jobs.unshift(flashJob);
-    current = 0;
+  const alreadyOnBoard = existing >= 0;
+
+  if (alreadyOnBoard) {
+    const prev = jobs[existing];
+    jobs[existing] = { ...prev, ...job, _flash: prev._flash };
+    runAutomationLog(job);
+    return;
   }
+
+  const flashJob = { ...job, _flash: true };
+  jobs.unshift(flashJob);
+  current = 0;
   // Newest completed first, then by date.
   jobs.sort((a, b) => {
     const da = String(b.completed_on || "");
@@ -199,7 +219,7 @@ function onCompletedJob(job, { source }) {
 const autoSteps = document.querySelectorAll("[data-step]");
 
 function setStep(el, state, flag, meta) {
-  el.classList.remove("is-done", "is-ready", "is-idle");
+  el.classList.remove("is-done", "is-ready", "is-idle", "is-skipped");
   if (state) el.classList.add(state);
   const flagEl = el.querySelector(".step-flag");
   const metaEl = el.querySelector(".step-meta");
@@ -218,6 +238,30 @@ function resetLogIdle() {
   });
 }
 
+function applyNotifySteps(job, s3, s4, delay) {
+  const stamp = formatStamp(job.sheet_logged_at);
+  const when = stamp ? ` at ${stamp} CT` : "";
+  if (job.notify_status === "sent") {
+    const light3 = () => setStep(s3, "is-done", "Logged to sheet", `Logged to the Repair Log sheet${when}.`);
+    const light4 = () => setStep(s4, "is-done", "Email triggered", `The live Zap was triggered to email the stand-in customer${when}.`);
+    if (delay) {
+      setTimeout(light3, delay);
+      setTimeout(light4, delay * 2);
+    } else {
+      light3();
+      light4();
+    }
+    return;
+  }
+  if (job.notify_status === "skipped_rate_limit") {
+    setStep(s3, "is-skipped", "Skipped", "Skipped — the hourly notification cap was reached. This job was not logged to the sheet, so no email was sent.");
+    setStep(s4, "is-skipped", "Skipped", "No email was triggered because the sheet row was not sent.");
+    return;
+  }
+  setStep(s3, "is-ready", "Waiting", "Waiting for the server-side sheet append…");
+  setStep(s4, "is-ready", "Waiting", "The email sends after the sheet row is added.");
+}
+
 function runAutomationLog(job) {
   const label = `${job.appliance_type} · ${job.model_number}`;
   const delay = reduced ? 0 : 350;
@@ -230,14 +274,13 @@ function runAutomationLog(job) {
   const light2 = () => setStep(s2, "is-done", "Done", "The public slideshow added this completed job.");
   if (delay) setTimeout(light2, delay);
   else light2();
-  setStep(s3, "is-ready", "Zap on", "The live Zap is on, but this page does not append the sheet row, so this step stays unconfirmed here.");
-  setStep(s4, "is-ready", "Zap on", "A branded email sends to the stand-in customer after a sheet row is added. This page does not send mail itself.");
+  applyNotifySteps(job, s3, s4, delay);
 }
 
 async function loadJobs() {
   const { data, error } = await db
     .from("repair_jobs")
-    .select("id, employee, appliance_type, model_number, notes, completed_on, status, created_at")
+    .select("id, employee, appliance_type, model_number, notes, completed_on, status, created_at, notify_status, sheet_logged_at")
     .eq("status", "completed")
     .order("completed_on", { ascending: false })
     .order("created_at", { ascending: false });

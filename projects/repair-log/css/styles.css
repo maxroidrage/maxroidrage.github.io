@@ -461,6 +461,19 @@ h2 { font-size: 1.45rem; }
   color: var(--copper-deep);
 }
 
+.auto-step.is-skipped {
+  border-color: #ead7b0;
+  background: var(--warn-soft);
+}
+.auto-step.is-skipped .step-num {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+.auto-step.is-skipped .step-flag {
+  background: var(--warn);
+  color: #fff;
+}
+
 /* Admin */
 .demo-banner {
   background: var(--warn-soft);

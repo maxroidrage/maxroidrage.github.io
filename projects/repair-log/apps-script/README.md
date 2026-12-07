@@ -1,7 +1,7 @@
 # Apps Script append hook
 
-This web app is the missing server-side hop between the demo admin board and the live Sheet → Gmail Zap.
+This web app is the server-side hop between the demo admin board and the live Sheet → Gmail Zap.
 
-Do not put the web app URL, or `SHARED_SECRET`, in the static site or in a public GitHub Pages file.
+The URL and shared secret are stored in Supabase Vault (not in this repo, and not in the static site). A database trigger posts completed jobs here, de-duplicated by job id and capped at five successful sends per hour.
 
-See `Code.gs` for deploy steps. After the deployment URL is stored in Supabase Vault, a `repair_jobs` trigger can POST completed jobs (de-duplicated by job id, rate-limited to a few per hour). Each successful append is what fires the already-on Zap.
+If you need to redeploy: open the Repair Log sheet, Extensions → Apps Script, then Deploy → New deployment → Web app (Execute as: Me, Who has access: Anyone). After a new URL is created, store the new URL and secret in Vault and do not put them in a public file.

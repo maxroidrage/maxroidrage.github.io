@@ -12,7 +12,7 @@ This project is a public completed-jobs slideshow and a clearly labeled demo sta
 
 - Staff enter the technician, appliance type, model number, short repair notes, the completion date, and the status.
 - Marking a job **Completed** records it and updates the public slideshow live (including in another open tab) through Supabase Realtime.
-- An automation log lights up as jobs complete. Steps 1 and 2 actually run in this demo (the job is recorded and the public slideshow updates over Realtime). Steps 3 and 4 are labeled **Zap on**: a live Zap sends a branded completion email when a new row is added to the Google Sheet **Wren & Watt Repair Log**. The log does not mark those steps done from this page, because the demo admin does not yet append the sheet automatically.
+- An automation log lights up as jobs complete. Steps 1 and 2 run in this demo (the job is recorded and the public slideshow updates over Realtime). Steps 3 and 4 read back from Supabase: they show **Logged to sheet** and **Email triggered** with a timestamp when the server-side hook succeeds, or a skipped state if the hourly cap was reached.
 
 The company and technician names are fictional. The form does not collect customer emails, phone numbers, or full names, and submissions are public sample data that may be reset.
 
@@ -35,7 +35,7 @@ Webhooks by Zapier is still a Premium app, so this pipeline does not use a Catch
 
 This Sheet → Gmail path was tested end to end after publish: a new sheet row produced an inbox message that included the appliance, model, technician, completion date, and notes.
 
-The remaining hop is a **server-side append** when a `repair_jobs` row becomes `completed`. GitHub Pages has no server, and sheet credentials must not live in the static frontend. A ready-to-deploy Google Apps Script web app is in [`apps-script/`](apps-script/). Once that web app URL (and a shared secret) are stored in Supabase Vault, a database trigger can POST the job fields, the sheet row will appear, and the already-on Zap will send the email. Appends should be de-duplicated by job id and rate-limited (a few per hour) so a busy demo cannot burn Zapier's 100 free tasks/month.
+A **server-side append** now runs when a `repair_jobs` row becomes `completed`. GitHub Pages has no server, so the hook lives in the database: a trigger posts the job fields to a Google Apps Script web app, whose URL and shared secret are stored in Supabase Vault (never in the static frontend). The script is in [`apps-script/`](apps-script/). Appends are de-duplicated by job id and capped at five successful sends per hour so a busy demo cannot burn Zapier's 100 free tasks/month.
 
 ## Local preview
 

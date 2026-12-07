@@ -77,7 +77,7 @@
       <div class="auto-panel">
         <p class="eyebrow">Automation log</p>
         <h2 id="auto-heading">What happens when a job is completed</h2>
-        <p class="lede">Steps 1 and 2 run in this demo when a job is marked completed. The Sheet → Gmail Zap is on and has been tested. This page does not mark steps 3 and 4 done, because completing a job here does not yet append the sheet automatically.</p>
+        <p class="lede">When a job is marked completed, this log records the job, updates the slideshow, then reads back from Supabase whether the sheet row was logged and the email was triggered — or honestly shows if the hourly cap skipped it.</p>
         <ol class="auto-log">
           <li class="auto-step" data-step="1" data-idle-meta="Waiting for the next completed job.">
             <span class="step-num" aria-hidden="true">1</span>
@@ -95,19 +95,19 @@
             </div>
             <span class="step-flag">Waiting</span>
           </li>
-          <li class="auto-step is-ready" data-step="3" data-idle-meta="The live Zap watches the Repair Log sheet. A new row there is what logs the job for the record.">
+          <li class="auto-step is-ready" data-step="3" data-idle-meta="When a job is completed, a server-side hook appends one row to the Repair Log sheet (once per job, and at most five times an hour).">
             <span class="step-num" aria-hidden="true">3</span>
             <div>
               <p class="step-title">Job logged to a sheet</p>
-              <p class="step-meta">The live Zap watches the Repair Log sheet. A new row there is what logs the job for the record.</p>
+              <p class="step-meta">When a job is completed, a server-side hook appends one row to the Repair Log sheet (once per job, and at most five times an hour).</p>
             </div>
             <span class="step-flag">Zap on</span>
           </li>
-          <li class="auto-step is-ready" data-step="4" data-idle-meta="After a sheet row is added, a branded completion email is sent to the stand-in customer.">
+          <li class="auto-step is-ready" data-step="4" data-idle-meta="A new sheet row triggers the live Zap, which emails a branded completion note to the stand-in customer.">
             <span class="step-num" aria-hidden="true">4</span>
             <div>
               <p class="step-title">Customer notification email</p>
-              <p class="step-meta">After a sheet row is added, a branded completion email is sent to the stand-in customer.</p>
+              <p class="step-meta">A new sheet row triggers the live Zap, which emails a branded completion note to the stand-in customer.</p>
             </div>
             <span class="step-flag">Zap on</span>
           </li>
@@ -125,8 +125,8 @@
           <h3>The problem</h3>
           <p>When a repair is done, the office still has to tell the rest of the shop, update anything customers can see, log the job for the record, and let the customer know. Those steps are easy to skip or delay if they all happen by hand.</p>
           <h3>The solution</h3>
-          <p>Staff enter the technician, appliance, model, short notes, the completion date, and the status on a private board. Marking a job <strong>Completed</strong> records it and updates this public slideshow live, including in another open tab, through Supabase Realtime. A live Zap — <strong>Wren &amp; Watt — completed job email</strong> — then sends a branded “your repair is complete” email when a new row is added to the Google Sheet <strong>Wren &amp; Watt Repair Log</strong> (tab: Completed Jobs). Because this demo form does not collect customer addresses, the email is sent only to <strong>bryanwsadler@gmail.com</strong> as a stand-in customer.</p>
-          <p>That Sheet → Gmail Zap is on and was tested end to end: a new sheet row produced an inbox message with the job’s appliance, model, technician, completion date, and notes. This page still does not mark steps 3 and 4 “done” when you complete a job in the demo admin, because the admin board does not yet append the sheet automatically. The missing hop is a small server-side append (a Google Apps Script web app, with the URL stored in Supabase Vault — never in this static site). Until that hop is deployed, completing a job here updates the slideshow only.</p>
+          <p>Staff enter the technician, appliance, model, short notes, the completion date, and the status on a private board. Marking a job <strong>Completed</strong> records it and updates this public slideshow live, including in another open tab, through Supabase Realtime. A server-side hook then appends one row to the Google Sheet <strong>Wren &amp; Watt Repair Log</strong> (tab: Completed Jobs). The live Zap — <strong>Wren &amp; Watt — completed job email</strong> — sends a branded “your repair is complete” email when that row appears. Because this demo form does not collect customer addresses, the email is sent only to <strong>bryanwsadler@gmail.com</strong> as a stand-in customer.</p>
+          <p>The automation log on this page reads the result back from Supabase: it marks “Logged to sheet” and “Email triggered” with a timestamp when the hook succeeds, and it shows a skipped state if the hourly cap was reached. Completing the same job again does not send a second row or email. Hook credentials stay in Supabase Vault — never in this static site.</p>
           <p>The company and technician names on this page are fictional, so the workflow can be tried without using a real business or real customer data. Please do not enter emails, phone numbers, or customer last names.</p>
           <h3>Tech</h3>
           <ul>
@@ -135,8 +135,7 @@
             <li>The public board is a scroll-snap carousel with previous/next controls, markers, a pause button, keyboard support, and reduced-motion handling.</li>
           </ul>
           <h3>The live Zap</h3>
-          <p>Webhooks by Zapier is still a Premium app, so this pipeline does not use a Catch Hook — that trigger would turn off after a Professional trial. The durable Free-plan pattern is a two-step Zap: trigger <strong>Google Sheets → New Spreadsheet Row</strong> (instant, personal Drive, not Team Drive), action <strong>Gmail → Send Email</strong>. The sheet write is not a Zapier action, so it does not count against the one-action Free limit after a trial. Zapier’s free allowance is 100 tasks a month; once the admin-to-sheet hop is connected, appends will be rate-limited and de-duplicated by job id so a busy demo cannot burn that allotment.</p>
-          <p>The remaining piece is that server-side sheet append when a job’s status becomes completed. Instructions and a ready-to-deploy Apps Script live in this project’s repository, under <code>projects/repair-log/apps-script/</code>.</p>
+          <p>Webhooks by Zapier is still a Premium app, so this pipeline does not use a Catch Hook — that trigger would turn off after a Professional trial. The durable Free-plan pattern is: a server-side append to the sheet when a job becomes completed, then a two-step Zap with trigger <strong>Google Sheets → New Spreadsheet Row</strong> (instant, personal Drive, not Team Drive) and action <strong>Gmail → Send Email</strong>. The sheet write is not a Zapier action, so it does not count against the one-action Free limit after a trial. Zapier’s free allowance is 100 tasks a month; appends are de-duplicated by job id and capped at five successful sends per hour so a busy demo cannot burn that allotment.</p>
         </div>
       </details>
     </div>

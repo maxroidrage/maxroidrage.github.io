@@ -41,10 +41,11 @@
     closeTimer = setTimeout(closeProjects, 250);
   }
   if(pItem && pBtn && pMenu){
+    /* The Projects label is a real link and must navigate.
+       This chevron button is the only control that toggles the submenu. */
     pBtn.addEventListener('click', function(e){
       e.preventDefault();
       e.stopPropagation();
-      if(!compactNav()) return;
       if(projectsOpen()) closeProjects(); else openProjects();
     });
     pItem.addEventListener('mouseenter', function(){ if(!compactNav()) openProjects(); });

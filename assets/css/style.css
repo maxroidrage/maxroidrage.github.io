@@ -656,12 +656,26 @@ html.palette-alt #fx-atmosphere .fx-orb{opacity:.08}
 .nav::before{content:"";position:absolute;inset:0;border-radius:inherit;background:inherit;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:none;z-index:-1}
 
 /* ---------- projects nav dropdown ---------- */
-.has-menu{position:relative}
-.nav .nav-sub-btn{display:block;padding:7px 11px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:.82rem;cursor:pointer;line-height:inherit}
-.nav .nav-sub-btn .caret{display:inline-block;width:.42em;height:.42em;margin-left:.35em;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);vertical-align:middle}
-.nav .nav-sub-btn:hover,
+.has-menu{position:relative;display:flex;flex-wrap:wrap;align-items:center}
+.nav .has-menu > a.nav-sub-label{padding:7px 6px 7px 11px;border-radius:999px 0 0 999px}
+.nav .nav-sub-btn{
+  display:grid;place-items:center;
+  margin:0;padding:7px 10px 7px 4px;
+  min-width:28px;min-height:32px;
+  border:0;border-radius:0 999px 999px 0;
+  background:transparent;color:var(--muted);
+  font:inherit;font-size:.82rem;line-height:inherit;cursor:pointer;
+}
+.nav .nav-sub-btn .caret{display:inline-block;width:.42em;height:.42em;margin:0;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.nav .has-menu:hover > .nav-sub-label,
+.nav .has-menu:hover > .nav-sub-btn,
+.nav .has-menu:focus-within > .nav-sub-label,
+.nav .has-menu:focus-within > .nav-sub-btn,
+.nav .has-menu.open > .nav-sub-label,
+.nav .has-menu.open > .nav-sub-btn,
+.nav .nav-sub-label.active,
+.nav .nav-sub-label[aria-current="page"],
 .nav .nav-sub-btn:focus-visible,
-.nav .nav-sub-btn.active,
 .nav .nav-sub-btn[aria-expanded="true"]{color:var(--text);background:var(--surface-2)}
 .nav ul.nav-sub{
   display:none;
@@ -726,14 +740,16 @@ html.palette-alt #fx-atmosphere .fx-orb{opacity:.08}
 }
 @media (max-width:1120px){
   .nav ul.nav-sub::before{content:none}
+  .has-menu > .nav-sub-label{flex:1 1 auto}
   .has-menu.open > .nav-sub,
   .nav .nav-sub-btn[aria-expanded="true"] + .nav-sub{
     display:flex;
     position:static;
     transform:none;
     left:auto;
+    flex-basis:100%;
     min-width:0;
-    width:auto;
+    width:100%;
     margin:4px 0 4px 8px;
     padding:4px;
     border:0;

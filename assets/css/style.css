@@ -689,12 +689,8 @@ html.palette-alt #fx-atmosphere .fx-orb{opacity:.08}
 .nav ul.nav-sub a:hover,
 .nav ul.nav-sub a:focus-visible,
 .nav ul.nav-sub a[aria-current="page"]{color:var(--text);background:var(--surface-2)}
-.has-menu:hover > .nav-sub,
-.has-menu:focus-within > .nav-sub,
 .has-menu.open > .nav-sub{display:flex}
 @media (max-width:1120px){
-  .has-menu:hover > .nav-sub,
-  .has-menu:focus-within > .nav-sub{display:none}
   .has-menu.open > .nav-sub,
   .nav .nav-sub-btn[aria-expanded="true"] + .nav-sub{
     display:flex;

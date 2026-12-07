@@ -15,6 +15,10 @@
  * Notices, tab "Reschedule Notices". (For the upcoming weather-aware
  * landscaping project; the hook is not used until that build.)
  *
+ * If type is "call_report", a row is appended to Vantage Home Solar
+ * Call Reports (tab "Call Reports"), which triggers the Vantage manager
+ * alert Zap.
+ *
  * IMPORTANT when updating an existing deployment:
  *  - Keep the SHARED_SECRET already in this Apps Script project.
  *    Do not replace it with the placeholder below.
@@ -34,6 +38,9 @@ const RESCHEDULE_SHEET_NAME = "Reschedule Notices";
 // Keep the secret already stored in the live Apps Script project.
 // The value in this repo file is a placeholder only.
 const SHARED_SECRET = "REPLACE_WITH_A_LONG_RANDOM_SECRET";
+
+const CALL_REPORT_SPREADSHEET_ID = "1wKca1-A98tcrbO9mVVT3yM6UnvhoQJulA-A1bRYC3Qk";
+const CALL_REPORT_SHEET_NAME = "Call Reports";
 
 // Aliases so older notes that mention these names still read correctly.
 const SPREADSHEET_ID = REPAIR_SPREADSHEET_ID;
@@ -62,6 +69,9 @@ function doPost(e) {
     }
     if (type === "reschedule") {
       return appendReschedule(payload, json);
+    }
+    if (type === "call_report") {
+      return appendCallReport(payload, json);
     }
     return appendRepairJob(payload, json);
   } catch (err) {
@@ -148,4 +158,24 @@ function appendReschedule(payload, json) {
   }
   sheet.appendRow(row);
   return json({ ok: true, type: "reschedule" });
+}
+
+function appendCallReport(payload, json) {
+  const row = [
+    payload.logged_at || "",
+    payload.report_id || "",
+    payload.rep_name || "",
+    payload.customer || "",
+    payload.call_source || "",
+    payload.score || "",
+    payload.missed_questions || "",
+    payload.coaching_note || "",
+    payload.report_url || "",
+  ];
+  const sheet = SpreadsheetApp.openById(CALL_REPORT_SPREADSHEET_ID).getSheetByName(CALL_REPORT_SHEET_NAME);
+  if (!sheet) {
+    return json({ ok: false, error: "call reports sheet not found" });
+  }
+  sheet.appendRow(row);
+  return json({ ok: true, type: "call_report" });
 }

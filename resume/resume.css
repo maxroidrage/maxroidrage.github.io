@@ -62,7 +62,7 @@
     color-scheme:light;
   }
   @page{size:letter;margin:0.6in}
-  html,body{background:#fff!important;color:#111!important;font-size:10.5pt}
+  html,body{background:#fff!important;color:#111!important;font-size:10pt;line-height:1.4}
   body::before,.nav,.skip,footer,#fx-atmosphere,.rs-actions,.comfy-cta .ctas,.rs-proj .thumb{display:none!important}
   .reveal{opacity:1!important;transform:none!important}
   .wrap{width:100%}
@@ -83,17 +83,28 @@
   .rs-clients{margin-top:5pt;padding-top:4pt}
   .rs-clients a{border:0;padding:0;background:none;text-decoration:underline}
   .rs-sec .title{font-size:14pt;margin:0 0 6pt;border-bottom:1px solid #999;padding-bottom:3pt}
-  .rs-skills,.rs-edu{grid-template-columns:1fr;gap:4pt;margin-top:6pt}
+  .rs-skills{grid-template-columns:1fr 1fr;gap:2pt 14pt;margin-top:6pt}
+  .rs-edu{grid-template-columns:1fr 1fr;gap:4pt 14pt;margin-top:6pt}
   .rs-skills .sk,.rs-edu-card{padding:0}
   .rs-skills h3,.rs-edu-card h3{font-size:10.5pt;margin:4pt 0 2pt}
-  .chip{border:0;padding:0;background:none;font-family:var(--font);font-size:10pt}
-  .chip+.chip::before{content:", "}
+  .rs-skills .sk,.rs-skills .chips{display:block}
+  .rs-skills .chips .chip{display:inline;border:0;border-radius:0;padding:0;background:none;font-family:var(--font);font-size:10pt;white-space:nowrap}
+  .rs-skills .chips .chip:not(:last-child)::after{content:", "}
   .rs-plain li{padding:3pt 0;border:0}
-  #projects .proj-grid{grid-template-columns:1fr;gap:4pt;margin-top:6pt}
+  #projects .proj-grid{grid-template-columns:1fr 1fr;gap:3pt 14pt;margin-top:6pt}
   .proj-card{break-inside:avoid}
   .proj-card .body{padding:0}
   .proj-card h3{font-size:10.5pt;margin:0}
   .proj-card .kind{display:none}
+  .rs-sec{margin-top:8pt}
+  .rs-bullets li{margin-bottom:1pt}
+  .tl{margin-bottom:6pt}
+  .rs-proj{grid-template-columns:1fr 1fr;gap:3pt 14pt!important}
+  .proj-card p{margin:0}
+  h2,h3{break-after:avoid}
+  #education,#skills{break-inside:avoid}
+  #projects{break-before:page}
+  #projects .proj-card{break-inside:avoid}
   #contact{display:none}
   a{color:#111}
 }

@@ -83,11 +83,11 @@ function renderFlagged(jobs) {
     return;
   }
   flaggedList.innerHTML = flagged.map((job) => `
-    <article class="flag-card">
+    <article class="flag-card" data-job-id="${escapeHtml(job.id || job.job_code)}">
       <div class="flag-top">
         <div>
           <h3>${escapeHtml(job.service)} · ${escapeHtml(job.customer_label)}${bookingTag(job)}</h3>
-          <p class="admin-meta">${escapeHtml(job.job_code)}${job.wind_sensitive ? " · wind-sensitive service" : ""}</p>
+          <p class="admin-meta">${escapeHtml(job.job_code)} · ${escapeHtml(dayWithYear(job.scheduled_date))} · ${escapeHtml(job.slot_time || "")}${job.area_label ? ` · ${escapeHtml(job.area_label)}` : ""}${job.wind_sensitive ? " · wind-sensitive service" : ""}</p>
         </div>
         <span class="badge badge-reschedule">Reschedule</span>
       </div>
@@ -117,7 +117,7 @@ function renderApproved(jobs) {
     return;
   }
   approvedList.innerHTML = approved.map((job) => `
-    <article class="flag-card is-approved">
+    <article class="flag-card is-approved" data-job-id="${escapeHtml(job.id || job.job_code)}">
       <div class="flag-top">
         <div>
           <h3>${escapeHtml(job.service)} · ${escapeHtml(job.customer_label)}${bookingTag(job)}</h3>
@@ -143,7 +143,7 @@ function renderBookings(jobs) {
   bookingsList.innerHTML = bookings.map((job) => {
     const status = `<span class="badge badge-${job.badge || "pending"}">${escapeHtml(badgeTextPlain(job.badge))}</span>`;
     return `
-    <article class="flag-card booking-card">
+    <article class="flag-card booking-card" data-job-id="${escapeHtml(job.id || job.job_code)}">
       <div class="flag-top">
         <div>
           <h3>${escapeHtml(job.service)} · ${escapeHtml(job.customer_label)}${bookingTag(job)}</h3>

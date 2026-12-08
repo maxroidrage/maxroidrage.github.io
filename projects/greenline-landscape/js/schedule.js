@@ -57,7 +57,7 @@ function renderJobs(jobs, target = list, emptyText = "No jobs are on the schedul
     const pending = job.badge === "pending";
     const windNote = job.wind_sensitive ? " · wind-sensitive" : "";
     return `
-      <li class="job ${jobBadgeClass(job)}">
+      <li class="job ${jobBadgeClass(job)}" data-job-id="${escapeHtml(job.id || job.job_code)}">
         <div class="job-date">${dateHtml}</div>
         <div>
           <h3>${escapeHtml(job.service)}</h3>

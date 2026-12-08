@@ -73,11 +73,23 @@ export function roundOrDash(value, suffix = "") {
 export async function loadJobs(db) {
   const { data, error } = await db
     .from("greenline_jobs")
-    .select("job_code, customer_label, service, source, area_label, wind_sensitive, slot_offset, slot_time, sort_order, baseline_date, scheduled_date, badge, rain_probability, wind_mph, temp_high_f, temp_low_f, weather_code, forecast_summary, forecast_checked_at, proposed_new_date, proposed_summary, dispatch_status, approved_at, approved_original_date, approved_new_date")
+    .select("id, job_code, customer_label, service, source, area_label, wind_sensitive, slot_offset, slot_time, sort_order, baseline_date, scheduled_date, badge, rain_probability, wind_mph, temp_high_f, temp_low_f, weather_code, forecast_summary, forecast_checked_at, proposed_new_date, proposed_summary, dispatch_status, approved_at, approved_original_date, approved_new_date")
     .order("scheduled_date", { ascending: true })
     .order("sort_order", { ascending: true });
   if (error) throw error;
-  return data || [];
+  return dedupeById(data || []);
+}
+
+// One entry per job row: if the same id ever comes back twice (overlapping
+// loads or Realtime events), keep the first occurrence only.
+export function dedupeById(rows) {
+  const seen = new Set();
+  return rows.filter((row) => {
+    const key = row.id ?? row.job_code;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 export async function loadForecastDays(db) {

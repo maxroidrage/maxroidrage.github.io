@@ -1016,7 +1016,7 @@ $function$
 -- Booking horizon: tomorrow .. today + max_booking_months (12).
 alter table private.greenline_booking_settings
   add column if not exists max_booking_months integer not null default 12,
-  add column if not exists per_email_daily_cap integer not null default 1,  -- confirmations per email address per 24h
+  add column if not exists per_email_daily_cap integer not null default 5,  -- confirmations per email address per rolling 24h (raised from 1 to 5 on Dec 7, 2026)
   add column if not exists min_submit_ms integer not null default 3000;     -- minimum time on the form
 -- private.greenline_max_booking_date() = today + max_booking_months.
 -- create_greenline_booking(...) and approve_greenline_reschedule(p_job_code, p_new_date default null)
@@ -1044,3 +1044,7 @@ alter table private.greenline_booking_sends add column if not exists email_resul
 -- private.greenline_send_booking_confirmation passes the email to the Apps Script as "email".
 -- The deployed Apps Script booking branch writes columns A-I only; the repo copy adds column J
 -- (Email) and needs a redeploy before the sheet (and the Zap) can use the booker's email.
+
+-- Dec 7, 2026 (t117u): per-email confirmation cap raised to 5 per rolling 24h so "Book another visit"
+-- works for the same address. The 5/hour global cap, per-booking dedupe, honeypot, and time check are unchanged.
+alter table private.greenline_booking_settings alter column per_email_daily_cap set default 5;

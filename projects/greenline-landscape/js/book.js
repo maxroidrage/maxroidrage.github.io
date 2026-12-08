@@ -378,8 +378,8 @@ function renderConfirmation(b) {
   } else if (s === "skipped") {
     const dailyEmail = b.email_result === "skipped_email_daily_limit";
     setBlog(3, "is-skipped", dailyEmail
-      ? "Skipped: a confirmation was already sent to this email address in the last 24 hours (limit: one per address per day)."
-      : "Skipped because the hourly cap of five booking confirmations was reached.", "Skipped");
+      ? "Email limit reached for this address today (five confirmations per address in 24 hours); booking is still saved."
+      : "Email limit reached for this hour (five booking confirmations site-wide); booking is still saved.", "Skipped");
     setBlog(4, "is-skipped", "No confirmation was handed to Zapier.", "Not sent");
   } else if (s === "failed") {
     setBlog(3, "is-skipped", "The sheet hook did not confirm a row for this booking.", "Failed");

@@ -1048,3 +1048,16 @@ alter table private.greenline_booking_sends add column if not exists email_resul
 -- Dec 7, 2026 (t117u): per-email confirmation cap raised to 5 per rolling 24h so "Book another visit"
 -- works for the same address. The 5/hour global cap, per-booking dedupe, honeypot, and time check are unchanged.
 alter table private.greenline_booking_settings alter column per_email_daily_cap set default 5;
+
+-- Dec 7, 2026: fix mojibake (U+00E2 U+0080 U+0099, shown as "â€™") in the pending-forecast fallback
+-- text of private.greenline_send_booking_confirmation; replaced with a plain ASCII apostrophe (We'll).
+-- Supabase migration: greenline_fix_pending_forecast_apostrophe. Idempotent.
+do $do$
+declare d text; fixed text; bad text := chr(226)||chr(128)||chr(153);
+begin
+  d := pg_get_functiondef('private.greenline_send_booking_confirmation(uuid)'::regprocedure);
+  fixed := replace(d, bad, chr(39)||chr(39));
+  if fixed <> d then
+    execute fixed;
+  end if;
+end $do$;

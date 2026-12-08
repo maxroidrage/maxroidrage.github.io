@@ -368,10 +368,18 @@ function renderConfirmation(b) {
   }
 
   const s = b.sheet_status;
+  const cappedByLimit = ["skipped_email_daily_limit", "skipped_hourly_cap"].includes(b.email_result);
+  const limitText = b.email_result === "skipped_email_daily_limit"
+    ? "Email limit reached for this address today (five confirmations per address in 24 hours)"
+    : "Email limit reached for this hour (five booking confirmations site-wide)";
   if (s === "sent") {
     const when = b.sheet_logged_at ? ` at ${formatStamp(b.sheet_logged_at)}` : "";
     setBlog(3, "is-done", `Logged to the Greenline Bookings sheet${when}.`, "Logged to sheet");
-    setBlog(4, "is-ready", "Handed to Zapier once the sheet row lands. This log cannot confirm that the email was delivered.", "Handed to Zapier");
+    if (cappedByLimit) {
+      setBlog(4, "is-skipped", `${limitText}; the booking is logged to the sheet for the owner alert, with the customer email left blank so no confirmation is sent to you.`, "Confirmation skipped");
+    } else {
+      setBlog(4, "is-ready", "Handed to Zapier once the sheet row lands. This log cannot confirm that the email was delivered.", "Handed to Zapier");
+    }
   } else if (s === "waiting_for_apps_script_type") {
     setBlog(3, "is-skipped", "Not logged: this booking was made before confirmation emails were switched on, so nothing was sent to the Greenline Bookings sheet.", "Not logged");
     setBlog(4, "", "No confirmation email was sent for this booking.", "Not sent");

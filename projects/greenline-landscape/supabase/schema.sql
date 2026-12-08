@@ -1061,3 +1061,12 @@ begin
     execute fixed;
   end if;
 end $do$;
+
+-- Dec 7, 2026 (t121u): every booking gets a Greenline Bookings sheet row so the owner-alert Zap fires.
+-- When the customer confirmation is capped (5 per address per 24h, or 5 per hour), the row is still
+-- logged but payload email is "" so column J (customer To) is blank and the customer Zap skips.
+-- The owner copy of the booker email and "confirmation skipped (send limit)" are appended to
+-- column I (Forecast summary) after " | Owner copy: booker email " (deployed Apps Script writes A-J only,
+-- so no redeploy and no new header). Sheet rows are capped at global_hourly_cap (20) per hour.
+-- Honeypot and time-to-submit checks still reject bots before any booking or row is created.
+-- Supabase migrations: greenline_log_capped_bookings_to_sheet, greenline_log_capped_bookings_count_by_status.

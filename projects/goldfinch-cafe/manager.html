@@ -64,6 +64,14 @@
         <p class="lede">Publish a special to push it onto today’s public board. Mark one sold out to see that state update live. This is a portfolio demo — don’t enter real guest information. Submissions are limited to five from this browser per hour.</p>
         <form class="special-form" id="special-form">
           <div class="field">
+            <label for="show_on">Show on</label>
+            <select id="show_on" name="show_on">
+              <option value="special" selected>Today’s specials board</option>
+              <option value="regular">The regular menu</option>
+            </select>
+            <p class="hint">Pick “The regular menu” to add a standing menu item. Regular menu items and edits are saved in this browser only.</p>
+          </div>
+          <div class="field">
             <label for="dish_name">Dish name</label>
             <input id="dish_name" name="dish_name" type="text" maxlength="80" required autocomplete="off" />
           </div>
@@ -110,8 +118,14 @@
               </select>
             </div>
           </div>
+          <div class="field" id="todays-special-field" hidden>
+            <div class="tag-fields">
+              <label><input type="checkbox" id="todays_special" name="todays_special" /> Today’s special — also put this on today’s specials board</label>
+            </div>
+          </div>
           <div class="form-actions">
             <button class="btn btn-primary" type="submit">Save special</button>
+            <span id="regular-edit-actions" hidden><button class="btn btn-ghost" type="button" id="regular-cancel">Cancel edit</button></span>
             <p class="form-message" id="form-message" role="status"></p>
           </div>
         </form>
@@ -121,6 +135,58 @@
         <p class="lede">Seed specials are included so you can mark one sold out. Specials you add in this browser also appear here.</p>
         <div id="admin-list" class="admin-list"></div>
         <p id="admin-empty" class="empty-state" hidden>No specials to manage just yet.</p>
+      </div>
+    </section>
+
+    <section class="regular-section wrap" aria-labelledby="regular-heading">
+      <div class="panel">
+        <p class="eyebrow">Standing menu</p>
+        <h2 id="regular-heading">The regular menu</h2>
+        <p class="lede">Add, edit, or remove items on “The regular menu” on the Menu page. Tick <strong>Today’s special</strong> on any item to put it on today’s specials board, and untick it to take it off. Regular menu changes are saved in this browser only; today’s specials go to the shared live board.</p>
+
+        <details class="regular-add" id="regular-add">
+          <summary>Add a regular menu item</summary>
+          <form class="special-form" id="menu-form">
+            <div class="field">
+              <label for="menu_name">Item name</label>
+              <input id="menu_name" name="menu_name" type="text" maxlength="80" required autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="menu_description">Short description</label>
+              <textarea id="menu_description" name="menu_description" maxlength="280"></textarea>
+              <p class="hint">Up to 280 characters. No emails or phone numbers.</p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="menu_price">Price</label>
+                <input id="menu_price" name="menu_price" type="text" maxlength="20" required autocomplete="off" placeholder="12 or $5–9" />
+              </div>
+              <div class="field">
+                <label for="menu_category">Category</label>
+                <select id="menu_category" name="menu_category" required>
+                  <option value="starter">Starter</option>
+                  <option value="main">Main</option>
+                  <option value="dessert">Dessert</option>
+                  <option value="drink">Drink</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <div class="tag-fields">
+                <label><input type="checkbox" id="menu_todays_special" name="menu_todays_special" /> Today’s special</label>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Add to regular menu</button>
+            </div>
+          </form>
+        </details>
+
+        <div id="menu-admin-list" class="admin-list menu-admin-list"></div>
+        <div class="form-actions menu-admin-footer">
+          <button type="button" class="btn btn-ghost" id="menu-reset" hidden>Reset regular menu</button>
+          <p class="form-message" id="menu-message" role="status"></p>
+        </div>
       </div>
     </section>
 

@@ -1,7 +1,8 @@
-import { formatPrice } from "./shared.js";
-import { REGULAR_MENU_EVENT, REGULAR_MENU_KEY, hasCustomMenu, loadMenu, priceLabel, priceNumber } from "./menu-store.js";
+import { createDb } from "./shared.js";
+import { MENU_TABLE, fetchMenu, priceLabel } from "./menu-store.js";
 
 const section = document.querySelector(".menu-section");
+const db = createDb();
 
 const GROUPS = [
   { label: "Starters", cats: ["starter"] },
@@ -18,8 +19,7 @@ function cardEl(item) {
   h.textContent = item.name;
   const price = document.createElement("p");
   price.className = "price";
-  const n = priceNumber(item.price);
-  price.textContent = /^\d+(\.\d+)?$/.test(item.price) && Number.isFinite(n) ? formatPrice(n) : priceLabel(item.price);
+  price.textContent = priceLabel(item.price);
   top.append(h, price);
   const desc = document.createElement("p");
   desc.textContent = item.description || "";
@@ -27,9 +27,10 @@ function cardEl(item) {
   return li;
 }
 
-function render() {
-  if (!section || !hasCustomMenu()) return;
-  const items = loadMenu();
+async function render() {
+  if (!section) return;
+  const { items, ok } = await fetchMenu(db);
+  if (!ok) return; // keep the original menu markup already on the page
   section.querySelectorAll(".menu-group").forEach((g) => g.remove());
   const note = section.querySelector(".hours-note");
   const frag = document.createDocumentFragment();
@@ -52,8 +53,9 @@ function render() {
   else section.append(frag);
 }
 
-render();
-window.addEventListener("storage", (e) => {
-  if (e.key === REGULAR_MENU_KEY || e.key === null) location.reload();
-});
-window.addEventListener(REGULAR_MENU_EVENT, render);
+await render();
+db.channel("goldfinch-menu-public")
+  .on("postgres_changes", { event: "*", schema: "public", table: MENU_TABLE }, () => {
+    render();
+  })
+  .subscribe();

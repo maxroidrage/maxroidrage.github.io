@@ -14,13 +14,14 @@ import {
 } from "./shared.js";
 import { downloadCanvas, drawSpecialGraphic, writeCaption } from "./social.js";
 import {
-  hasCustomMenu,
-  loadMenu,
-  newMenuId,
+  MENU_TABLE,
+  addMenuItem,
+  deleteMenuItem,
+  fetchMenu,
   priceLabel,
   priceNumber,
   resetMenu,
-  saveMenu,
+  updateMenuItem,
 } from "./menu-store.js";
 
 const db = createDb();
@@ -261,14 +262,13 @@ db.channel("daily-specials-admin")
   .subscribe();
 
 // ---------------------------------------------------------------------------
-// The regular menu (saved in this browser) + "Today's special" checkbox/toggle
+// The regular menu (shared through Supabase) + "Today's special" checkbox/toggle
 // ---------------------------------------------------------------------------
 
 const menuForm = document.getElementById("menu-form");
 const menuList = document.getElementById("menu-admin-list");
 const menuMessage = document.getElementById("menu-message");
 const menuReset = document.getElementById("menu-reset");
-const regularAdd = document.getElementById("regular-add");
 const regularEditActions = document.getElementById("regular-edit-actions");
 const regularCancel = document.getElementById("regular-cancel");
 const specialSubmit = form ? form.querySelector('button[type="submit"]') : null;
@@ -276,10 +276,11 @@ const showOnSelect = document.getElementById("show_on");
 const specialCheckbox = document.getElementById("todays_special");
 const specialCheckboxWrap = document.getElementById("todays-special-field");
 
-let regularItems = loadMenu();
+let regularItems = [];
+let menuOnline = true;
 let editingRegularId = null;
-let boardRows = [];
-let boardLoaded = false;
+let editingOriginalPrice = "";
+let todaysRows = []; // non-seed specials dated today (draft, published, sold out)
 
 function setMenuMessage(text, kind) {
   if (!menuMessage) return;
@@ -287,90 +288,64 @@ function setMenuMessage(text, kind) {
   menuMessage.className = "form-message" + (kind ? " is-" + kind : "");
 }
 
-function persistRegular() {
-  if (!saveMenu(regularItems)) {
-    setMenuMessage("This browser couldn't save the regular menu.", "error");
-    return false;
-  }
-  return true;
+function nameKey(value) {
+  return String(value || "").trim().toLowerCase();
 }
 
-function boardRow(id) {
-  return boardRows.find((r) => r.id === id) || null;
+function liveRows(item) {
+  return todaysRows.filter(
+    (r) => nameKey(r.dish_name) === nameKey(item.name) && (r.status === "published" || r.status === "sold_out")
+  );
 }
 
-// True when the linked special is on today's public board (published or sold out).
+// An item is today's special when a matching special is published (or sold out) on today's board.
 function isTodaysSpecial(item) {
-  if (!item.specialId || item.specialDate !== todayISO()) return false;
-  const row = boardRow(item.specialId);
-  if (row) return row.status === "published" || row.status === "sold_out";
-  return !boardLoaded;
+  return liveRows(item).length > 0;
 }
 
-async function loadBoardRows() {
-  const ids = regularItems.map((i) => i.specialId).filter(Boolean);
-  if (!ids.length) {
-    boardRows = [];
-    boardLoaded = true;
-    return;
-  }
+async function loadTodaysRows() {
   const { data, error } = await db
     .from("daily_specials")
-    .select("id, dish_name, available_on, status")
-    .in("id", ids);
-  if (error) return;
-  boardRows = data || [];
-  boardLoaded = true;
+    .select("id, dish_name, status")
+    .eq("available_on", todayISO())
+    .eq("is_seed", false);
+  if (!error) todaysRows = data || [];
 }
 
 async function publishRegularAsSpecial(item) {
   const price = priceNumber(item.price);
   if (!Number.isFinite(price) || price < 0 || price > 999.99) {
-    return { error: "Add a price between 0 and 999.99 before making it today's special." };
+    return "Add a price between 0 and 999.99 before making it today's special.";
   }
-  const { data, error } = await db
-    .from("daily_specials")
-    .insert({
-      dish_name: item.name,
-      description: item.description || item.name,
-      price,
-      category: item.category,
-      dietary_tags: [],
-      available_on: todayISO(),
-      status: "published",
-      session_id: getSessionId(),
-      is_seed: false,
-    })
-    .select("id, dish_name, available_on")
-    .single();
-  if (error) return { error: friendlyError(error) };
-  item.specialId = data.id;
-  item.specialDate = String(data.available_on).slice(0, 10);
-  item.specialName = data.dish_name;
-  return { data };
-}
-
-async function setSpecialStatus(id, status) {
-  const { error } = await db.from("daily_specials").update({ status }).eq("id", id);
+  const { error } = await db.from("daily_specials").insert({
+    dish_name: item.name,
+    description: item.description || item.name,
+    price,
+    category: item.category,
+    dietary_tags: [],
+    available_on: todayISO(),
+    status: "published",
+    session_id: getSessionId(),
+    is_seed: false,
+  });
   return error ? friendlyError(error) : null;
 }
 
-// Turn "Today's special" on or off for one regular-menu item.
+async function setSpecialStatus(ids, status) {
+  if (!ids.length) return null;
+  const { error } = await db.from("daily_specials").update({ status }).in("id", ids);
+  return error ? friendlyError(error) : null;
+}
+
+// Turn "Today's special" on or off for one regular-menu item (matches today's specials by name).
 async function setTodaysSpecial(item, on) {
   if (on) {
     if (isTodaysSpecial(item)) return null;
-    const row = item.specialId && item.specialDate === todayISO() ? boardRow(item.specialId) : null;
-    if (row && row.status === "draft" && row.dish_name === item.name) {
-      return setSpecialStatus(row.id, "published");
-    }
-    const res = await publishRegularAsSpecial(item);
-    return res.error || null;
+    const draft = todaysRows.find((r) => nameKey(r.dish_name) === nameKey(item.name) && r.status === "draft");
+    if (draft) return setSpecialStatus([draft.id], "published");
+    return publishRegularAsSpecial(item);
   }
-  if (item.specialId && item.specialDate === todayISO()) {
-    const row = boardRow(item.specialId);
-    if (!row || row.status !== "draft") return setSpecialStatus(item.specialId, "draft");
-  }
-  return null;
+  return setSpecialStatus(liveRows(item).map((r) => r.id), "draft");
 }
 
 function categoryLabelSafe(value) {
@@ -410,17 +385,13 @@ function menuRowEl(item) {
     toggle.disabled = true;
     const want = toggle.checked;
     const err = await setTodaysSpecial(item, want);
-    if (err) {
-      setMenuMessage(err, "error");
-    } else {
-      persistRegular();
-      setMenuMessage(
-        want
+    setMenuMessage(
+      err ||
+        (want
           ? item.name + " is now on today's specials board."
-          : item.name + " was taken off today's specials board.",
-        "ok"
-      );
-    }
+          : item.name + " was taken off today's specials board."),
+      err ? "error" : "ok"
+    );
     await refreshRegular();
   });
   toggleLabel.append(toggle, document.createTextNode(" Today's special"));
@@ -438,11 +409,10 @@ function menuRowEl(item) {
   remove.addEventListener("click", async () => {
     remove.disabled = true;
     if (isTodaysSpecial(item)) await setTodaysSpecial(item, false);
-    regularItems = regularItems.filter((i) => i.id !== item.id);
-    persistRegular();
-    if (editingRegularId === item.id) stopRegularEdit();
-    setMenuMessage(item.name + " was removed from the regular menu in this browser.", "ok");
-    renderRegular();
+    const err = await deleteMenuItem(db, item.id);
+    if (!err && editingRegularId === item.id) stopRegularEdit();
+    setMenuMessage(err || item.name + " was removed from the regular menu.", err ? "error" : "ok");
+    await refreshRegular();
   });
 
   actions.append(toggleLabel, edit, remove);
@@ -452,22 +422,26 @@ function menuRowEl(item) {
 
 function renderRegular() {
   if (!menuList) return;
-  const order = { starter: 0, main: 1, dessert: 2, drink: 3 };
-  const items = regularItems
-    .slice()
-    .sort((a, b) => (order[a.category] ?? 9) - (order[b.category] ?? 9));
+  const items = regularItems.slice();
   menuList.replaceChildren(...items.map(menuRowEl));
-  if (menuReset) menuReset.hidden = !hasCustomMenu();
+  if (menuReset) menuReset.hidden = !menuOnline;
 }
 
 async function refreshRegular() {
-  await loadBoardRows();
+  const res = await fetchMenu(db);
+  regularItems = res.items;
+  if (!res.ok && menuOnline) {
+    setMenuMessage("The shared menu couldn't be reached, so the original items are shown. Changes can't be saved right now.", "error");
+  }
+  menuOnline = res.ok;
+  await loadTodaysRows();
   renderRegular();
 }
 
 function startRegularEdit(item) {
   if (!form) return;
   editingRegularId = item.id;
+  editingOriginalPrice = item.price;
   form.dish_name.value = item.name;
   form.description.value = item.description || "";
   const n = priceNumber(item.price);
@@ -481,12 +455,14 @@ function startRegularEdit(item) {
   if (specialSubmit) specialSubmit.textContent = "Save changes";
   if (regularEditActions) regularEditActions.hidden = false;
   setMessage("Editing " + item.name + " on the regular menu.", "");
+  syncShowOn();
   form.scrollIntoView({ behavior: "smooth", block: "start" });
   form.dish_name.focus({ preventScroll: true });
 }
 
 function stopRegularEdit() {
   editingRegularId = null;
+  editingOriginalPrice = "";
   if (specialSubmit) specialSubmit.textContent = "Save special";
   if (regularEditActions) regularEditActions.hidden = true;
   form?.reset();
@@ -496,8 +472,7 @@ function stopRegularEdit() {
 
 function syncShowOn() {
   if (!showOnSelect || !specialCheckboxWrap) return;
-  const regular = showOnSelect.value === "regular" || Boolean(editingRegularId);
-  specialCheckboxWrap.hidden = !regular;
+  specialCheckboxWrap.hidden = !(showOnSelect.value === "regular" || Boolean(editingRegularId));
 }
 
 async function saveRegularFromSpecialForm(values) {
@@ -508,28 +483,55 @@ async function saveRegularFromSpecialForm(values) {
   }
   const wasOn = isTodaysSpecial(item);
   const wantOn = specialCheckbox ? specialCheckbox.checked : wasOn;
-  const nameChanged = item.name !== values.dish;
-  item.name = values.dish;
-  item.description = values.description;
-  item.price = formatPrice(values.price);
-  item.category = values.category;
+  const oldRows = liveRows(item).map((r) => r.id);
+  const keepPrice = Number.isFinite(priceNumber(editingOriginalPrice)) && String(priceNumber(editingOriginalPrice)) === String(values.price);
+  const next = {
+    name: values.dish,
+    description: values.description,
+    price: keepPrice ? editingOriginalPrice : formatPrice(values.price),
+    category: values.category,
+  };
+  const { data, error } = await updateMenuItem(db, item.id, next);
+  if (error) return setMessage(error, "error");
 
   let note = "";
-  if (wantOn && wasOn && nameChanged && item.specialId) {
-    // The database only lets a special's status change, so republish the edited dish.
-    await setSpecialStatus(item.specialId, "draft");
-    const res = await publishRegularAsSpecial(item);
-    if (res.error) note = " " + res.error;
-  } else if (wantOn !== wasOn) {
-    const err = await setTodaysSpecial(item, wantOn);
-    if (err) note = " " + err;
+  const renamed = nameKey(item.name) !== nameKey(next.name);
+  if (wasOn && (renamed || !wantOn)) note = (await setSpecialStatus(oldRows, "draft")) || "";
+  if (wantOn && (!wasOn || renamed)) {
+    const err = await setTodaysSpecial({ ...item, ...next }, true);
+    if (err) note = err;
   }
-  persistRegular();
-  const savedName = item.name;
+  const savedName = (data && data.name) || next.name;
   stopRegularEdit();
   setMessage(
-    savedName + " was updated on the regular menu in this browser." + note +
-      (wantOn && !note ? " It's on today's specials board." : ""),
+    savedName + " was updated on the regular menu." + (note ? " " + note : wantOn ? " It's on today's specials board." : ""),
+    note ? "error" : "ok"
+  );
+  await refreshRegular();
+}
+
+// Adding a new regular-menu item from the main form when "Show on" is The regular menu.
+async function addRegularFromSpecialForm(values) {
+  const next = {
+    name: values.dish,
+    description: values.description,
+    price: formatPrice(values.price),
+    category: values.category,
+  };
+  const wantSpecial = Boolean(specialCheckbox && specialCheckbox.checked);
+  const { error } = await addMenuItem(db, next);
+  if (error) return setMessage(error, "error");
+  let note = "";
+  if (wantSpecial) {
+    await loadTodaysRows();
+    note = (await setTodaysSpecial(next, true)) || "";
+  }
+  form.reset();
+  if (dateInput) dateInput.value = todayISO();
+  if (showOnSelect) showOnSelect.value = "regular";
+  syncShowOn();
+  setMessage(
+    next.name + " was added to the regular menu." + (note ? " " + note : wantSpecial ? " It's also on today's specials board." : ""),
     note ? "error" : "ok"
   );
   await refreshRegular();
@@ -550,18 +552,17 @@ menuForm?.addEventListener("submit", async (event) => {
   if (!price || !Number.isFinite(priceNumber(price))) return setMenuMessage("Add a price, like 12 or $5–9.", "error");
   if (!CATEGORIES.some((c) => c.value === category)) return setMenuMessage("Choose a category.", "error");
 
-  const item = { id: newMenuId(), name, description, price, category, specialId: null, specialDate: null, specialName: null };
+  const next = { name, description, price, category };
+  const { error } = await addMenuItem(db, next);
+  if (error) return setMenuMessage(error, "error");
   let note = "";
   if (wantSpecial) {
-    const res = await publishRegularAsSpecial(item);
-    if (res.error) note = " " + res.error;
+    await loadTodaysRows();
+    note = (await setTodaysSpecial(next, true)) || "";
   }
-  regularItems.push(item);
-  persistRegular();
   menuForm.reset();
   setMenuMessage(
-    name + " was added to the regular menu in this browser." + note +
-      (wantSpecial && !note ? " It's also on today's specials board." : ""),
+    name + " was added to the regular menu." + (note ? " " + note : wantSpecial ? " It's also on today's specials board." : ""),
     note ? "error" : "ok"
   );
   await refreshRegular();
@@ -573,13 +574,14 @@ regularCancel?.addEventListener("click", () => {
 });
 
 menuReset?.addEventListener("click", async () => {
+  menuReset.disabled = true;
   for (const item of regularItems) {
     if (isTodaysSpecial(item)) await setTodaysSpecial(item, false);
   }
-  resetMenu();
-  regularItems = loadMenu();
-  if (editingRegularId) stopRegularEdit();
-  setMenuMessage("The regular menu is back to the original demo items.", "ok");
+  const err = await resetMenu(db);
+  if (!err && editingRegularId) stopRegularEdit();
+  setMenuMessage(err || "The regular menu is back to the original demo items.", err ? "error" : "ok");
+  menuReset.disabled = false;
   await refreshRegular();
 });
 
@@ -587,40 +589,11 @@ showOnSelect?.addEventListener("change", syncShowOn);
 syncShowOn();
 
 await refreshRegular();
-db.channel("daily-specials-regular-menu")
+db.channel("goldfinch-menu-admin")
+  .on("postgres_changes", { event: "*", schema: "public", table: MENU_TABLE }, () => {
+    refreshRegular();
+  })
   .on("postgres_changes", { event: "*", schema: "public", table: "daily_specials" }, () => {
     refreshRegular();
   })
   .subscribe();
-
-// Adding a new regular-menu item from the main form when "Show on" is The regular menu.
-async function addRegularFromSpecialForm(values) {
-  const item = {
-    id: newMenuId(),
-    name: values.dish,
-    description: values.description,
-    price: formatPrice(values.price),
-    category: values.category,
-    specialId: null,
-    specialDate: null,
-    specialName: null,
-  };
-  const wantSpecial = Boolean(specialCheckbox && specialCheckbox.checked);
-  let note = "";
-  if (wantSpecial) {
-    const res = await publishRegularAsSpecial(item);
-    if (res.error) note = " " + res.error;
-  }
-  regularItems.push(item);
-  persistRegular();
-  form.reset();
-  if (dateInput) dateInput.value = todayISO();
-  if (showOnSelect) showOnSelect.value = "regular";
-  syncShowOn();
-  setMessage(
-    item.name + " was added to the regular menu in this browser." + note +
-      (wantSpecial && !note ? " It's also on today's specials board." : ""),
-    note ? "error" : "ok"
-  );
-  await refreshRegular();
-}
